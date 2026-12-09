@@ -162,7 +162,7 @@ const ProjectCard = ({ project, isDesktop }: ProjectCardProps) => {
         </div>
         <div className="pointer-events-none relative mx-1 min-h-28 flex-1 sm:mx-3">
           <Image
-            src={`/assets/projects/${project.imageFile}`}
+            src={`/assets/projects/${project.imageFile}?v=2`}
             alt=""
             className="object-contain object-center"
             sizes="(min-width: 768px) 536px, calc(100vw - 7.5rem)"

@@ -32,7 +32,7 @@ export const PROJECTS: Project[] = [
   {
     id: "homespace",
     name: "HomeSpace",
-    imageFile: "homespace.png",
+    imageFile: "homespace.jpg",
     description:
       "Graduation capstone for finding and renting homes, with a RAG-powered assistant, real-time chat, and blockchain verification for signed rental contracts.",
     role: "Team Lead & Full-Stack Developer",
