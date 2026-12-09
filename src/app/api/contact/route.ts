@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { config } from "@/data/config";
 
 // ---------------------------------------------------------------------------
 // In-memory rate limiter: max 3 submissions / IP / hour
@@ -128,7 +129,7 @@ function thankYouHtml(name: string) {
         <tr>
           <td style="padding:24px 40px;border-top:1px solid #2a2a2a;text-align:center;">
             <p style="margin:0 0 4px;font-size:15px;font-weight:600;color:#f9fafb;">Nguyen Van Minh</p>
-            <p style="margin:0;font-size:13px;color:#6b7280;">Full-Stack Developer &amp; Creative Technologist</p>
+            <p style="margin:0;font-size:13px;color:#6b7280;">${config.role}</p>
           </td>
         </tr>
       </table>

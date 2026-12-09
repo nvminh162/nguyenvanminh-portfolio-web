@@ -9,8 +9,8 @@ import { config } from "./config";
 // ─── Raw contact values ───────────────────────────────────────────────────────
 export const contact = {
   email: "nvminh162@gmail.com",
-  phone: "+840353999798",
-  phoneDisplay: "(VN) +84 0353.999.798",
+  phone: "+84353999798",
+  phoneDisplay: "(+84) 353 999 798",
   handle: "@nvminh162",
   social: {
     // github is derived — single source of truth is config.githubUsername
@@ -21,7 +21,7 @@ export const contact = {
     facebook: "https://www.facebook.com/nvminh162",
     instagram: "https://www.instagram.com/nvminh162",
     x: "https://x.com/nvminh162",
-    whatsapp: "https://wa.me/840353999798",
+    whatsapp: "https://wa.me/84353999798",
     tiktok: "https://www.tiktok.com/@nvminh162",
     zalo: "https://zalo.me/0353999798",
     telegram: "https://t.me/nvminh162",

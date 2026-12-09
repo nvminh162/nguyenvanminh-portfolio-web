@@ -15,7 +15,6 @@ const SkillsSection = () => {
         <SectionHeader
           id="skills"
           title="Skills"
-          desc="Technical skills and soft skills from my CV."
           className="mb-12 md:mb-20 mt-0"
         />
 

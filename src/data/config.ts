@@ -7,19 +7,20 @@ const config = {
   // ── SEO ───────────────────────────────────────────────────────────────────
   title: "@nvminh162 | Nguyen Van Minh",
   description: {
-    long: "Explore the portfolio of Nguyen Van Minh, a full-stack developer and creative technologist specialising in interactive web experiences, 3D animations, and innovative projects.",
+    long: "Nguyen Van Minh is a fresher full-stack developer working with Java, Spring Boot, React, and Next.js. Explore HomeSpace, a rental platform with an AI assistant and electronic contracts.",
     short:
-      "Portfolio of Nguyen Van Minh — full-stack developer creating interactive web experiences.",
+      "Portfolio of Nguyen Van Minh, a fresher full-stack developer working with Spring Boot and Next.js.",
   },
   keywords: [
     "Nguyen Van Minh",
     "nvminh162",
     "portfolio",
     "full-stack developer",
-    "creative technologist",
+    "fresher software engineer",
     "web development",
-    "3D animations",
-    "interactive websites",
+    "Java",
+    "Spring Boot",
+    "HomeSpace",
     "React",
     "Next.js",
     "Tailwind CSS",
@@ -31,6 +32,7 @@ const config = {
   // ── Identity ──────────────────────────────────────────────────────────────
   /** Display name shown in the header and metadata */
   author: "Van Minh",
+  role: "Fresher Full-Stack Developer",
   /** Short handle shown in the header brand */
   username: "@nvminh162",
   /** Used by GitHubFollowersButton in the header */

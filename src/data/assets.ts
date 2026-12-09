@@ -13,7 +13,9 @@ export const portraitAssets = {
   light: "/avatars/nvminh162-light.png",
 } as const;
 
+const cvFileName = "NguyenVanMinh_FullStack_CV.pdf";
+
 export const cvAssets = {
-  path:     "/cv/NguyenVanMinh_FullstackDeveloperIntern.pdf",
-  fileName: "NguyenVanMinh_FullstackDeveloperIntern.pdf",
+  path: `/cv/${cvFileName}`,
+  fileName: cvFileName,
 } as const;

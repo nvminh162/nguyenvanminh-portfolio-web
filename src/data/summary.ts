@@ -2,6 +2,8 @@
 // Domain: Summary
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { config } from "./config";
+
 export type SummaryCard = {
   id: string;
   title: string;
@@ -12,11 +14,26 @@ export type SummaryCard = {
 
 export const SUMMARY_CARDS: SummaryCard[] = [
   {
-    id: "fullstack-intern-summary",
-    title: "Summary",
-    subtitle: "Full-stack Developer Intern focus",
+    id: "fullstack-summary",
+    title: "Professional Profile",
+    subtitle: config.role,
     tag: "Profile",
     content:
-      "Final-year Software Engineering student focusing on full-stack web development, with hands-on experience in Java/Spring Boot backend development and React.js/Next.js frontend development. Skilled in building RESTful APIs, authentication and authorization flows, responsive user interfaces, database-driven applications, and frontend-backend integration. Familiar with MySQL, PostgreSQL, MongoDB, Redis, Git, Docker, AWS, and cloud-based deployment. Seeking a Full-stack Developer Intern position to contribute to real-world projects and continue improving backend architecture, frontend development, and deployment skills.",
+      "I build full-stack applications with Java and Spring Boot on the backend and React and Next.js on the frontend. My experience includes developing REST APIs, implementing authentication and authorization, and deploying Dockerized applications on AWS. I also use Orca and other AI coding tools in my development workflow.",
+  },
+  {
+    id: "education",
+    title: "Education",
+    subtitle: "Industrial University of Ho Chi Minh City (IUH)",
+    tag: "Sep 2022 – Mar 2027 (expected)",
+    content: "Software Engineering major with a GPA of 3.2 / 4.0.",
+  },
+  {
+    id: "research",
+    title: "Research",
+    subtitle: "SSRC-II’2026 · FIT IUH · Dec 2026",
+    tag: "Accepted for publication",
+    content:
+      "HomeSpace: A Rental Platform with an AI Assistant and Electronic Contract Signing",
   },
 ];

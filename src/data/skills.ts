@@ -19,83 +19,55 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     id: "technical-skills",
     title: "Technical Skills",
-    subtitle: "Languages, frameworks, APIs, databases, tooling, and cloud",
+    subtitle: "Languages, frameworks, databases, cloud, and AI coding tools",
     tag: "Technical",
     items: [
       {
         label: "Languages",
-        value: "Java, JavaScript, TypeScript, SQL",
+        value: "Java, JavaScript, TypeScript, Python, SQL",
       },
       {
         label: "Frontend Development",
         value:
-          "React.js, Next.js, React Native, Redux Toolkit, TanStack Query, HTML5, CSS3, Tailwind CSS, shadcn/ui, Responsive Design, Cross-browser Compatibility",
-      },
-      {
-        label: "API Integration",
-        value:
-          "RESTful API Integration, Fetch API/Axios, Postman, Swagger/OpenAPI",
+          "React.js, Next.js, React Native, Redux Toolkit, Zustand, TanStack Query, HTML5, CSS3, Tailwind CSS",
       },
       {
         label: "Backend Development",
         value:
-          "Spring Boot, Spring MVC, Spring Security, Spring Data JPA, WebSocket/STOMP, Hibernate",
+          "Spring Boot, Spring MVC, Spring Security, Spring Data JPA, WebSocket, Hibernate",
       },
       {
         label: "Databases",
         value: "MySQL, MariaDB, PostgreSQL, MongoDB, Redis",
       },
       {
-        label: "Tools",
-        value: "IntelliJ IDEA, Visual Studio Code, Cursor IDE, Maven",
+        label: "DevOps & Cloud",
+        value: "Docker, Git, GitHub, GitLab, GitHub Actions, AWS",
       },
       {
-        label: "DevOps & Cloud",
-        value:
-          "Docker, Git, GitHub Actions, AWS (IAM, EC2, RDS, DynamoDB, S3, CloudFront)",
+        label: "AI-Assisted Development",
+        value: "Orca, Claude Code, OpenAI Codex, Google Antigravity",
       },
     ],
   },
   {
-    id: "soft-skills",
-    title: "Soft Skills",
-    subtitle: "Collaboration, communication, ownership, and continuous learning",
+    id: "professional-skills",
+    title: "Professional Skills",
+    subtitle: "Collaboration, problem solving, and technical English",
     tag: "Professional",
     items: [
       {
         label: "Collaboration",
-        value:
-          "Effective teamwork, communication, knowledge sharing, and experience working in Agile/Scrum environments",
-      },
-      {
-        label: "Communication",
-        value:
-          "Clear written and verbal communication for discussing requirements, explaining technical trade-offs, and keeping teammates aligned",
+        value: "Teamwork, communication, and Agile/Scrum collaboration",
       },
       {
         label: "Problem Solving",
         value:
-          "Analytical thinking, testing, debugging, troubleshooting, attention to detail, and ability to improve code quality",
+          "Analytical thinking, testing, debugging, troubleshooting, and code quality improvement",
       },
       {
-        label: "Adaptability",
-        value:
-          "Comfortable learning new tools, adjusting to changing requirements, and working across frontend, backend, and deployment tasks",
-      },
-      {
-        label: "Ownership",
-        value:
-          "Responsible follow-through from implementation to testing, documentation, review feedback, and final delivery",
-      },
-      {
-        label: "Time Management",
-        value:
-          "Able to prioritize tasks, estimate effort, respect deadlines, and keep progress visible during iterative development",
-      },
-      {
-        label: "Continuous Learning",
-        value:
-          "Actively improves backend architecture, frontend development practices, deployment knowledge, and overall engineering fundamentals",
+        label: "English",
+        value: "Reading technical documentation",
       },
     ],
   },

@@ -1,7 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Domain: Projects
-// techIds reference SKILLS catalogue — never duplicate skill definitions.
-// imageKey matches /public/assets/projects/{imageKey}.jpg
 // ─────────────────────────────────────────────────────────────────────────────
 
 export type ProjectCategory =
@@ -16,13 +14,15 @@ export type ProjectStatus = "completed" | "in-progress" | "archived";
 export type Project = {
   id: string;
   name: string;
-  /** Matches filename in /public/assets/projects/ (without extension) */
-  imageKey: string;
+  /** Filename in /public/assets/projects/ */
+  imageFile: string;
   description: string;
+  role?: string;
+  period?: string;
   /** CSS gradient stop colours [from, to] */
   gradient: [string, string];
   url: string;
-  /** IDs from SKILLS catalogue in skills.ts */
+  websiteUrl?: string;
   techIds: string[];
   category: ProjectCategory;
   status: ProjectStatus;
@@ -30,9 +30,28 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
+    id: "homespace",
+    name: "HomeSpace",
+    imageFile: "homespace.png",
+    description:
+      "Graduation capstone for finding and renting homes, with a RAG-powered assistant, real-time chat, and blockchain verification for signed rental contracts.",
+    role: "Team Lead & Full-Stack Developer",
+    period: "Aug – Dec 2026",
+    gradient: ["#10253f", "#19335e"],
+    url: "https://github.com/orgs/homespace-platform/repositories",
+    websiteUrl: "https://www.homespace.id.vn/",
+    techIds: [
+      "java", "spring-boot", "typescript", "nextjs", "react", "react-native",
+      "fastapi", "solidity", "ethereum", "postgresql", "mongodb", "keycloak",
+      "kafka", "fcm", "docker",
+    ],
+    category: "fullstack",
+    status: "completed",
+  },
+  {
     id: "portfolio",
     name: "Nguyen Van Minh Portfolio",
-    imageKey: "portfolio",
+    imageFile: "portfolio.jpg",
     description: "Personal portfolio website with 3-D animations and interactive sections.",
     gradient: ["#6142ff", "#8c3a61"],
     url: "https://nvminh162.id.vn",
@@ -43,7 +62,7 @@ export const PROJECTS: Project[] = [
   {
     id: "aurora",
     name: "Aurora Hotel Management System",
-    imageKey: "aurora",
+    imageFile: "aurora.jpg",
     description: "(Web) Hotel management system for Aurora Hotel.",
     gradient: ["#f9be62", "#9f433e"],
     url: "https://github.com/nvminh162/aurora-hotel-management-system",
@@ -54,7 +73,7 @@ export const PROJECTS: Project[] = [
   {
     id: "chatly",
     name: "Chatly Social Media",
-    imageKey: "chatly",
+    imageFile: "chatly.jpg",
     description: "(Web + Mobile) Social media platform for Chatly.",
     gradient: ["#00a3ff", "#1446fe"],
     url: "https://github.com/giasinguyen/chatly-messaging-platform",
@@ -65,7 +84,7 @@ export const PROJECTS: Project[] = [
   {
     id: "nexatech",
     name: "Nexatech E-Commerce",
-    imageKey: "nexatech",
+    imageFile: "nexatech.jpg",
     description: "(Microservices) E-Commerce platform for Nexatech.",
     gradient: ["#0a0604", "#34260d"],
     url: "https://gitlab.com/software-architecture264301",
@@ -76,7 +95,7 @@ export const PROJECTS: Project[] = [
   {
     id: "zolara",
     name: "Zolara Chat Platform",
-    imageKey: "zolara",
+    imageFile: "zolara.jpg",
     description: "(Mobile) Cross-platform chat application.",
     gradient: ["#01e08b", "#1e1e21"],
     url: "https://github.com/nvminh162/zolara-chat-platform",
@@ -87,7 +106,7 @@ export const PROJECTS: Project[] = [
   {
     id: "shopeefood",
     name: "Shopeefood – Mobile UI",
-    imageKey: "shopeefood",
+    imageFile: "shopeefood.jpg",
     description: "(Mobile) React Native UI clone for Shopeefood.",
     gradient: ["#281f0f", "#fcba00"],
     url: "https://github.com/nvminh162/shopeefood-app",
@@ -98,7 +117,7 @@ export const PROJECTS: Project[] = [
   {
     id: "huongbien1",
     name: "Huong Bien 1",
-    imageKey: "huongbien",
+    imageFile: "huongbien.jpg",
     description: "(Desktop JavaFX) Restaurant management — Single Server.",
     gradient: ["#7b4f22", "#060606"],
     url: "https://github.com/NguyenNguyen0/HuongBien",
@@ -109,7 +128,7 @@ export const PROJECTS: Project[] = [
   {
     id: "huongbien2",
     name: "Huong Bien 2",
-    imageKey: "huongbien",
+    imageFile: "huongbien.jpg",
     description: "(Desktop JavaFX) Restaurant management — Distributed Client-Server.",
     gradient: ["#fd7602", "#242220"],
     url: "https://github.com/NguyenNguyen0/HuongBien2",

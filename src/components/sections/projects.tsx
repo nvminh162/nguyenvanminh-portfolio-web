@@ -81,7 +81,7 @@ const ProjectsSection = () => {
       <SectionHeader
         id="projects"
         title="Projects"
-        desc="Quick hits from my 10+ build lists."
+        desc="Selected web, mobile, and desktop projects."
       />
       <div
         ref={sectionRef}
@@ -93,7 +93,7 @@ const ProjectsSection = () => {
         >
           {PROJECTS.map((project) => (
             <ProjectCard
-              key={project.name}
+              key={project.id}
               project={project}
               isDesktop={isDesktop}
             />
@@ -109,11 +109,6 @@ type ProjectCardProps = {
   isDesktop: boolean;
 };
 
-const imageExtensions: Record<string, string> = {
-  jiniz: "jpg",
-};
-// All current screenshots are .jpg — default fallback used below
-
 const ProjectCard = ({ project, isDesktop }: ProjectCardProps) => {
   const cardRef = useRef<HTMLDivElement>(null);
 
@@ -125,19 +120,9 @@ const ProjectCard = ({ project, isDesktop }: ProjectCardProps) => {
     });
   }, []);
 
-  const imageSrc = `/assets/projects/${project.imageKey}.${
-    imageExtensions[project.imageKey] ?? "jpg"
-  }`;
-
   return (
-    <a
-      href={project.url}
-      target="_blank"
-      rel="noreferrer"
-      className={cn(
-        "overflow-hidden rounded-3xl snap-start link",
-        "flex-shrink-0"
-      )}
+    <article
+      className="relative flex snap-start flex-col overflow-hidden rounded-3xl"
       style={{
         width: "min(90vw, 38rem)",
         maxWidth: isDesktop ? "calc(100vw - 2rem)" : "calc(100vw - 4rem)",
@@ -149,8 +134,7 @@ const ProjectCard = ({ project, isDesktop }: ProjectCardProps) => {
       <div
         ref={cardRef}
         className={cn(
-          "relative p-6 flex flex-col justify-between max-w-full rounded-3xl",
-          "h-[20rem] sm:h-[22rem] md:h-[26rem]",
+          "relative flex min-h-[22rem] flex-1 flex-col gap-4 rounded-3xl p-6 md:min-h-[26rem]",
           "shadow-lg transition-transform duration-300 hover:-translate-y-2",
           "[transform-style:preserve-3d] [transform:perspective(1000px)] overflow-hidden"
         )}
@@ -160,49 +144,49 @@ const ProjectCard = ({ project, isDesktop }: ProjectCardProps) => {
       >
         <Image
           src="/assets/project-bg.svg"
-          alt="project"
+          alt=""
           className="absolute top-0 left-0 w-full h-full opacity-20 rounded-3xl object-cover pointer-events-none"
           fill
           loading="eager"
         />
-        <Image
-          src={imageSrc}
-          alt={project.name}
-          className={cn(
-            "absolute top-0 bottom-auto left-auto rounded-xl shadow-xl object-contain",
-            "w-[12rem] sm:w-[15rem] md:w-[17rem]",
-            "rotate-[-22.5deg]",
-            "min-w-0 max-h-none",
-            "z-0"
-          )}
-          sizes="(min-width: 1024px) 272px, (min-width: 640px) 240px, 192px"
-          priority={false}
-          style={{ right: "1.5rem", height: "auto" }}
-          width={400}
-          height={400}
+        <a
+          href={project.url}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={project.websiteUrl ? `${project.name} GitHub repositories` : project.name}
+          className="absolute inset-0 z-20 rounded-3xl link focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
         />
-        {!isDesktop && (
-          <div
-            className="absolute bottom-0 left-0 w-full h-20"
-            style={{
-              background: `linear-gradient(0deg, ${project.gradient[0]} 10%, rgba(0,0,0,0) 100%)`,
-            }}
+        <div className="pointer-events-none z-10 text-white" style={{ transform: "translateZ(3rem)" }}>
+          <h3 className="text-xl font-medium sm:text-2xl">{project.name}</h3>
+          {project.period && <p className="mt-1 text-sm">{project.period}</p>}
+        </div>
+        <div className="pointer-events-none relative mx-1 min-h-28 flex-1 sm:mx-3">
+          <Image
+            src={`/assets/projects/${project.imageFile}`}
+            alt=""
+            className="object-contain object-center"
+            sizes="(min-width: 768px) 536px, calc(100vw - 7.5rem)"
+            fill
           />
-        )}
-        <h1
-          className="z-10 text-xl font-medium sm:text-2xl text-white"
-          style={{ transform: "translateZ(3rem)" }}
-        >
-          {project.name}
-        </h1>
-        <h2
-          className="z-10 text-sm font-normal tracking-wide text-white"
-          style={{ transform: "translateZ(0.8rem)" }}
-        >
-          {project.description}
-        </h2>
+        </div>
+        <div className="pointer-events-none z-10 space-y-2 text-sm text-white" style={{ transform: "translateZ(0.8rem)" }}>
+          {project.role && <p className="font-medium">{project.role}</p>}
+          <p className="tracking-wide">{project.description}</p>
+          {project.websiteUrl && <p className="py-1 font-medium underline">GitHub repositories</p>}
+        </div>
       </div>
-    </a>
+      {project.websiteUrl && (
+        <a
+          href={project.websiteUrl}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`${project.name} live site`}
+          className="link absolute bottom-6 right-6 z-30 rounded-full bg-white px-3 py-1 text-sm font-medium text-slate-900 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          Live site
+        </a>
+      )}
+    </article>
   );
 };
 
