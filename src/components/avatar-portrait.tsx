@@ -1,11 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
-import { useTheme } from "next-themes";
 import { useAvatar, type AvatarVariant } from "@/contexts/avatar-context";
-import { portraitAssets } from "@/data/assets";
 import { usePreloader } from "./preloader";
 import { useMediaQuery } from "@/hooks/use-media-query";
 
@@ -33,20 +30,8 @@ const spring = { type: "spring" as const, stiffness: 180, damping: 22 };
 
 const AvatarPortrait = () => {
   const { variant } = useAvatar();
-  const { resolvedTheme } = useTheme();
   const { isLoading } = usePreloader();
   const isMobile  = useMediaQuery("(max-width: 767px)");
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    const frame = window.requestAnimationFrame(() => setMounted(true));
-    return () => window.cancelAnimationFrame(frame);
-  }, []);
-
-  const portraitSrc =
-    mounted && resolvedTheme === "light"
-      ? portraitAssets.light
-      : portraitAssets.dark;
 
   const animate = variant
     ? CONFIG[variant][isMobile ? "mobile" : "desktop"]
@@ -78,12 +63,12 @@ const AvatarPortrait = () => {
           >
             <div className="relative h-full w-full rounded-full overflow-hidden ring-1 ring-white/25 bg-black/25">
               <Image
-                src={portraitSrc}
+                src="https://avatars.githubusercontent.com/u/121565657?v=4"
                 alt="Nguyen Van Minh portrait"
                 fill
                 sizes="(max-width: 768px) 16.5rem, 24rem"
                 className="object-cover scale-[1.08]"
-                priority
+                preload
               />
             </div>
           </motion.div>

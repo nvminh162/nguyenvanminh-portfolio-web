@@ -8,11 +8,6 @@ export const logoAssets = {
   light: "/logo/nguyenvanminh-logo-only-light.png",
 } as const;
 
-export const portraitAssets = {
-  dark:  "/avatars/nvminh162-dark.png",
-  light: "/avatars/nvminh162-light.png",
-} as const;
-
 const cvFileName = "NguyenVanMinh_FullStack_CV.pdf";
 
 export const cvAssets = {
