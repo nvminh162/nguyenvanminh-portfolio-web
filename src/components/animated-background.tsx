@@ -11,7 +11,6 @@ gsap.registerPlugin(ScrollTrigger);
 
 /**
  * AnimatedBackground — handles URL hash sync while scrolling.
- * Portrait avatar is now managed by AvatarPortrait + AvatarContext.
  */
 const AnimatedBackground = () => {
   const isMobile = useMediaQuery("(max-width: 767px)");

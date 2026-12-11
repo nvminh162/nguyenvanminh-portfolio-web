@@ -76,20 +76,21 @@ const ProjectsSection = () => {
   return (
     <section
       id="projects"
-      className="relative max-w-7xl mx-auto px-4 md:px-8 py-16 md:py-24"
+      className="relative py-16 md:py-24"
     >
       <SectionHeader
         id="projects"
         title="Projects"
         desc="Selected web, mobile, and desktop projects."
+        className="mx-auto max-w-7xl px-4 md:px-8"
       />
       <div
         ref={sectionRef}
-        className="mt-10 overflow-x-hidden w-screen max-w-none -mx-[calc(50vw-50%)]"
+        className="mt-10 w-full overflow-x-hidden"
       >
         <div
           ref={trackRef}
-          className="flex gap-8 overflow-visible pb-6 snap-x snap-mandatory w-max"
+          className="mx-auto flex w-max snap-x snap-mandatory gap-8 overflow-visible pb-6"
         >
           {PROJECTS.map((project) => (
             <ProjectCard
