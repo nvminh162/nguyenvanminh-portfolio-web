@@ -271,7 +271,7 @@ export default function RadialMenu() {
       {shockwaves.map(sw => (
         <Shockwave key={sw.id} data={sw} />
       ))}
-      <RightClickHint dismissed={isOpen} />
+      <RightClickHint />
     </>
   );
 }
