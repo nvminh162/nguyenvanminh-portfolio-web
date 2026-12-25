@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 import { BoxReveal } from "../reveal-animations";
-import { ReactNode } from "react";
+import { ReactNode, useEffect, useRef } from "react";
 
 export const SectionHeader = ({
   id,
@@ -13,8 +13,37 @@ export const SectionHeader = ({
   desc?: string;
   className?: string;
 }) => {
+  const headerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header || !["summary", "skills", "resume"].includes(id)) return;
+
+    // Clip the scrolling cards and PDF, leaving the star field visible behind the title.
+    const content = header.parentElement!.querySelectorAll<HTMLElement>(":scope > div ~ div");
+    const update = () => {
+      const bottom = header.getBoundingClientRect().bottom;
+      content.forEach((element) => {
+        const overlap = bottom - element.getBoundingClientRect().top;
+        element.style.clipPath = overlap > 0 ? `inset(${overlap}px -1rem -1rem)` : "";
+      });
+    };
+
+    update();
+    window.addEventListener("scroll", update);
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      content.forEach((element) => { element.style.clipPath = ""; });
+    };
+  }, [id]);
+
   return (
-    <div className={cn("top-[70px] sticky mb-96", className)}>
+    <div
+      ref={headerRef}
+      className={cn("sticky top-[70px] mb-96", className)}
+    >
       <BoxReveal width="100%">
         <h2
           className={cn(

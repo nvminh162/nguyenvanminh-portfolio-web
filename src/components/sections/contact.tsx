@@ -44,7 +44,7 @@ const ContactInfoSection = () => (
   <SectionWrapper id="contact" className="min-h-fit py-20 max-w-5xl mx-auto">
     <SectionHeader
       id="contact"
-      className="relative mb-14"
+      className="static mb-14"
       title={
         <>
           CONNECT <br />

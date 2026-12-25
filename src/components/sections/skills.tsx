@@ -9,21 +9,16 @@ const SkillsSection = () => {
   return (
     <SectionWrapper
       id="skills"
-      className="flex flex-col items-center justify-center min-h-[120dvh] md:min-h-[220dvh] py-20"
+      className="flex flex-col items-center justify-center min-h-[100dvh] py-20"
     >
-      <div className="w-full max-w-4xl px-4 md:px-8 mx-auto" id="skills">
+      <div className="w-full max-w-4xl px-4 md:px-8 mx-auto">
         <SectionHeader
           id="skills"
           title="Skills"
-          className="mb-12 md:mb-20 mt-0"
+          className="mb-12 md:mb-16 mt-0"
         />
 
-        <div
-          className="relative flex flex-col gap-8 md:block"
-          style={{
-            minHeight: `calc(${SKILL_GROUPS.length} * 70vh)`,
-          }}
-        >
+        <div className="grid gap-8">
           {SKILL_GROUPS.map((group, index) => (
             <SkillGroupCard key={group.id} group={group} index={index} />
           ))}
@@ -42,11 +37,6 @@ const SkillGroupCard = ({
 }) => {
   return (
     <motion.div
-      className="sticky top-40 md:top-52 max-w-3xl"
-      style={{
-        zIndex: index + 1,
-        paddingTop: index === 0 ? 0 : index * 95,
-      }}
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: index * 0.1, ease: "easeOut" }}
@@ -54,7 +44,7 @@ const SkillGroupCard = ({
     >
       <Card className="bg-card text-card-foreground border-border shadow-sm hover:border-primary/20 hover:shadow-md transition-colors duration-300">
         <CardHeader className="pb-3">
-          <div className="flex flex-row items-start justify-between gap-4">
+          <div className="flex flex-col items-start gap-3 sm:flex-row sm:justify-between sm:gap-4">
             <div className="space-y-1">
               <CardTitle className="text-xl font-bold tracking-tight">
                 {group.title}

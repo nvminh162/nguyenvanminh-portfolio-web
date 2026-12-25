@@ -15,7 +15,7 @@ import SectionWrapper from "../ui/section-wrapper";
 const CollaborateSection = () => {
   return (
     <SectionWrapper id="collaborate" className="min-h-[100dvh] max-w-7xl mx-auto">
-      <SectionHeader id='collaborate' className="relative mb-14" title={
+      <SectionHeader id='collaborate' className="static mb-14" title={
         <>
           LET&apos;S <br />
           COLLABORATE
