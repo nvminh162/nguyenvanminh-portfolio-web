@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { Inter, Archivo_Black } from "next/font/google";
 import "./globals.css";
 import { config } from "@/data/config";
-import { Analytics } from "@vercel/analytics/next"
-import { SpeedInsights } from "@vercel/speed-insights/next"
 
 import Header from "@/components/header/header";
 import Footer from "@/components/footer/footer";
@@ -77,11 +75,6 @@ export default function RootLayout({
     <html lang="en" className={[inter.variable, archivoBlack.variable, "font-display"].join(" ")} suppressHydrationWarning>
       <head>
         <Script
-          defer
-          src={process.env.UMAMI_DOMAIN}
-          data-website-id={process.env.UMAMI_SITE_ID}
-        ></Script>
-        <Script
           id="ld-json-site"
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -102,8 +95,6 @@ export default function RootLayout({
             }),
           }}
         />
-        <Analytics />
-        <SpeedInsights />
       </head>
       <body suppressHydrationWarning>
         <Providers>

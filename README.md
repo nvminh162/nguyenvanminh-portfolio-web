@@ -100,11 +100,9 @@ This repository contains the full source code for Nguyen Van Minh's personal por
 
 | Technology | Role |
 |---|---|
-| [Nodemailer](https://nodemailer.com) | Transactional email via contact form API route |
+| [Resend](https://resend.com) | Transactional email via contact form API route |
 | [Zod](https://zod.dev) | Runtime schema validation for API payloads |
 | [Socket.IO Client](https://socket.io) | Real-time communication layer |
-| [Vercel Analytics](https://vercel.com/analytics) | Traffic analytics |
-| [Vercel Speed Insights](https://vercel.com/docs/speed-insights) | Core Web Vitals monitoring |
 
 ---
 
@@ -190,19 +188,13 @@ cp .env.example .env.local
 
 ### Environment Variables
 
-Create a `.env.local` file in the project root and populate the following keys:
+Use `.env.example` as the template for the environment variables. Set the same contact form variables in Vercel's Production environment before deploying.
 
 ```env
-# Nodemailer — transactional email for the contact form
-MAIL_HOST=smtp.gmail.com
-MAIL_PORT=465
-MAIL_USER=your-email@gmail.com
-MAIL_PASS=your-app-password
-MAIL_TO=nvminh162@gmail.com
-
-# Umami Analytics (optional)
-UMAMI_DOMAIN=https://your-umami-instance/script.js
-UMAMI_SITE_ID=your-site-id
+# Resend — transactional email for the contact form
+RESEND_API_KEY=
+RESEND_FROM_EMAIL=hi@nvminh162.id.vn
+CONTACT_TO=nvminh162@gmail.com
 ```
 
 ### Development
