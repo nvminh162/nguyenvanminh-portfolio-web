@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Theme-aware static asset paths.
-// All paths are relative to /public.
+// The CV path is proxied by next.config.ts.
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const logoAssets = {
