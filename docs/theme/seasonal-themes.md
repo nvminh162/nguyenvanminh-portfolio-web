@@ -1,6 +1,6 @@
 # Seasonal themes
 
-The [theme guide](README.md) lists available themes in both colour modes. The design table includes planned events.
+All ten themes are available in both colour modes. The [theme guide](README.md) explains how to preview or dismiss the active event.
 
 ## Feature boundaries and removal
 
@@ -71,7 +71,7 @@ The [calendar](../../src/components/seasonal/calendar.ts) runs in the browser an
 | 16 April 2027 | `hung-kings` | Tenth day of the third lunar month |
 | 15 September 2027 | `mid-autumn` | Full moon of the eighth lunar month |
 
-These examples use the [2027 Vietnamese lunar calendar](https://tao.inti.foundation/ngay-le-am-lich) and assume all themes are enabled. Run `node --test tests/seasonal.test.mjs` with Node.js 22.18+ to check the full catalogue independently of which effects are enabled.
+These examples use the [2027 Vietnamese lunar calendar](https://tao.inti.foundation/ngay-le-am-lich). Run `node --test tests/seasonal.test.mjs` with Node.js 22.18+ to check the calendar boundaries, event priority and preview choices.
 
 ## Visual design
 
@@ -125,6 +125,10 @@ The [Mid-Autumn Festival](../../src/components/seasonal/mid-autumn.tsx) adds rab
 
 A [witch hat](../../src/components/seasonal/witch-hat.svg) sits above the eyes for [Halloween](../../src/components/seasonal/halloween.tsx). Bats cross the corners above carved pumpkins. An orange and purple glow follows mouse movement behind the content on devices with a fine pointer. Touch input skips the glow. Reduced motion keeps the bats still and disables the glow.
 
+### Christmas
+
+For [Christmas](../../src/components/seasonal/christmas.tsx), [lights](../../src/components/seasonal/lights.svg) hang below the header and [stars](../../src/components/seasonal/logo-stars.svg) surround the original logo in both colour modes. A [Santa hat](../../src/components/seasonal/santa-hat.svg) sits on the portrait. Snowflakes of different sizes drift at different speeds above evergreen trees and presents. Mobile screens show half as many flakes. Reduced motion stops snowfall and keeps the lights steady.
+
 ### Event designs
 
 | Theme | Portrait | Scene and interaction | Reaction palette |
@@ -158,7 +162,8 @@ Direct links with `/?season=<theme-id>` open an enabled event once. The seasonal
 | `/?season=mid-autumn` | Show the moon, lanterns and jade rabbit |
 | `/?season=halloween` | Show the Halloween decorations |
 | `/?season=new-year#projects` | Open Projects with New Year reactions and retain the preview when returning to the hero |
-| `/?season=christmas` | Fall back to Auto while Christmas is disabled |
+| `/?season=christmas` | Show Christmas with snow, gifts and header lights |
+| `/?season=unknown` | Fall back to Auto |
 | `/?season=default` | Show the original portfolio even during a holiday |
 
 Selecting **Auto** or reloading restores calendar selection. A preview never changes the theme for other visitors.

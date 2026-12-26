@@ -11,6 +11,7 @@ const HungKings = dynamic(() => import("./hung-kings"), { ssr: false });
 const Vietnam = dynamic(() => import("./vietnam"), { ssr: false });
 const MidAutumn = dynamic(() => import("./mid-autumn"), { ssr: false });
 const Halloween = dynamic(() => import("./halloween"), { ssr: false });
+const Christmas = dynamic(() => import("./christmas"), { ssr: false });
 
 const newYearReactions = [
   { id: "fireworks", emoji: "🎆", label: "Fireworks", color: "#7c3aed" },
@@ -84,6 +85,15 @@ const halloweenReactions = [
   { id: "candy", emoji: "🍬", label: "Candy", color: "#db2777" },
 ];
 
+const christmasReactions = [
+  { id: "christmas-tree", emoji: "🎄", label: "Christmas tree", color: "#047857" },
+  { id: "santa", emoji: "🎅", label: "Santa", color: "#dc2626" },
+  { id: "snowflake", emoji: "❄️", label: "Snowflake", color: "#0284c7" },
+  { id: "gift", emoji: "🎁", label: "Gift", color: "#d97706" },
+  { id: "snowman", emoji: "⛄", label: "Snowman", color: "#0891b2" },
+  { id: "reindeer", emoji: "🦌", label: "Reindeer", color: "#a16207" },
+];
+
 const themes = [
   { id: "new-year", Effect: NewYear, reactions: newYearReactions },
   { id: "lunar-new-year", Effect: LunarNewYear, reactions: tetReactions },
@@ -94,6 +104,7 @@ const themes = [
   { id: "vietnam", Effect: Vietnam, reactions: vietnamReactions },
   { id: "mid-autumn", Effect: MidAutumn, reactions: midAutumnReactions },
   { id: "halloween", Effect: Halloween, reactions: halloweenReactions },
+  { id: "christmas", Effect: Christmas, reactions: christmasReactions },
 ];
 
 export default function SeasonalOverlays() {

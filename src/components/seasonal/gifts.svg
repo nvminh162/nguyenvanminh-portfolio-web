@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 250">
+  <defs>
+    <linearGradient id="pine"><stop stop-color="#064a40"/><stop offset="1" stop-color="#4eaf82"/></linearGradient>
+    <linearGradient id="red"><stop stop-color="#960c2f"/><stop offset=".4" stop-color="#fd4d4c"/><stop offset="1" stop-color="#ba1135"/></linearGradient>
+    <linearGradient id="gold"><stop stop-color="#ffb525"/><stop offset=".55" stop-color="#fff4b5"/><stop offset="1" stop-color="#e09013"/></linearGradient>
+    <g id="tree">
+      <path d="M72 5L26 83L46 76L10 148L35 140L0 205Q68 232 145 205L111 144L133 151L99 76L117 83Z" fill="url(#pine)"/>
+      <path d="M37 77Q71 92 109 77M21 143Q69 167 125 143" fill="none" stroke="#dafff5" stroke-width="6" stroke-linecap="round"/>
+      <path d="M72 0L79 18L99 18L83 31L88 50L72 38L56 50L61 31L45 18L65 18Z" fill="url(#gold)"/>
+      <g fill="url(#red)"><circle cx="48" cy="116" r="10"/><circle cx="87" cy="61" r="8"/><circle cx="103" cy="174" r="12"/></g>
+      <g fill="url(#gold)"><circle cx="79" cy="132" r="7"/><circle cx="31" cy="175" r="9"/><circle cx="91" cy="105" r="6"/></g>
+    </g>
+    <g id="parcel">
+      <rect y="10" width="104" height="82" rx="4"/>
+      <rect x="-4" width="112" height="22" rx="3" stroke="#480326" stroke-opacity=".24"/>
+      <path d="M43 0H61V92H43Z" fill="url(#gold)"/>
+      <path d="M52 0C22 3 9 -23 24 -27Q40 -31 52 0C77 -46 103 -17 78 -6Q70 -2 52 0Z" fill="none" stroke="url(#gold)" stroke-width="8"/>
+    </g>
+  </defs>
+  <use href="#tree" transform="translate(53 77) scale(.72)"/>
+  <use href="#tree" transform="translate(-20 13)"/>
+  <use href="#parcel" transform="translate(78 143) rotate(-6)" fill="url(#red)"/>
+  <use href="#parcel" transform="translate(169 183) rotate(5) scale(.67)" fill="url(#pine)"/>
+  <use href="#parcel" transform="translate(24 192) scale(.58)" fill="url(#pine)"/>
+  <path d="M0 226Q60 201 127 232Q224 221 330 250H0Z" fill="#d3f2ff"/>
+</svg>

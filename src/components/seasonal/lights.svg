@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 24">
+  <path d="M0 2Q60 17 120 2Q180 17 240 2" stroke="#2a795f" stroke-width="1.5" fill="none"/>
+  <defs><g id="light">
+    <rect x="-2.5" width="5" height="4" fill="#32665b"/>
+    <ellipse cy="8" rx="4" ry="5.5"/>
+    <ellipse cx="-1" cy="7" rx="1" ry="2" fill="white" opacity=".75"/>
+  </g></defs>
+  <use href="#light" x="15" y="5" fill="#ff4655"/><use href="#light" x="45" y="9" fill="#ffba24"/>
+  <use href="#light" x="75" y="9" fill="#26be9a"/><use href="#light" x="105" y="5" fill="#659afa"/>
+  <use href="#light" x="135" y="5" fill="#ffba24"/><use href="#light" x="165" y="9" fill="#ff4655"/>
+  <use href="#light" x="195" y="9" fill="#26be9a"/><use href="#light" x="225" y="5" fill="#ffba24"/>
+</svg>

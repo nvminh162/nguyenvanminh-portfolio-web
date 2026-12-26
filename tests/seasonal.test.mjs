@@ -19,16 +19,29 @@ test("the full calendar follows Vietnam midnight, inclusive ranges and Tết pri
     ["2027-02-16", "default"],
     ["2028-02-14", "valentine"],
     ["2027-03-08", "womens-day"],
+    ["2027-03-31", "default"],
     ["2027-04-01", "april-fools"],
+    ["2027-04-02", "default"],
+    ["2027-04-15", "default"],
     ["2027-04-16", "hung-kings"],
+    ["2027-04-17", "default"],
+    ["2027-04-28", "default"],
     ["2027-04-29", "vietnam"],
     ["2027-05-01", "vietnam"],
     ["2027-05-02", "default"],
+    ["2027-08-31", "default"],
+    ["2027-09-01", "vietnam"],
     ["2027-09-03", "vietnam"],
+    ["2027-09-04", "default"],
+    ["2027-09-11", "default"],
     ["2027-09-12", "mid-autumn"],
     ["2027-09-15", "mid-autumn"],
+    ["2027-09-16", "mid-autumn"],
     ["2027-09-17", "default"],
+    ["2027-10-24", "default"],
+    ["2027-10-25", "halloween"],
     ["2027-10-31", "halloween"],
+    ["2027-11-01", "default"],
     ["1995-09-09", "mid-autumn"],
     ["1995-10-08", "default"], // Repeated eighth lunar month.
   ];
@@ -97,7 +110,8 @@ test("Women's Day runs from March 7 through March 8 in Vietnam", () => {
   assert.equal(calendarSeason(end, availableSeasons), "default");
 });
 
-test("preview and automatic selection skip unavailable themes", () => {
+test("the selector offers all ten events and rejects unknown IDs", () => {
+  assert.equal(availableSeasons.length, 10);
   assert.equal(previewChoice(null), "auto");
   assert.equal(previewChoice("unknown"), "auto");
   assert.equal(previewChoice("default"), "default");
