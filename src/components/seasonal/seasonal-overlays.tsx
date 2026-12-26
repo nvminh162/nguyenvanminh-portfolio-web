@@ -4,6 +4,7 @@ import { useSeasonalTheme } from "./use-seasonal-theme";
 
 const NewYear = dynamic(() => import("./new-year"), { ssr: false });
 const LunarNewYear = dynamic(() => import("./lunar-new-year"), { ssr: false });
+const Valentine = dynamic(() => import("./valentine"), { ssr: false });
 
 const newYearReactions = [
   { id: "fireworks", emoji: "🎆", label: "Fireworks", color: "#7c3aed" },
@@ -23,15 +24,28 @@ const tetReactions = [
   { id: "dragon", emoji: "🐉", label: "Dragon", color: "#059669" },
 ];
 
+const valentineReactions = [
+  { id: "love", emoji: "❤️", label: "Love", color: "#e11d48" },
+  { id: "cupid", emoji: "💘", label: "Cupid", color: "#db2777" },
+  { id: "rose", emoji: "🌹", label: "Rose", color: "#be123c" },
+  { id: "letter", emoji: "💌", label: "Love letter", color: "#ec4899" },
+  { id: "teddy", emoji: "🧸", label: "Teddy bear", color: "#b45309" },
+  { id: "gift", emoji: "💝", label: "Gift", color: "#f43f5e" },
+];
+
+const themes = [
+  { id: "new-year", Effect: NewYear, reactions: newYearReactions },
+  { id: "lunar-new-year", Effect: LunarNewYear, reactions: tetReactions },
+  { id: "valentine", Effect: Valentine, reactions: valentineReactions },
+];
+
 export default function SeasonalOverlays() {
   const { active, midnight } = useSeasonalTheme();
-  const newYear = active === "new-year";
-  const tet = active === "lunar-new-year";
+  const theme = themes.find(({ id }) => id === active);
   return (
     <>
-      <RadialMenu items={newYear ? newYearReactions : tet ? tetReactions : undefined} />
-      {newYear && <NewYear midnight={midnight} />}
-      {tet && <LunarNewYear midnight={midnight} />}
+      <RadialMenu items={theme?.reactions} />
+      {theme && <theme.Effect midnight={midnight} />}
     </>
   );
 }

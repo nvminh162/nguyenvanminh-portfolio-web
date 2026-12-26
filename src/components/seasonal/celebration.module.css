@@ -44,6 +44,7 @@
 }
 
 .halo {
+  filter: var(--halo-filter, none);
   inset: -3px;
   border-radius: 50%;
   border: 1px solid #efc05b;
@@ -71,7 +72,7 @@
 
 .wish {
   --paper: #fffaf0;
-  --edge: #d7af5d;
+  --edge: var(--accent-edge, #d7af5d);
   z-index: 1;
   bottom: calc(100% + 1rem);
   left: min(76%, calc(50% + 23vw - 17.5rem));
@@ -88,7 +89,7 @@
 
 :global(.dark) .wish {
   --paper: #171923;
-  --edge: #c9a45e;
+  --edge: var(--accent-edge, #c9a45e);
   color: #fff9ed;
   box-shadow: 0 10px 38px #0005, 0 0 30px #f8ba4217, inset 0 1px #ffffff14;
 }
@@ -122,8 +123,8 @@
   gap: .5rem;
   padding: .5rem .875rem;
   background: var(--badge, #171522);
-  border: 1px solid #ebbb57;
-  color: #ffde8d;
+  border: 1px solid var(--accent-edge, #ebbb57);
+  color: var(--badge-text, #ffde8d);
   border-radius: 999px;
   white-space: nowrap;
   font: 600 clamp(.75rem, 1vw, .9rem) var(--font-inter), sans-serif;

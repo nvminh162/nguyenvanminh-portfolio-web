@@ -1,0 +1,95 @@
+.scene {
+  background:
+    radial-gradient(ellipse 38% 60% at 0 20%, #ff699f30, transparent),
+    radial-gradient(ellipse 50% 68% at 100% 62%, #f4367026, transparent),
+    radial-gradient(ellipse 65% 42% at 30% 110%, #fc528934, transparent);
+}
+
+.scene::before,
+.scene::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: min(36vw, 56vh);
+  aspect-ratio: 2;
+  background: url("./heart-ribbon.svg") center / contain no-repeat;
+}
+
+.scene::after {
+  right: 0;
+  width: min(29vw, 46vh);
+  transform: scaleX(-1);
+}
+
+:global(#portrait-frame):has(.badgeHeart) {
+  --halo-filter: hue-rotate(-62deg);
+  --accent-edge: #f58aa6;
+  --badge: linear-gradient(115deg, #7c123c, #ad1346, #770d31);
+  --badge-text: #fff1f4;
+  box-shadow: 0 0 0 6px #f54878, 0 0 56px #ed397c70;
+}
+
+.heart,
+.trail svg {
+  position: absolute;
+  pointer-events: none;
+  color: #f64b80;
+  fill: currentColor;
+}
+
+.heart {
+  opacity: .46;
+  transform: rotate(-18deg);
+  stroke-width: 1.25;
+}
+
+.heart:nth-child(3n) {
+  color: #ff8fa9;
+  transform: rotate(15deg);
+}
+
+.heart:nth-child(4n + 2) {
+  fill: none;
+  transform: rotate(22deg);
+}
+
+.trail {
+  position: fixed;
+  pointer-events: none;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+}
+
+.trail svg {
+  top: -7px;
+  left: -7px;
+  opacity: 0;
+}
+
+.trail svg:nth-child(even) {
+  color: #ff99ba;
+}
+
+@media (max-width: 47.99rem) {
+  .scene::before,
+  .scene::after {
+    width: 48vw;
+  }
+  .heart { scale: .65; }
+  .heart:nth-child(n + 11) { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .heart {
+    --heart-start: 100%;
+    animation: rise linear infinite;
+  }
+}
+
+@keyframes rise {
+  0% { translate: 0 0; opacity: 0; }
+  18%, 75% { opacity: .6; }
+  48% { translate: 2vw -53vh; rotate: 24deg; }
+  100% { translate: -2vw -110vh; rotate: -16deg; opacity: 0; }
+}

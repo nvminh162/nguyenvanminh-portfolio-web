@@ -23,7 +23,7 @@ type CelebrationProps = {
   fireworks: boolean;
   wish: string;
   greeting: ReactNode;
-  children: ReactNode;
+  children?: ReactNode;
 };
 
 export default function Celebration({ className, scene, fireworks, wish, greeting, children }: CelebrationProps) {

@@ -1,6 +1,6 @@
 # Seasonal themes
 
-**New Year** and **Lunar New Year** are available in both colour modes. The other eight events are designs only. The [theme guide](README.md) explains how to preview or dismiss the active event.
+**New Year**, **Lunar New Year** and **Valentine’s Day** are available in both colour modes. The other seven themes are designs only. The [theme guide](README.md) explains how to preview or dismiss the active event.
 
 ## Feature boundaries and removal
 
@@ -11,7 +11,7 @@ Seasonal behaviour lives in [src/components/seasonal/](../../src/components/seas
 | Calendar and preview | The [catalogue](../../src/components/seasonal/config.ts) defines IDs, names, dates and priority in array order. Set an event's `enabled` flag to `true` with its implementation. The [hook](../../src/components/seasonal/use-seasonal-theme.ts), menu and URL validation use the same filtered list. |
 | Seasonal selector | The [header](../../src/components/header/header.tsx) shows the [selector](../../src/components/seasonal/seasonal-selector.tsx) immediately left of the light/dark button on the homepage in production and development. It uses [Button](../../src/components/ui/button.tsx) and [DropdownMenu](../../src/components/ui/dropdown-menu.tsx) with radio items. |
 | Colour mode | Leave the [light/dark toggle](../../src/components/theme/funny-theme-toggle.tsx), its preference and `next-themes` independent. Switching seasons must preserve the selected colour mode, and vice versa. |
-| Visual effects | [AppOverlays](../../src/components/app-overlays.tsx) mounts the seasonal overlays on the homepage. They provide optional items to the radial menu and dynamically load [New Year](../../src/components/seasonal/new-year.tsx) or [Lunar New Year](../../src/components/seasonal/lunar-new-year.tsx). The [shared celebration component](../../src/components/seasonal/celebration.tsx) uses React portals to attach the fixed background to the main element and decorations to the portrait frame. The original particle canvas and cursor remain independent. |
+| Visual effects | [AppOverlays](../../src/components/app-overlays.tsx) mounts the seasonal overlays on the homepage. Each enabled theme ID maps to its reactions and a dynamically loaded component for [New Year](../../src/components/seasonal/new-year.tsx), [Lunar New Year](../../src/components/seasonal/lunar-new-year.tsx) or [Valentine’s Day](../../src/components/seasonal/valentine.tsx). The [shared celebration component](../../src/components/seasonal/celebration.tsx) uses React portals to attach the fixed background to the main element and decorations to the portrait frame. The original particle canvas and cursor remain independent. |
 
 ### Selector behaviour
 
@@ -92,13 +92,19 @@ The speech bubble draws one of eight English wishes when the theme opens. At mid
 
 The [Tết scene](../../src/components/seasonal/lunar-new-year.module.css) frames each section with swinging [lanterns](../../src/components/seasonal/lantern.svg), pink peach blossoms and [yellow apricot blossoms](../../src/components/seasonal/blossoms.svg). Flowers and lucky envelopes drift down the sides at lower density on mobile. Reduced motion keeps the lanterns, frame and any fireworks static and hides falling items.
 
+### Valentine’s Day
+
+A rose frame surrounds the original portrait and leaves the face unobstructed. A heart beside “Happy Valentine’s Day” sits in the badge below the portrait. The speech bubble picks one of eight [English wishes](../../src/components/seasonal/valentine.tsx) when the theme opens and keeps it while scrolling or switching colour modes.
+
+A soft pink glow and [ribbon hearts](../../src/components/seasonal/heart-ribbon.svg) frame all homepage sections. Hearts float up the sides at half density on mobile. With a fine pointer, mouse movement leaves a short trail of hearts that fade in under half a second. The trail ignores touch input. Reduced motion keeps the background hearts still and disables the trail.
+
 ### Event designs
 
 | Theme | Portrait | Scene and interaction | Reaction palette |
 | --- | --- | --- | --- |
 | `new-year` | Shimmering gold frame and a speech bubble with a random wish | Gold ribbons, confetti and fireworks across all sections. Count down to midnight on 31 December, then show the new year. | 🎆 🎇 🎉 🥂 🍾 ✨ |
 | `lunar-new-year` | Traditional khăn đóng | Falling yellow apricot and peach blossoms, red lanterns and lucky envelopes. Show the Vietnamese zodiac animal for the incoming lunar year, with fireworks and a greeting at midnight. | 🧧 🌸 🍊 🏮 💰 🐉 |
-| `valentine` | Heart-shaped glasses | Floating hearts, a soft pink glow and a short heart trail behind the pointer. | ❤️ 💘 🌹 💌 🧸 💝 |
+| `valentine` | Rose frame and a random wish | Floating hearts, ribbon hearts, a soft pink glow and a short mouse trail. | ❤️ 💘 🌹 💌 🧸 💝 |
 | `womens-day` | Flower crown | Rose and tulip petals, small corner flowers and a bloom on interaction. | 🌹 🌷 🌸 💐 🌻 💖 |
 | `april-fools` | Novelty glasses and moustache | Occasional fish and bubbles. The portrait hides a playful surprise. Avoid fake errors or disruptive controls. | 🐟 🤡 😂 🐠 🤣 🙃 |
 | `hung-kings` | Original portrait | Subtle Đông Sơn drum patterns and slow Chim Lạc motifs in bronze, antique gold and deep red. Keep the presentation understated. | Default |
@@ -117,6 +123,7 @@ Direct links with `/?season=<theme-id>` open an enabled event once. The seasonal
 | `/` | Select the theme from the calendar |
 | `/?season=new-year` | Show New Year regardless of the date |
 | `/?season=lunar-new-year` | Show Tết with the zodiac for the current year in Vietnam |
+| `/?season=valentine` | Show Valentine’s Day even during Tết |
 | `/?season=new-year#projects` | Open Projects with New Year reactions and retain the preview when returning to the hero |
 | `/?season=christmas` | Fall back to Auto while Christmas is disabled |
 | `/?season=default` | Show the original portfolio even during a holiday |

@@ -76,6 +76,17 @@ test("Tết uses the incoming Vietnamese zodiac and celebrates the first lunar d
   assert.equal(lunarNewYearDisplay(Date.parse("2026-12-26")).animal, "Horse");
 });
 
+test("Valentine's Day covers February 12–14 in Vietnam unless Tết takes priority", () => {
+  assert.equal(previewChoice("valentine"), "valentine");
+  const start = Date.parse("2028-02-11T17:00:00Z");
+  const end = Date.parse("2028-02-14T17:00:00Z");
+  assert.equal(calendarSeason(start - 1, availableSeasons), "default");
+  assert.equal(calendarSeason(start, availableSeasons), "valentine");
+  assert.equal(calendarSeason(end - 1, availableSeasons), "valentine");
+  assert.equal(calendarSeason(end, availableSeasons), "default");
+  assert.equal(calendarSeason(Date.parse("2027-02-14T08:00:00Z"), availableSeasons), "lunar-new-year");
+});
+
 test("preview and automatic selection skip unavailable themes", () => {
   assert.equal(previewChoice(null), "auto");
   assert.equal(previewChoice("unknown"), "auto");
