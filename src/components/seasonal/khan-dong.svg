@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 128">
+  <defs>
+    <linearGradient id="silk">
+      <stop stop-color="#69081d"/><stop offset=".14" stop-color="#be101f"/>
+      <stop offset=".4" stop-color="#ff4131"/><stop offset=".68" stop-color="#d31122"/>
+      <stop offset=".9" stop-color="#97051c"/><stop offset="1" stop-color="#4f0614"/>
+    </linearGradient>
+    <linearGradient id="gold">
+      <stop stop-color="#b06b17"/><stop offset=".32" stop-color="#ffe194"/>
+      <stop offset=".58" stop-color="#fff2bf"/><stop offset="1" stop-color="#ce842b"/>
+    </linearGradient>
+    <pattern id="brocade" width="32" height="16" patternUnits="userSpaceOnUse">
+      <path d="M0 0L16 8 32 0M0 16L16 8 32 16" stroke="#ffe392" fill="none"/>
+    </pattern>
+  </defs>
+  <path d="M17 121Q11 118 10 106L4 45Q1 23 31 15Q120 -9 209 15Q239 23 236 45L230 106Q229 118 223 121Q121 94 17 121" fill="url(#silk)" stroke="#81081a" stroke-width="3"/>
+  <path d="M9 52Q115 17 231 52L225 116Q120 90 15 116Z" fill="url(#brocade)" opacity=".34"/>
+  <g fill="none" stroke="#64051d" stroke-width="6" opacity=".7">
+    <path id="fold" d="M5 42Q118 -4 235 42M6 57Q118 11 234 57M7 72Q118 26 233 72M9 89Q118 43 231 89"/>
+  </g>
+  <use href="#fold" transform="translate(0 -3)" fill="none" stroke="#ff9771" stroke-width="2"/>
+  <path d="M7 58Q118 12 233 58M14 113Q120 82 226 113" fill="none" stroke="url(#gold)" stroke-width="4"/>
+  <g transform="translate(120 75)" fill="#a50a1e" stroke="url(#gold)" stroke-width="4">
+    <circle r="25"/>
+    <path d="M0 -19L19 0 0 19 -19 0Z"/>
+    <circle r="6" fill="#ffdc75"/>
+  </g>
+</svg>

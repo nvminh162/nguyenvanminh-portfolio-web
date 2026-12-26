@@ -16,22 +16,34 @@ export function newYearDisplay(now: number) {
   return { year, countdown, january };
 }
 
+function lunarDay(date: Date) {
+  const year = date.getUTCFullYear();
+  if (year <= 1200 || year > 2199) return;
+  const { month, day, leap_month } = new SolarDate({
+    year, month: date.getUTCMonth() + 1, day: date.getUTCDate(),
+  }).toLunarDate().get();
+  if (!leap_month) return `${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+}
+
+const zodiac = [
+  "Rat", "Buffalo", "Tiger", "Cat", "Dragon", "Snake",
+  "Horse", "Goat", "Monkey", "Rooster", "Dog", "Pig",
+];
+
+export function lunarNewYearDisplay(now: number) {
+  const date = new Date(now + vietnamOffset);
+  // The entire Tết window falls in the Gregorian year of the incoming zodiac.
+  const year = date.getUTCFullYear();
+  return { year, animal: zodiac[(year - 4) % 12], firstDay: lunarDay(date) === "01-01" };
+}
+
 export function calendarSeason(now: number, events: readonly Season[]) {
   if (!events.length) return "default";
 
   // Read the UTC+7 calendar date without using the visitor's local time zone.
   const date = new Date(now + vietnamOffset);
   const solar = date.toISOString().slice(5, 10);
-  const year = date.getUTCFullYear();
-  let lunar: string | undefined;
-  if (year > 1200 && year <= 2199 && events.some((event) => event.calendar === "lunar")) {
-    const { month, day, leap_month } = new SolarDate({
-      year, month: date.getUTCMonth() + 1, day: date.getUTCDate(),
-    }).toLunarDate().get();
-    if (!leap_month) {
-      lunar = `${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-    }
-  }
+  const lunar = events.some((event) => event.calendar === "lunar") ? lunarDay(date) : undefined;
 
   const match = events.find((event) => {
     const today = event.calendar === "solar" ? solar : lunar;

@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import confetti from "canvas-confetti";
 import { Sparkles } from "lucide-react";
 import { newYearDisplay } from "./calendar";
+import Celebration, { Firework } from "./celebration";
 import styles from "./new-year.module.css";
 
 const wishes = [
@@ -59,21 +59,6 @@ function GoldConfetti() {
   return <canvas ref={ref} aria-hidden="true" className={styles.confetti} />;
 }
 
-function Firework({ className }: { className: string }) {
-  return (
-    <svg aria-hidden="true" className={`${styles.firework} ${className}`} viewBox="-56 -56 112 112">
-      {Array.from({ length: 12 }, (_, i) => (
-        <g key={i} transform={`rotate(${i * 30})`} stroke="currentColor" strokeLinecap="round">
-          <path d="M0 -7V-18 M0 -22V-39 M0 -45V-47" strokeWidth="1.3" />
-          <path d="M2 -12L5 -28 M6 -33L6.2 -34 M5 -14L8 -22" opacity=".7" />
-          <circle cx="14" cy="-36" r=".8" />
-        </g>
-      ))}
-      <circle r="3" fill="currentColor" />
-    </svg>
-  );
-}
-
 function Countdown({ midnight }: { midnight: number }) {
   const [now, setNow] = useState(Date.now);
   useEffect(() => {
@@ -87,34 +72,22 @@ function Countdown({ midnight }: { midnight: number }) {
 
 export default function NewYear({ midnight }: { midnight: number }) {
   const [wish] = useState(() => wishes[Math.floor(Math.random() * wishes.length)]);
-  const portrait = document.getElementById("portrait-frame");
-  const main = portrait?.closest("main");
-  if (!portrait || !main) return null;
   const { year, countdown, january } = newYearDisplay(midnight - 1);
-
   return (
-    <>
-      {createPortal(
-        <div className={styles.scene} aria-hidden="true">
-          <GoldConfetti key={midnight} />
-          <Firework className={styles.leftBurst} />
-          <Firework className={styles.rightBurst} />
-        </div>,
-        main
-      )}
-      {createPortal(
+    <Celebration
+      className={styles.scene}
+      scene={<GoldConfetti key={midnight} />}
+      fireworks
+      wish={wish}
+      greeting={
         <>
-          <div aria-hidden="true" className={styles.halo} />
-          <Firework className="-top-[10%] -left-[32%] w-[49%]" />
-          <Firework className="top-[68%] -right-[29%] w-[41%]" />
-          <p className={styles.wish}>{wish}</p>
-          <div className={styles.greeting}>
-            <Sparkles size={15} aria-hidden="true" />
-            {countdown ? <>{year + 1} in <Countdown midnight={midnight} /></> : `${january ? "Happy New Year" : "Welcome"} ${year}`}
-          </div>
-        </>,
-        portrait
-      )}
-    </>
+          <Sparkles size={15} aria-hidden="true" />
+          {countdown ? <>{year + 1} in <Countdown midnight={midnight} /></> : `${january ? "Happy New Year" : "Welcome"} ${year}`}
+        </>
+      }
+    >
+      <Firework className="-top-[10%] -left-[32%] w-[49%]" />
+      <Firework className="top-[68%] -right-[29%] w-[41%]" />
+    </Celebration>
   );
 }

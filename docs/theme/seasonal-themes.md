@@ -1,6 +1,6 @@
 # Seasonal themes
 
-**New Year** is available in both colour modes. The other nine events are designs only. The [theme guide](README.md) explains how to preview or dismiss the active event.
+**New Year** and **Lunar New Year** are available in both colour modes. The other eight events are designs only. The [theme guide](README.md) explains how to preview or dismiss the active event.
 
 ## Feature boundaries and removal
 
@@ -11,7 +11,7 @@ Seasonal behaviour lives in [src/components/seasonal/](../../src/components/seas
 | Calendar and preview | The [catalogue](../../src/components/seasonal/config.ts) defines IDs, names, dates and priority in array order. Set an event's `enabled` flag to `true` with its implementation. The [hook](../../src/components/seasonal/use-seasonal-theme.ts), menu and URL validation use the same filtered list. |
 | Seasonal selector | The [header](../../src/components/header/header.tsx) shows the [selector](../../src/components/seasonal/seasonal-selector.tsx) immediately left of the light/dark button on the homepage in production and development. It uses [Button](../../src/components/ui/button.tsx) and [DropdownMenu](../../src/components/ui/dropdown-menu.tsx) with radio items. |
 | Colour mode | Leave the [light/dark toggle](../../src/components/theme/funny-theme-toggle.tsx), its preference and `next-themes` independent. Switching seasons must preserve the selected colour mode, and vice versa. |
-| Visual effects | [AppOverlays](../../src/components/app-overlays.tsx) mounts the seasonal overlays on the homepage. They provide optional items to the radial menu and dynamically load [New Year](../../src/components/seasonal/new-year.tsx). React portals attach the fixed background to the main element and the portrait decorations to the portrait frame. The original particle canvas and cursor remain independent. |
+| Visual effects | [AppOverlays](../../src/components/app-overlays.tsx) mounts the seasonal overlays on the homepage. They provide optional items to the radial menu and dynamically load [New Year](../../src/components/seasonal/new-year.tsx) or [Lunar New Year](../../src/components/seasonal/lunar-new-year.tsx). The [shared celebration component](../../src/components/seasonal/celebration.tsx) uses React portals to attach the fixed background to the main element and decorations to the portrait frame. The original particle canvas and cursor remain independent. |
 
 ### Selector behaviour
 
@@ -64,6 +64,7 @@ The [calendar](../../src/components/seasonal/calendar.ts) runs in the browser an
 | 29 December 2026 and 1 January 2027 | `new-year` | One window spans two Gregorian years |
 | 4 January 2027 | `default` | The New Year window has ended |
 | 30 January 2027 | `lunar-new-year` | 23rd day of the last lunar month |
+| 6 February 2027 | `lunar-new-year` | First day of the Year of the Goat, with fireworks and a special wish |
 | 14 February 2027 | `lunar-new-year` | The ninth day of Tết overlaps Valentine’s Day |
 | 16 February 2027 | `default` | Both windows have ended |
 | 16 April 2027 | `hung-kings` | Tenth day of the third lunar month |
@@ -75,11 +76,23 @@ These examples use the [2027 Vietnamese lunar calendar](https://tao.inti.foundat
 
 The design preserves the existing typography, content and layout. Accessories sit over the portrait and scale with its frame. The original GitHub image stays unchanged. Themes without a cursor effect keep the existing cursor.
 
+### New Year
+
 New Year frames the original portrait in gold. A speech bubble displays one of eight [English wishes](../../src/components/seasonal/new-year.tsx), chosen at random when New Year opens. The wish stays the same while scrolling, switching colour modes or counting down. Reloading the page or reactivating the event draws again and can repeat a wish.
 
 The separate badge below the portrait uses the year of the date in Vietnam, including in a preview. For example, a preview on 26 December 2026 reads “Welcome 2026”. On 31 December the badge counts down to 2027. At midnight it switches to “Happy New Year 2027” through 3 January. The badge is informational. To restore the original portrait, background and reactions, choose **Default** in the header calendar menu.
 
-The [fixed background](../../src/components/seasonal/new-year.module.css) sits behind all homepage sections. Fireworks bloom along the sides, [gold ribbons](../../src/components/seasonal/gold-ribbon.svg) shimmer in the lower corners and confetti falls around the edges. The background ignores pointer input. Gold confetti uses fewer particles on mobile and stops when the tab is hidden. Reduced motion disables the seasonal animations and confetti.
+The [fixed background](../../src/components/seasonal/celebration.module.css) sits behind all homepage sections. Fireworks bloom along the sides, [gold ribbons](../../src/components/seasonal/gold-ribbon.svg) shimmer in the lower corners and confetti falls around the edges. The background ignores pointer input. Gold confetti uses fewer particles on mobile and stops when the tab is hidden. Reduced motion disables the seasonal animations and confetti.
+
+### Lunar New Year
+
+The original portrait wears a red and gold [khăn đóng](../../src/components/seasonal/khan-dong.svg). The badge pairs the year in Vietnam with its Vietnamese zodiac animal, including the Buffalo and Cat. The entire event window falls in the Gregorian year of the incoming Tết. A preview on 26 December 2026 reads “Tết 2026 · Year of the Horse”. From 30 January through 15 February 2027 the badge reads “Tết 2027 · Year of the Goat”, including the days before lunar midnight.
+
+The speech bubble draws one of eight English wishes when the theme opens. At midnight in Vietnam on the first day of the first lunar month, fireworks appear and the bubble switches to a Lunar New Year greeting. On the second day the regular wish returns. Previews use the actual date in Vietnam.
+
+The [Tết scene](../../src/components/seasonal/lunar-new-year.module.css) frames each section with swinging [lanterns](../../src/components/seasonal/lantern.svg), pink peach blossoms and [yellow apricot blossoms](../../src/components/seasonal/blossoms.svg). Flowers and lucky envelopes drift down the sides at lower density on mobile. Reduced motion keeps the lanterns, frame and any fireworks static and hides falling items.
+
+### Event designs
 
 | Theme | Portrait | Scene and interaction | Reaction palette |
 | --- | --- | --- | --- |
@@ -103,6 +116,7 @@ Direct links with `/?season=<theme-id>` open an enabled event once. The seasonal
 | --- | --- |
 | `/` | Select the theme from the calendar |
 | `/?season=new-year` | Show New Year regardless of the date |
+| `/?season=lunar-new-year` | Show Tết with the zodiac for the current year in Vietnam |
 | `/?season=new-year#projects` | Open Projects with New Year reactions and retain the preview when returning to the hero |
 | `/?season=christmas` | Fall back to Auto while Christmas is disabled |
 | `/?season=default` | Show the original portfolio even during a holiday |

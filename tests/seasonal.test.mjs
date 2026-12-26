@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { calendarSeason, newYearDisplay, untilVietnamMidnight } from "../src/components/seasonal/calendar.ts";
+import { calendarSeason, lunarNewYearDisplay, newYearDisplay, untilVietnamMidnight } from "../src/components/seasonal/calendar.ts";
 import { availableSeasons, previewChoice, seasons } from "../src/components/seasonal/config.ts";
 
 test("the full calendar follows Vietnam midnight, inclusive ranges and Tết priority", () => {
@@ -55,6 +55,25 @@ test("the badge year changes at Vietnam midnight and only December 31 counts dow
   assert.equal(newYearDisplay(Date.parse("2027-01-03T16:59:59Z")).year, 2027);
   assert.equal(newYearDisplay(Date.parse("2027-12-29T12:00:00Z")).year, 2027);
   assert.equal(calendarSeason(Date.parse("2027-01-03T17:00:00Z"), availableSeasons), "default");
+});
+
+test("Tết uses the incoming Vietnamese zodiac and celebrates the first lunar day in Vietnam", () => {
+  assert.equal(previewChoice("lunar-new-year"), "lunar-new-year");
+  const start = Date.parse("2027-01-29T17:00:00Z");
+  const end = Date.parse("2027-02-15T17:00:00Z");
+  assert.equal(calendarSeason(start - 1, availableSeasons), "default");
+  assert.equal(calendarSeason(start, availableSeasons), "lunar-new-year");
+  assert.equal(calendarSeason(end - 1, availableSeasons), "lunar-new-year");
+  assert.equal(calendarSeason(end, availableSeasons), "default");
+  const midnight = Date.parse("2027-02-05T17:00:00Z");
+  const goat = { year: 2027, animal: "Goat", firstDay: false };
+  assert.deepEqual(lunarNewYearDisplay(start), goat);
+  assert.deepEqual(lunarNewYearDisplay(midnight - 1), goat);
+  assert.deepEqual(lunarNewYearDisplay(midnight), { ...goat, firstDay: true });
+  assert.deepEqual(lunarNewYearDisplay(midnight + 86_400_000), goat);
+  assert.equal(lunarNewYearDisplay(Date.parse("2021-05-14")).animal, "Buffalo");
+  assert.equal(lunarNewYearDisplay(Date.parse("2023-05-14")).animal, "Cat");
+  assert.equal(lunarNewYearDisplay(Date.parse("2026-12-26")).animal, "Horse");
 });
 
 test("preview and automatic selection skip unavailable themes", () => {

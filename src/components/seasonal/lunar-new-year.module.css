@@ -1,0 +1,130 @@
+.scene {
+  background:
+    radial-gradient(ellipse 25% 45% at 5% 12%, #ff52302b, transparent),
+    radial-gradient(ellipse 32% 42% at 97% 18%, #ff9d2d26, transparent),
+    radial-gradient(ellipse 45% 45% at 0 100%, #ff637030, transparent),
+    radial-gradient(ellipse 42% 45% at 100% 100%, #ffc33130, transparent);
+}
+
+.scene::before,
+.scene::after {
+  content: "";
+  position: absolute;
+  bottom: -2%;
+  width: min(24vw, 38vh);
+  aspect-ratio: 420 / 340;
+  background: url("./blossoms.svg") center / contain no-repeat;
+}
+
+.scene::before {
+  left: -1%;
+  filter: hue-rotate(-62deg) saturate(.9);
+}
+
+.scene::after {
+  right: -1%;
+  transform: scaleX(-1);
+}
+
+.lantern {
+  --size: min(7vw, 11vh);
+  position: absolute;
+  top: max(0px, 4.25rem - var(--size) * .75);
+  left: 3%;
+  width: var(--size);
+  aspect-ratio: 120 / 280;
+  background: url("./lantern.svg") center / contain no-repeat;
+  transform-origin: top;
+  filter: drop-shadow(0 5px 16px #ff5d104d);
+}
+
+.lantern + .lantern {
+  --size: min(6vw, 10vh);
+  left: auto;
+  right: 4%;
+}
+
+.headdress {
+  position: absolute;
+  width: 34%;
+  left: 33%;
+  top: 7%;
+  aspect-ratio: 240 / 128;
+  pointer-events: none;
+  background: url("./khan-dong.svg") center / contain no-repeat;
+  filter: drop-shadow(0 2px 2px #55101544);
+}
+
+:global(#portrait-frame):has(> .headdress) {
+  --badge: linear-gradient(110deg, #8d0a22, #bf1624, #87071e);
+  box-shadow: 0 0 0 9px #b51220, 0 0 0 10px #ffcf70, 0 0 60px #ff3a2855;
+}
+
+.falling {
+  display: none;
+  position: absolute;
+  top: -2rem;
+  width: .34rem;
+  height: .34rem;
+  background: #ef8927;
+  border-radius: 50%;
+  color: #ffc42b;
+  box-shadow: 0 -.31rem, .3rem -.09rem, .18rem .25rem, -.18rem .25rem, -.3rem -.09rem;
+}
+
+.falling:nth-child(4n + 1),
+.falling:nth-child(4n + 2) {
+  color: #ff91ac;
+}
+
+.falling:nth-child(3n) {
+  scale: .65;
+}
+
+.falling:nth-child(7n) {
+  width: 1rem;
+  height: 1.45rem;
+  border: 1px solid #ecad37;
+  border-radius: .15rem;
+  background: radial-gradient(circle at 50% 40%, #ffe085 17%, transparent 20%),
+    radial-gradient(ellipse at 50% 0, #eb3622 48%, #fdb136 50%, #ba111f 54%);
+  box-shadow: none;
+}
+
+@media (max-width: 47.99rem) {
+  .scene::before,
+  .scene::after {
+    width: 34vw;
+  }
+  .scene .lantern {
+    --size: min(12vw, 3.25rem);
+  }
+  .scene .falling:nth-child(n + 15) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lantern {
+    animation: swing 3.2s ease-in-out alternate infinite;
+  }
+  .lantern + .lantern {
+    animation-delay: -3s;
+  }
+  .falling {
+    display: block;
+    animation: drift linear infinite;
+  }
+}
+
+@keyframes swing {
+  from { rotate: -5deg; }
+  to { rotate: 5deg; }
+}
+
+@keyframes drift {
+  0% { transform: translate(0, 0) rotate(-25deg); opacity: 0; }
+  15%, 80% { opacity: .8; }
+  50% { transform: translate(-3vw, 52vh) rotate(100deg); }
+  100% { transform: translate(2vw, 105vh) rotate(335deg); opacity: 0; }
+}

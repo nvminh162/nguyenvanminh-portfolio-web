@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 340">
+  <defs>
+    <radialGradient id="petal" cy=".9" r=".9">
+      <stop stop-color="#ff8b19"/><stop offset=".6" stop-color="#ffcb28"/><stop offset="1" stop-color="#fff093"/>
+    </radialGradient>
+    <g id="flower">
+      <path id="p" d="M0 0C-26 -10 -15 -31 0 -25C16 -32 24 -9 0 0" fill="url(#petal)" stroke="#ffbc3a" stroke-width=".7"/>
+      <use href="#p" transform="rotate(72)"/><use href="#p" transform="rotate(144)"/>
+      <use href="#p" transform="rotate(216)"/><use href="#p" transform="rotate(288)"/>
+      <circle r="9" fill="#d36a14" stroke="#fff097" stroke-dasharray="1.5 3" stroke-width="6"/>
+      <circle r="3" fill="#fff9bc"/>
+    </g>
+    <g id="sprig">
+      <path d="M0 0Q12 -35 48 -26Q28 -4 0 0M6 -5Q-6 -31 14 -46Q20 -26 6 -5" fill="#91a940"/>
+      <use href="#flower" transform="translate(21 -25) scale(.62) rotate(20)"/>
+      <use href="#flower"/>
+      <use href="#flower" transform="translate(31 8) scale(.45)"/>
+    </g>
+    <g id="bud" fill="#ffb619">
+      <ellipse rx="6" ry="10" transform="rotate(25)"/>
+      <circle cx="3" cy="-5" r="4" fill="#fff29f"/>
+    </g>
+  </defs>
+  <g fill="#823d2b" stroke="#c58242" stroke-width="1">
+    <path d="M-10 343Q27 270 88 245L142 210L188 163L207 122L195 166L155 210L206 199L257 170L209 205L148 221L97 253L65 275L152 267L214 284L310 264L365 228L313 269L214 293L159 277L55 292L0 355Z"/>
+    <path d="M42 293L44 218L14 138L21 107L9 54L26 104L69 55L95 32L69 64L25 118L23 136L50 203L93 159L119 101L103 155L145 140L98 164L55 212L58 277Z"/>
+  </g>
+  <use href="#bud" x="95" y="32"/><use href="#bud" x="119" y="101"/>
+  <use href="#bud" x="207" y="122"/><use href="#bud" x="366" y="228"/>
+  <use href="#sprig" transform="translate(18 126) scale(1.18) rotate(-16)"/>
+  <use href="#sprig" transform="translate(69 61) scale(.62) rotate(-55)"/>
+  <use href="#sprig" transform="translate(95 156) scale(.78) rotate(29)"/>
+  <use href="#flower" transform="translate(47 219) scale(.69)"/>
+  <use href="#sprig" transform="translate(152 218) scale(1.1) rotate(-18)"/>
+  <use href="#flower" transform="translate(195 162) scale(.53)"/>
+  <use href="#sprig" transform="translate(245 179) scale(.6) rotate(32)"/>
+  <use href="#sprig" transform="translate(71 284) scale(1.5) rotate(20)"/>
+  <use href="#sprig" transform="translate(216 291) scale(.86) rotate(49)"/>
+  <use href="#sprig" transform="translate(313 265) scale(.8) rotate(-10)"/>
+  <use href="#flower" transform="translate(387 258) scale(.35)"/>
+</svg>

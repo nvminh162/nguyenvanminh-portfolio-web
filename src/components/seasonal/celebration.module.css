@@ -1,0 +1,198 @@
+/* Keep the fixed scene above the page background and behind every section. */
+:global(main):has(> .scene) {
+  isolation: isolate;
+}
+
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.halo,
+.firework,
+.wish {
+  position: absolute;
+  pointer-events: none;
+}
+
+.leftBurst {
+  width: min(22vw, 32vh);
+  left: -2%;
+  top: 6%;
+}
+
+.rightBurst {
+  width: min(17vw, 28vh);
+  right: -4%;
+  top: 35%;
+}
+
+@media (max-width: 47.99rem) {
+  .leftBurst {
+    width: 30vw;
+    left: -9%;
+    top: 8%;
+  }
+  .rightBurst {
+    width: 27vw;
+    right: -9%;
+    top: 48%;
+  }
+}
+
+.halo {
+  inset: -3px;
+  border-radius: 50%;
+  border: 1px solid #efc05b;
+  box-shadow: 0 0 0 6px #f7b84121, 0 0 34px #f1ac3659, 0 0 100px #ed9b202b;
+}
+
+.halo::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: conic-gradient(#cb801b, #fff7cb 12%, #ebb547 23%, #aa6510 40%, #ffec9b 53%, #fffbe7 55%, #f2bf59 62%, #b16c12 79%, #fff7c9 90%, #cb801b);
+  mask: radial-gradient(closest-side, transparent calc(100% - 4px), black calc(100% - 3px));
+}
+
+.firework {
+  color: #b46c04;
+  filter: drop-shadow(0 0 4px #eb9e2955);
+}
+
+:global(.dark) .firework {
+  color: #ffdc87;
+  filter: drop-shadow(0 0 4px #ffb736a6);
+}
+
+.wish {
+  --paper: #fffaf0;
+  --edge: #d7af5d;
+  z-index: 1;
+  bottom: calc(100% + 1rem);
+  left: min(76%, calc(50% + 23vw - 17.5rem));
+  width: min(17rem, 100vw - 2rem);
+  padding: .9rem 1.125rem;
+  border: 1px solid var(--edge);
+  border-radius: 1.25rem;
+  background: var(--paper);
+  color: #362919;
+  box-shadow: 0 10px 36px #61370717, inset 0 1px #ffffff25;
+  font: 400 .9375rem/1.45 var(--font-inter), sans-serif;
+  text-wrap: pretty;
+}
+
+:global(.dark) .wish {
+  --paper: #171923;
+  --edge: #c9a45e;
+  color: #fff9ed;
+  box-shadow: 0 10px 38px #0005, 0 0 30px #f8ba4217, inset 0 1px #ffffff14;
+}
+
+.wish::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 24%;
+  width: 1.25rem;
+  height: 1.25rem;
+  background: var(--paper);
+  border: solid var(--edge);
+  border-width: 0 1px 1px 0;
+  border-bottom-right-radius: .25rem;
+  transform: translateY(50%) skewX(-28deg) rotate(45deg);
+}
+
+.greeting,
+.greeting svg {
+  pointer-events: none;
+}
+
+.greeting {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%, 30%);
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .5rem .875rem;
+  background: var(--badge, #171522);
+  border: 1px solid #ebbb57;
+  color: #ffde8d;
+  border-radius: 999px;
+  white-space: nowrap;
+  font: 600 clamp(.75rem, 1vw, .9rem) var(--font-inter), sans-serif;
+  box-shadow: 0 4px 14px #0002;
+}
+
+@media (min-width: 80rem) {
+  .wish {
+    left: min(100%, calc(50% + 50vw - 36rem));
+    bottom: clamp(77%, calc(95% + 20rem - 25vw), 95%);
+  }
+  .wish::after {
+    left: 15%;
+  }
+}
+
+@media (min-width: 88rem) {
+  .wish::after {
+    bottom: 1.125rem;
+    left: -1px;
+    border-width: 0 0 1px 1px;
+    border-radius: 0 0 0 .25rem;
+    transform: translateX(-50%) skewY(-32deg) rotate(45deg);
+  }
+}
+
+@media (max-width: 47.99rem), (max-height: 46rem) {
+  :global(#portrait-frame):has(> .wish) {
+    margin-top: 5.5rem;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .wish {
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: .875rem;
+  }
+  .wish::after { left: 56%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .halo::before {
+    animation: gleam 10s linear infinite;
+  }
+  .firework {
+    animation: bloom 3.6s ease-out infinite;
+  }
+  .firework + .firework {
+    animation-delay: -1.8s;
+  }
+  .scene .leftBurst { animation-delay: -1s; }
+  .scene .rightBurst { animation-delay: -2.8s; }
+  .wish {
+    animation: appear .55s ease-out both;
+  }
+}
+
+@keyframes gleam {
+  to { rotate: 1turn; }
+}
+
+@keyframes bloom {
+  0% { transform: scale(.16); opacity: 0; }
+  16% { opacity: 1; }
+  60% { transform: scale(1); opacity: .95; }
+  95%, 100% { transform: scale(1.1); opacity: 0; }
+}
+
+@keyframes appear {
+  from { translate: 0 .5rem; opacity: 0; }
+}

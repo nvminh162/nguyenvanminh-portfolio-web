@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 280">
+  <defs>
+    <radialGradient id="silk" cy=".43" r=".62">
+      <stop stop-color="#ffb531"/><stop offset=".45" stop-color="#ff4b17"/>
+      <stop offset=".75" stop-color="#d71120"/><stop offset="1" stop-color="#78031c"/>
+    </radialGradient>
+    <linearGradient id="gold">
+      <stop stop-color="#b46512"/><stop offset=".38" stop-color="#ffeca4"/>
+      <stop offset=".67" stop-color="#ffb932"/><stop offset="1" stop-color="#b0580c"/>
+    </linearGradient>
+  </defs>
+  <path d="M60 0V216" stroke="#be741b" stroke-width="2"/>
+  <path d="M60 57l7 8-7 8-7-8Z" fill="url(#gold)"/>
+  <circle cx="60" cy="82" r="5" fill="#dd1922"/>
+  <path d="M51 277L56 218H64L69 277L65 274L64 279L61 276L59 280L56 275Z" fill="#e3291a"/>
+  <path d="M59 222L57 273M62 222L64 273" stroke="#ff9a27"/>
+  <circle cx="60" cy="216" r="6" fill="url(#gold)"/>
+  <path d="M36 93H84V202H36Z" fill="url(#gold)"/>
+  <ellipse cx="60" cy="147" rx="57" ry="49" fill="url(#silk)" stroke="url(#gold)" stroke-width="2"/>
+  <g fill="none" stroke="#ffdf76" stroke-width="1.4" opacity=".8">
+    <ellipse cx="60" cy="147" rx="42" ry="49"/>
+    <ellipse cx="60" cy="147" rx="20" ry="49"/>
+    <path d="M60 98V196M24 110Q60 100 96 110M24 184Q60 194 96 184"/>
+  </g>
+  <path d="M60 126L81 147 60 168 39 147Z" fill="#c00d1d" stroke="#ffdf76" stroke-width="2"/>
+  <path d="M60 134Q61 146 72 147Q61 148 60 160Q59 148 48 147Q59 146 60 134" fill="#fff2a0"/>
+</svg>
