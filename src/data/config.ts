@@ -5,7 +5,10 @@
 
 const config = {
   // ── SEO ───────────────────────────────────────────────────────────────────
-  title: "@nvminh162 | Nguyen Van Minh",
+  fullName: "Nguyen Van Minh",
+  get title() {
+    return `${this.username} | ${this.fullName}`;
+  },
   description: {
     long: "Nguyen Van Minh is a fresher full-stack developer working with Java, Spring Boot, React, and Next.js. Explore HomeSpace, a rental platform with an AI assistant and electronic contracts.",
     short:

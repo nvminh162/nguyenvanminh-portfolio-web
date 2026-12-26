@@ -154,13 +154,15 @@ const ProjectCard = ({ project, isDesktop }: ProjectCardProps) => {
           href={project.url}
           target="_blank"
           rel="noreferrer"
-          aria-label={project.websiteUrl ? `${project.name} GitHub repositories` : project.name}
+          aria-label={project.name}
           className="absolute inset-0 z-20 rounded-3xl link focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
         />
-        <div className="pointer-events-none z-10 text-white" style={{ transform: "translateZ(3rem)" }}>
-          <h3 className="text-xl font-medium sm:text-2xl">{project.name}</h3>
-          {project.period && <p className="mt-1 text-sm">{project.period}</p>}
-        </div>
+        <h3
+          className="pointer-events-none z-10 text-xl font-medium text-white sm:text-2xl"
+          style={{ transform: "translateZ(3rem)" }}
+        >
+          {project.name}
+        </h3>
         <div className="pointer-events-none relative mx-1 min-h-28 flex-1 sm:mx-3">
           <Image
             src={`/assets/projects/${project.imageFile}?v=2`}
@@ -170,23 +172,14 @@ const ProjectCard = ({ project, isDesktop }: ProjectCardProps) => {
             fill
           />
         </div>
-        <div className="pointer-events-none z-10 space-y-2 text-sm text-white" style={{ transform: "translateZ(0.8rem)" }}>
-          {project.role && <p className="font-medium">{project.role}</p>}
-          <p className="tracking-wide">{project.description}</p>
-          {project.websiteUrl && <p className="py-1 font-medium underline">GitHub repositories</p>}
-        </div>
-      </div>
-      {project.websiteUrl && (
-        <a
-          href={project.websiteUrl}
-          target="_blank"
-          rel="noreferrer"
-          aria-label={`${project.name} live site`}
-          className="link absolute bottom-6 right-6 z-30 rounded-full bg-white px-3 py-1 text-sm font-medium text-slate-900 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        <p
+          className="pointer-events-none z-10 text-sm text-white"
+          style={{ transform: "translateZ(0.8rem)" }}
         >
-          Live site
-        </a>
-      )}
+          <span className="hidden sm:inline">{project.description}</span>
+          <span className="sm:hidden">{project.shortDescription}</span>
+        </p>
+      </div>
     </article>
   );
 };

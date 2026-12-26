@@ -279,7 +279,10 @@ All site-level identity and metadata is centralised in `src/data/config.ts`. Upd
 ```ts
 // src/data/config.ts
 const config = {
-  title: "@nvminh162 | Nguyen Van Minh",
+  fullName: "Nguyen Van Minh",
+  get title() {
+    return `${this.username} | ${this.fullName}`;
+  },
   description: { long: "...", short: "..." },
   author: "Van Minh",
   username: "@nvminh162",
