@@ -130,9 +130,9 @@ This repository contains the full source code for Nguyen Van Minh's personal por
 
 | Project | Category | Description | Stack |
 |---|---|---|---|
-| [Nguyen Van Minh Portfolio](https://nvminh162.id.vn) | Web | Personal portfolio with 3-D animations and interactive sections | Next.js · TypeScript · Tailwind · Framer Motion · GSAP |
+| [Nguyen Van Minh Portfolio](https://github.com/nvminh162/nguyenvanminh-portfolio-web) | Web | Personal portfolio with 3-D animations and interactive sections | Next.js · TypeScript · Tailwind · Framer Motion · GSAP |
 | [Aurora Hotel Management System](https://github.com/nvminh162/aurora-hotel-management-system) | Full-Stack Web | Hotel management platform for Aurora Hotel | React · Tailwind · Redux · TanStack |
-| [Chatly Social Media](https://github.com/giasinguyen/chatly-messaging-platform) | Full-Stack (Web + Mobile) | Social media platform with real-time messaging | Next.js · TypeScript · Tailwind · Redux |
+| [Chatly Social Media](https://github.com/nvminh162/chatly-social-platform) | Full-Stack (Web + Mobile) | Social media platform with real-time messaging | Next.js · TypeScript · Tailwind · Redux |
 | [Nexatech E-Commerce](https://gitlab.com/software-architecture264301) | Full-Stack (Microservices) | Microservices-based e-commerce platform for Nexatech | Next.js · TypeScript · Tailwind · Redux |
 | [Zolara Chat Platform](https://github.com/nvminh162/zolara-chat-platform) | Mobile | Cross-platform real-time chat application | React Native · TypeScript · Expo · Redux |
 | [Shopeefood – Mobile UI](https://github.com/nvminh162/shopeefood-app) | Mobile | React Native UI clone of the Shopeefood application | React Native · JavaScript · Framer Motion |
