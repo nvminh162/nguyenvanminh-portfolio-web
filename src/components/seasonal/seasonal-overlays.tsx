@@ -7,6 +7,7 @@ const LunarNewYear = dynamic(() => import("./lunar-new-year"), { ssr: false });
 const Valentine = dynamic(() => import("./valentine"), { ssr: false });
 const WomensDay = dynamic(() => import("./womens-day"), { ssr: false });
 const AprilFools = dynamic(() => import("./april-fools"), { ssr: false });
+const HungKings = dynamic(() => import("./hung-kings"), { ssr: false });
 
 const newYearReactions = [
   { id: "fireworks", emoji: "🎆", label: "Fireworks", color: "#7c3aed" },
@@ -59,6 +60,7 @@ const themes = [
   { id: "valentine", Effect: Valentine, reactions: valentineReactions },
   { id: "womens-day", Effect: WomensDay, reactions: womensDayReactions },
   { id: "april-fools", Effect: AprilFools, reactions: aprilFoolsReactions },
+  { id: "hung-kings", Effect: HungKings, reactions: undefined },
 ];
 
 export default function SeasonalOverlays() {

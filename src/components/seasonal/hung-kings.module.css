@@ -1,0 +1,67 @@
+.scene {
+  color: #93501d;
+  background:
+    radial-gradient(ellipse 38% 55% at 0 100%, #dba34b40, transparent),
+    radial-gradient(ellipse 30% 50% at 100% 18%, #ae372224, transparent);
+}
+
+:global(.dark) .scene {
+  color: #f6bd6c;
+  background:
+    radial-gradient(ellipse 38% 55% at 0 100%, #d7953836, transparent),
+    radial-gradient(ellipse 37% 70% at 100% 18%, #bd321937, transparent);
+}
+
+.scene .drum {
+  position: absolute;
+  pointer-events: none;
+  width: min(52vw, 76vh);
+  bottom: -20%;
+  left: -15%;
+  opacity: .29;
+  mask-image: linear-gradient(50deg, black 40%, transparent 86%);
+}
+
+.scene .drum + .drum {
+  left: auto;
+  bottom: auto;
+  width: min(42vw, 55vh);
+  top: -8%;
+  right: -14%;
+  rotate: 180deg;
+  opacity: .18;
+}
+
+.bird {
+  position: absolute;
+  width: clamp(5rem, 13vw, 15rem);
+  left: 4%;
+  top: 15%;
+  aspect-ratio: 3;
+  background: url("./lac-bird.svg") center / contain no-repeat;
+  opacity: .78;
+}
+
+.bird + .bird {
+  top: 75%;
+  left: auto;
+  right: 4%;
+  scale: -.8 .8;
+}
+
+@media (max-width: 47.99rem) {
+  .scene .drum { width: 74vw; bottom: -5%; left: -27%; }
+  .scene .drum + .drum { width: 65vw; top: 2%; right: -29%; }
+  .bird { top: 10%; }
+  .bird + .bird { top: 88%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bird { animation: glide 14s ease-in-out infinite alternate; }
+  .bird + .bird { animation-direction: alternate-reverse; }
+}
+
+@keyframes glide {
+  from { transform: translate(-12%, 12%) rotate(-4deg); }
+  to { transform: translate(30%, -18%) rotate(2deg); }
+}

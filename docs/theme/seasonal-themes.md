@@ -109,6 +109,10 @@ A [flower crown](../../src/components/seasonal/flower-crown.svg) rests on the ha
 
 On [April Fools’ Day](../../src/components/seasonal/april-fools.tsx), clownfish and rising bubbles frame the page. Select the fish beside the portrait by mouse, touch or keyboard to cycle through six fish jokes. The face stays clear. The bubbles stop and the fish stay still with reduced motion.
 
+### Hung Kings Festival
+
+The [Hung Kings Festival](../../src/components/seasonal/hung-kings.tsx) uses understated bronze and deep red tones. Two Đông Sơn drum motifs sit at opposite corners and [Chim Lạc birds](../../src/components/seasonal/lac-bird.svg) glide slowly along the margins. Reduced motion keeps the birds still. The original portrait, cursor and reactions remain in place.
+
 ### Event designs
 
 | Theme | Portrait | Scene and interaction | Reaction palette |
@@ -137,6 +141,7 @@ Direct links with `/?season=<theme-id>` open an enabled event once. The seasonal
 | `/?season=valentine` | Show Valentine’s Day even during Tết |
 | `/?season=womens-day` | Show Women’s Day with a flower crown and tulips |
 | `/?season=april-fools` | Show the fish and its jokes |
+| `/?season=hung-kings` | Show bronze drums and Chim Lạc birds |
 | `/?season=new-year#projects` | Open Projects with New Year reactions and retain the preview when returning to the hero |
 | `/?season=christmas` | Fall back to Auto while Christmas is disabled |
 | `/?season=default` | Show the original portfolio even during a holiday |

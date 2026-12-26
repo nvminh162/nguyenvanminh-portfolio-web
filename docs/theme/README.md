@@ -7,6 +7,7 @@ The [portfolio](https://nvminh162.id.vn/) supports light and dark mode. The head
 - [Valentine’s Day](https://nvminh162.id.vn/?season=valentine) runs from 12 through 14 February. Tết takes priority in Auto when the dates overlap. Visitors can still select Valentine’s Day manually.
 - [Women’s Day](https://nvminh162.id.vn/?season=womens-day) runs on 7 and 8 March. Click or tap an open area of the page to make a rose bloom.
 - [April Fools’ Day](https://nvminh162.id.vn/?season=april-fools) runs on 1 April. Select the little fish beside the portrait for another joke.
+- [Hung Kings Festival](https://nvminh162.id.vn/?season=hung-kings) falls on the tenth day of the third Vietnamese lunar month. Bronze drum patterns and Chim Lạc birds frame the page. The portrait and reactions stay unchanged.
 
 ## Choosing a season
 
