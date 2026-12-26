@@ -21,7 +21,7 @@ Featuring 3-D animations, scroll-driven experiences, and a fully responsive desi
 - [Author](#author)
 - [Tech Stack](#tech-stack)
 - [Key Features](#key-features)
-- [Theme documentation](docs/README.md)
+- [Feature documentation](docs/README.md)
 - [Project Showcase](#project-showcase)
 - [Professional Experience](#professional-experience)
 - [Getting Started](#getting-started)
@@ -114,7 +114,7 @@ This repository contains the full source code for Nguyen Van Minh's personal por
 - **Elastic Custom Cursor** — A physics-based cursor that elastically follows pointer movement with spring inertia.
 - **Radial Reactions** — Hold the right mouse button, drag to an emoji and release to trigger a burst of confetti and a shockwave.
 - **Sound Effects** — Keycap press/release audio and contextual sound events for interactive elements.
-- **Dark / Light Theme** — The site defaults to dark. Use the header toggle to switch modes. See the [theme guide](docs/README.md) and [seasonal theme specification](docs/seasonal-themes.md).
+- **Dark / Light Theme** — The site defaults to dark. Use the header toggle to switch modes. See the [theme guide](docs/theme/README.md) and [seasonal theme specification](docs/theme/seasonal-themes.md).
 - **Smooth Scroll** — Lenis-powered momentum scrolling with Framer Motion compatible scroll progress hooks.
 - **Preloader** — Animated intro sequence on initial page load.
 - **Contact Form** — A server-side form backed by a Next.js API route, Nodemailer, and honeypot bot protection.
