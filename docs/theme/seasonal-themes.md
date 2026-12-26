@@ -75,7 +75,7 @@ These examples use the [2027 Vietnamese lunar calendar](https://tao.inti.foundat
 
 ## Visual design
 
-The design preserves the existing typography, content and layout. Accessories sit over the portrait and scale with its frame. The original GitHub image stays unchanged. Themes without a cursor effect keep the existing cursor.
+The design preserves the existing typography, content and layout. Accessories scale with the portrait frame and leave the face visible. On small screens the fish and rabbit sit higher along the edge of the frame to clear the badge. Smaller lanterns and a shorter witch hat leave space for the speech bubble. The original GitHub image stays unchanged. Themes without a cursor effect keep the existing cursor.
 
 ### New Year
 

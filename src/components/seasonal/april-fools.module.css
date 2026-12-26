@@ -50,6 +50,7 @@
   right: -10%;
   width: 32%;
   min-width: 4.5rem;
+  min-height: 2.75rem;
   border-radius: 45%;
   pointer-events: auto;
   rotate: -15deg;
@@ -59,6 +60,12 @@
 .fish:focus-visible { outline: 2px solid #16bbce; }
 .swimmer { left: 3%; top: 18%; scale: -1 1; }
 .swimmer + .swimmer { left: auto; right: 2%; top: 72%; scale: .7; filter: hue-rotate(164deg); }
+
+@media (max-width: 47.99rem) {
+  .fish { bottom: 21%; right: -18%; }
+  .swimmer { top: 4.35rem; width: 2.7rem; }
+  .swimmer + .swimmer { top: 84%; right: 6%; }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .fish { transition: rotate .25s, scale .25s; }

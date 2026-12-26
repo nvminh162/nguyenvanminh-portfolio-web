@@ -80,9 +80,10 @@
 }
 
 @media (max-width: 47.99rem) {
-  .moon { top: 4.5rem; width: 2.8rem; }
-  .lantern { right: 18%; }
-  .star { top: 1.7rem; }
+  .moon { top: 4.1rem; width: 2.35rem; }
+  .lantern { right: 17%; width: 2rem; }
+  .star { top: 1.7rem; width: 2.65rem; }
+  .rabbit { bottom: 19%; right: -13%; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
