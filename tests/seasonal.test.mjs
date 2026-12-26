@@ -16,7 +16,8 @@ test("the full calendar follows Vietnam midnight, inclusive ranges and Tết pri
     ["2027-01-30", "lunar-new-year"],
     ["2027-02-14", "lunar-new-year"],
     ["2027-02-15", "lunar-new-year"],
-    ["2027-02-16", "default"],
+    ["2027-02-16", "birthday"],
+    ["2027-02-17", "default"],
     ["2028-02-14", "valentine"],
     ["2027-03-08", "womens-day"],
     ["2027-03-31", "default"],
@@ -77,7 +78,7 @@ test("Tết uses the incoming Vietnamese zodiac and celebrates the first lunar d
   assert.equal(calendarSeason(start - 1, availableSeasons), "default");
   assert.equal(calendarSeason(start, availableSeasons), "lunar-new-year");
   assert.equal(calendarSeason(end - 1, availableSeasons), "lunar-new-year");
-  assert.equal(calendarSeason(end, availableSeasons), "default");
+  assert.equal(calendarSeason(end, availableSeasons), "birthday");
   const midnight = Date.parse("2027-02-05T17:00:00Z");
   const goat = { year: 2027, animal: "Goat", firstDay: false };
   assert.deepEqual(lunarNewYearDisplay(start), goat);
@@ -110,8 +111,20 @@ test("Women's Day runs from March 7 through March 8 in Vietnam", () => {
   assert.equal(calendarSeason(end, availableSeasons), "default");
 });
 
-test("the selector offers all ten events and rejects unknown IDs", () => {
-  assert.equal(availableSeasons.length, 10);
+test("Birthday takes February 16 in Vietnam, even during Tết, then restores the calendar", () => {
+  assert.equal(previewChoice("birthday"), "birthday");
+  for (const [year, surrounding] of [[2026, "lunar-new-year"], [2028, "default"]]) {
+    const start = Date.parse(`${year}-02-16T00:00:00+07:00`);
+    const end = start + 86_400_000;
+    assert.equal(calendarSeason(start - 1, availableSeasons), surrounding);
+    assert.equal(calendarSeason(start, availableSeasons), "birthday");
+    assert.equal(calendarSeason(end - 1, availableSeasons), "birthday");
+    assert.equal(calendarSeason(end, availableSeasons), surrounding);
+  }
+});
+
+test("the selector offers all eleven events and rejects unknown IDs", () => {
+  assert.equal(availableSeasons.length, 11);
   assert.equal(previewChoice(null), "auto");
   assert.equal(previewChoice("unknown"), "auto");
   assert.equal(previewChoice("default"), "default");

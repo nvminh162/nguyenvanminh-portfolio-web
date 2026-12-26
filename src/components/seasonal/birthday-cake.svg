@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="cake">
+      <stop stop-color="#403094"/><stop offset=".34" stop-color="#9474e7"/>
+      <stop offset=".66" stop-color="#704bc5"/><stop offset="1" stop-color="#382078"/>
+    </linearGradient>
+    <linearGradient id="gold">
+      <stop stop-color="#c7781e"/><stop offset=".3" stop-color="#fff6b6"/>
+      <stop offset=".7" stop-color="#ffc15a"/><stop offset="1" stop-color="#a7590c"/>
+    </linearGradient>
+    <linearGradient id="icing" x2="0" y2="1">
+      <stop stop-color="#fffbee"/><stop offset="1" stop-color="#ffc5bc"/>
+    </linearGradient>
+    <g id="candle">
+      <path d="M0 0V10" stroke="#723843" stroke-width="3"/>
+      <rect x="-7" y="6" width="14" height="49" rx="4" fill="currentColor"/>
+      <path d="M-7 22L7 13M-7 36L7 27M-7 50L7 41" stroke="white" stroke-width="5"/>
+    </g>
+  </defs>
+  <ellipse cx="100" cy="171" rx="98" ry="26" fill="url(#gold)"/>
+  <path d="M17 85H183V164C183 193 17 193 17 164Z" fill="url(#cake)"/>
+  <path d="M18 156C18 184 182 184 182 156" fill="none" stroke="url(#gold)" stroke-width="6"/>
+  <path d="M16 82H184V115Q177 125 168 112Q161 98 154 114V125Q146 138 138 122Q128 107 118 119Q109 130 100 116Q90 108 84 118Q75 131 67 116Q59 103 51 119V126Q42 139 34 126V114Q30 105 23 111L16 112Z" fill="url(#icing)"/>
+  <ellipse cx="100" cy="85" rx="84" ry="25" fill="#fff8dc"/>
+  <ellipse cx="100" cy="85" rx="72" ry="17" fill="#ffded2"/>
+  <use href="#candle" x="54" y="46" color="#fc5081"/>
+  <use href="#candle" x="100" y="29" color="#ffac21"/>
+  <use href="#candle" x="146" y="46" color="#0abaae"/>
+  <text x="100" y="158" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="36" font-weight="bold" fill="#fff4d3">Minh</text>
+  <path d="M30 144h14m-7 -7v14m119 -7h14m-7 -7v14" stroke="#ffdb76" stroke-width="4"/>
+</svg>

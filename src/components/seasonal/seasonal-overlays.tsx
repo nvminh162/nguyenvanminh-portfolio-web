@@ -3,6 +3,7 @@ import RadialMenu from "../radial-menu";
 import { useSeasonalTheme } from "./use-seasonal-theme";
 
 const NewYear = dynamic(() => import("./new-year"), { ssr: false });
+const Birthday = dynamic(() => import("./birthday"), { ssr: false });
 const LunarNewYear = dynamic(() => import("./lunar-new-year"), { ssr: false });
 const Valentine = dynamic(() => import("./valentine"), { ssr: false });
 const WomensDay = dynamic(() => import("./womens-day"), { ssr: false });
@@ -20,6 +21,15 @@ const newYearReactions = [
   { id: "cheers", emoji: "🥂", label: "Cheers", color: "#d97706" },
   { id: "champagne", emoji: "🍾", label: "Champagne", color: "#059669" },
   { id: "sparkles", emoji: "✨", label: "Sparkles", color: "#eab308" },
+];
+
+const birthdayReactions = [
+  { id: "cake", emoji: "🎂", label: "Birthday cake", color: "#db2777" },
+  { id: "party", emoji: "🥳", label: "Party", color: "#7c3aed" },
+  { id: "balloon", emoji: "🎈", label: "Balloon", color: "#e11d48" },
+  { id: "gift", emoji: "🎁", label: "Gift", color: "#0891b2" },
+  { id: "celebrate", emoji: "🎉", label: "Celebrate", color: "#ea580c" },
+  { id: "wish", emoji: "🌟", label: "Make a wish", color: "#ca8a04" },
 ];
 
 const tetReactions = [
@@ -96,6 +106,7 @@ const christmasReactions = [
 
 const themes = [
   { id: "new-year", Effect: NewYear, reactions: newYearReactions },
+  { id: "birthday", Effect: Birthday, reactions: birthdayReactions },
   { id: "lunar-new-year", Effect: LunarNewYear, reactions: tetReactions },
   { id: "valentine", Effect: Valentine, reactions: valentineReactions },
   { id: "womens-day", Effect: WomensDay, reactions: womensDayReactions },

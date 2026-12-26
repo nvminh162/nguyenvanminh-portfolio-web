@@ -3,6 +3,7 @@
 The [portfolio](https://nvminh162.id.vn/) supports light and dark mode. The header toggle changes the colour scheme. The [seasonal calendar](seasonal-themes.md) includes the following events in both modes.
 
 - [New Year](https://nvminh162.id.vn/?season=new-year) runs from 29 December through 3 January in Vietnam. The badge below the portrait shows the current year, counts down to the next year on 31 December and welcomes it at midnight.
+- [Birthday](https://nvminh162.id.vn/?season=birthday) celebrates Minh’s birthday every 16 February, even during Tết. A purple and gold party hat sits above the forehead. Select the cake beside the portrait to blow out the candles and reveal a message. Select it again to relight them.
 - [Lunar New Year](https://nvminh162.id.vn/?season=lunar-new-year) runs from the 23rd day of the last Vietnamese lunar month through the tenth day of the first month. The badge names the incoming zodiac animal. Fireworks and a special greeting mark the first day of Tết.
 - [Valentine’s Day](https://nvminh162.id.vn/?season=valentine) runs from 12 through 14 February. Tết takes priority in Auto when the dates overlap. Visitors can still select Valentine’s Day manually.
 - [Women’s Day](https://nvminh162.id.vn/?season=womens-day) runs on 7 and 8 March. Click or tap an open area of the page to make a rose bloom.

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 156">
+  <defs>
+    <linearGradient id="velvet">
+      <stop stop-color="#3d2688"/><stop offset=".37" stop-color="#a586ff"/>
+      <stop offset=".68" stop-color="#7650df"/><stop offset="1" stop-color="#341768"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".95" y2=".1">
+      <stop stop-color="#d88312"/><stop offset=".33" stop-color="#fff6aa"/>
+      <stop offset=".67" stop-color="#ffd560"/><stop offset="1" stop-color="#c7770a"/>
+    </linearGradient>
+    <radialGradient id="puff" cx=".35" cy=".26" r=".75">
+      <stop stop-color="#fffde4"/><stop offset=".58" stop-color="#ffd66e"/><stop offset="1" stop-color="#e79322"/>
+    </radialGradient>
+    <path id="cone" d="M8 133L70 15L132 133Q70 159 8 133"/>
+    <clipPath id="cut"><use href="#cone"/></clipPath>
+  </defs>
+  <use href="#cone" fill="url(#velvet)" stroke="#532b98" stroke-width="3"/>
+  <g clip-path="url(#cut)" stroke="url(#gold)" fill="none">
+    <path d="M16 66Q86 52 105 15M-2 104Q94 90 114 44M-5 146Q99 130 128 83" stroke-width="13"/>
+    <path d="M19 77Q90 63 109 26M-2 115Q95 101 119 55M-5 157Q99 141 131 94" stroke-width="3"/>
+  </g>
+  <path d="M9 133Q70 157 131 133" fill="none" stroke="url(#gold)" stroke-width="11" stroke-linecap="round"/>
+  <circle cx="70" cy="17" r="16" fill="url(#puff)"/>
+</svg>

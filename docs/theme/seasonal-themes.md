@@ -1,6 +1,6 @@
 # Seasonal themes
 
-All ten themes are available in both colour modes. The [theme guide](README.md) explains how to preview or dismiss the active event.
+All eleven themes are available in both colour modes. The [theme guide](README.md) explains how to preview or dismiss the active event.
 
 ## Feature boundaries and removal
 
@@ -29,13 +29,14 @@ Keep this specification and the [theme guide](README.md) in sync with any change
 
 ## Calendar
 
-The design covers **11 event windows, 10 seasonal themes and one default appearance**. Both Vietnamese national celebrations share `vietnam`. Each window specifies when the website shows decorations.
+The design covers **12 event windows, 11 seasonal themes and one default appearance**. Both Vietnamese national celebrations share `vietnam`. Each window specifies when the website shows decorations.
 
 The table uses **day/month** and Vietnam time (`Asia/Ho_Chi_Minh`, UTC+7). The catalogue stores zero-padded `MM-DD` pairs for comparison. Both endpoints are inclusive. A range such as 29/12–03/01 crosses the year boundary in its own calendar.
 
 | Occasion | Theme ID | Calendar | Active dates |
 | --- | --- | --- | --- |
 | New Year | `new-year` | Gregorian | 29/12–03/01 |
+| Minh’s birthday | `birthday` | Gregorian | 16/02 |
 | Tết Nguyên Đán | `lunar-new-year` | Vietnamese lunar | 23/12–10/01 |
 | Valentine’s Day | `valentine` | Gregorian | 12–14/02 |
 | International Women’s Day | `womens-day` | Gregorian | 07–08/03 |
@@ -51,7 +52,7 @@ The table uses **day/month** and Vietnam time (`Asia/Ho_Chi_Minh`, UTC+7). The c
 ### Choosing a theme
 
 1. Read the current date in Vietnam, regardless of the visitor’s location. Convert that date to the Vietnamese lunar calendar for the three lunar events. Use the regular month when a lunar month repeats.
-2. Match the date against the event windows. Show only one seasonal theme. Tết takes precedence over Valentine’s Day. If no window matches, use `default`.
+2. Match the date against the event windows. Show only one seasonal theme. Birthday takes precedence over Tết on 16 February. Tết takes precedence over Valentine’s Day. If no window matches, use `default`.
 3. Recheck at Vietnam midnight and when a background tab becomes visible again. Remove the previous decorations and restore the default reactions when the event ends.
 
 The [calendar](../../src/components/seasonal/calendar.ts) runs in the browser and uses `@nghiavuive/lunar_date_vi` for Vietnamese lunar dates. It requires no external calendar API, scheduled job, database or annual redeployment. The site’s light or dark mode remains independent of the season.
@@ -66,7 +67,8 @@ The [calendar](../../src/components/seasonal/calendar.ts) runs in the browser an
 | 30 January 2027 | `lunar-new-year` | 23rd day of the last lunar month |
 | 6 February 2027 | `lunar-new-year` | First day of the Year of the Goat, with fireworks and a special wish |
 | 14 February 2027 | `lunar-new-year` | The ninth day of Tết overlaps Valentine’s Day |
-| 16 February 2027 | `default` | Both windows have ended |
+| 16 February 2027 | `birthday` | Minh’s birthday follows the last day of Tết |
+| 17 February 2027 | `default` | The birthday window has ended |
 | 7 and 8 March 2027 | `womens-day` | Both days of the Women’s Day window |
 | 16 April 2027 | `hung-kings` | Tenth day of the third lunar month |
 | 15 September 2027 | `mid-autumn` | Full moon of the eighth lunar month |
@@ -84,6 +86,12 @@ New Year frames the original portrait in gold. A speech bubble displays one of e
 The separate badge below the portrait uses the year of the date in Vietnam, including in a preview. For example, a preview on 26 December 2026 reads “Welcome 2026”. On 31 December the badge counts down to 2027. At midnight it switches to “Happy New Year 2027” through 3 January. The badge is informational. To restore the original portrait, background and reactions, choose **Default** in the header calendar menu.
 
 The [fixed background](../../src/components/seasonal/celebration.module.css) sits behind all homepage sections. Fireworks bloom along the sides, [gold ribbons](../../src/components/seasonal/gold-ribbon.svg) shimmer in the lower corners and confetti falls around the edges. The background ignores pointer input. Gold confetti uses fewer particles on mobile and stops when the tab is hidden. Reduced motion disables the seasonal animations and confetti.
+
+### Birthday
+
+The [Birthday theme](../../src/components/seasonal/birthday.tsx) runs for one day each year, from midnight on 16 February to midnight on 17 February in Vietnam. If the Tết window is still active on 17 February, Auto resumes Tết. The badge always reads “Happy Birthday 16/02/2004”, including in previews.
+
+[Balloons](../../src/components/seasonal/balloons.svg) and falling confetti frame each section. Select the [cake](../../src/components/seasonal/birthday-cake.svg) beside the portrait by mouse, touch or keyboard to blow out the three candles, launch confetti and reveal a random message from Minh. Select it again to relight the candles. Reduced motion keeps the candle and message controls available with static balloons and no confetti.
 
 ### Lunar New Year
 
@@ -134,6 +142,7 @@ For [Christmas](../../src/components/seasonal/christmas.tsx), [lights](../../src
 | Theme | Portrait | Scene and interaction | Reaction palette |
 | --- | --- | --- | --- |
 | `new-year` | Shimmering gold frame and a speech bubble with a random wish | Gold ribbons, confetti and fireworks across all sections. Count down to midnight on 31 December, then show the new year. | 🎆 🎇 🎉 🥂 🍾 ✨ |
+| `birthday` | [Party hat](../../src/components/seasonal/birthday-hat.svg), birthday badge and an interactive cake beside the portrait | Balloons, confetti and a message when visitors blow out the candles. | 🎂 🥳 🎈 🎁 🎉 🌟 |
 | `lunar-new-year` | Traditional khăn đóng | Falling yellow apricot and peach blossoms, red lanterns and lucky envelopes. Show the Vietnamese zodiac animal for the incoming lunar year, with fireworks and a greeting at midnight. | 🧧 🌸 🍊 🏮 💰 🐉 |
 | `valentine` | Rose frame and a random wish | Floating hearts, ribbon hearts, a soft pink glow and a short mouse trail. | ❤️ 💘 🌹 💌 🧸 💝 |
 | `womens-day` | Flower crown, lilac frame and a random wish | Falling rose and tulip petals, corner tulips and a rose that blooms on click or tap. | 🌹 🌷 🌸 💐 🌻 💖 |
@@ -153,6 +162,7 @@ Direct links with `/?season=<theme-id>` open an enabled event once. The seasonal
 | --- | --- |
 | `/` | Select the theme from the calendar |
 | `/?season=new-year` | Show New Year regardless of the date |
+| `/?season=birthday` | Celebrate Minh’s birthday and try blowing out the candles |
 | `/?season=lunar-new-year` | Show Tết with the zodiac for the current year in Vietnam |
 | `/?season=valentine` | Show Valentine’s Day even during Tết |
 | `/?season=womens-day` | Show Women’s Day with a flower crown and tulips |
