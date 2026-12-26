@@ -1,0 +1,94 @@
+.scene {
+  background:
+    radial-gradient(ellipse 43% 70% at 0 0, #f4b95844, transparent),
+    radial-gradient(ellipse 42% 65% at 100% 74%, #556be839, transparent);
+}
+
+.scene::before,
+.scene::after {
+  content: "";
+  position: absolute;
+  bottom: -1%;
+  width: min(42vw, 67vh);
+  aspect-ratio: 3;
+  background: url("./clouds.svg") bottom / contain no-repeat;
+}
+
+.scene::after { right: 0; transform: scaleX(-1); }
+
+.moon {
+  position: absolute;
+  top: 11%;
+  left: 4%;
+  width: min(13vw, 18vh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 18%, #efa55042 6%, transparent 7%),
+    radial-gradient(circle at 70% 62%, #f2b46147 11%, transparent 12%),
+    radial-gradient(circle at 45% 77%, #ed974824 7%, transparent 8%),
+    radial-gradient(circle at 44% 42%, #fffdec 20%, #ffe3a1 61%, #f2ad55);
+  box-shadow: 0 0 0 1px #ffbd54, 0 0 0 10px #ffc55125, 0 0 62px #ffbd5c87;
+}
+
+.star,
+.lantern {
+  position: absolute;
+  transform-origin: top;
+  width: clamp(3.25rem, 7vw, 6rem);
+  top: 2rem;
+  right: 3%;
+  aspect-ratio: 1 / 2;
+  background: url("./star-lantern.svg") center / contain no-repeat;
+  filter: drop-shadow(0 4px 14px #ffad3480);
+}
+
+.lantern {
+  right: 11%;
+  width: clamp(2.5rem, 5vw, 4.2rem);
+  aspect-ratio: 120 / 280;
+  background-image: url("./lantern.svg");
+}
+
+.ears,
+.rabbit {
+  position: absolute;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px #164c4b44);
+}
+
+.ears {
+  width: 28%;
+  left: 36%;
+  top: -2%;
+  aspect-ratio: 1.45;
+  background: url("./jade-ears.svg") center / contain no-repeat;
+}
+
+.rabbit {
+  width: 26%;
+  bottom: 8%;
+  right: -8%;
+  aspect-ratio: .77;
+  background: url("./jade-rabbit.svg") center / contain no-repeat;
+}
+
+:global(#portrait-frame):has(> .ears) {
+  --badge: #173765;
+  --badge-text: #ffedbf;
+  box-shadow: 0 0 0 7px #354b83, 0 0 48px #ffa53266;
+}
+
+@media (max-width: 47.99rem) {
+  .moon { top: 4.5rem; width: 2.8rem; }
+  .lantern { right: 18%; }
+  .star { top: 1.7rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .star, .lantern { animation: swing 4s ease-in-out infinite alternate; }
+  .star { animation-delay: -4s; }
+  .rabbit { animation: float 3s ease-in-out infinite alternate; }
+}
+@keyframes swing { from { rotate: -5deg; } to { rotate: 5deg; } }
+@keyframes float { to { translate: 0 -6%; } }

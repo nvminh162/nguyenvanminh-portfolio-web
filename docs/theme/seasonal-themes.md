@@ -117,6 +117,10 @@ The [Hung Kings Festival](../../src/components/seasonal/hung-kings.tsx) uses und
 
 The [Vietnam](../../src/components/seasonal/vietnam.tsx) theme places a [nón lá](../../src/components/seasonal/non-la.svg) above the forehead and the [national flag](../../src/components/seasonal/vietnam-flag.svg) near the top left. Gold stars drift along the edges, red and gold fireworks bloom on opposite sides and red silk frames the bottom. Both holiday windows share one preview and one reaction palette.
 
+### Mid-Autumn Festival
+
+The [Mid-Autumn Festival](../../src/components/seasonal/mid-autumn.tsx) adds rabbit ears above the hairline and a [jade rabbit](../../src/components/seasonal/jade-rabbit.svg) beside the portrait. A full moon, soft clouds, a red lantern and a [star lantern](../../src/components/seasonal/star-lantern.svg) frame the page. The lanterns and rabbit stay still with reduced motion.
+
 ### Event designs
 
 | Theme | Portrait | Scene and interaction | Reaction palette |
@@ -147,6 +151,7 @@ Direct links with `/?season=<theme-id>` open an enabled event once. The seasonal
 | `/?season=april-fools` | Show the fish and its jokes |
 | `/?season=hung-kings` | Show bronze drums and Chim Lạc birds |
 | `/?season=vietnam` | Preview either Vietnamese national holiday window |
+| `/?season=mid-autumn` | Show the moon, lanterns and jade rabbit |
 | `/?season=new-year#projects` | Open Projects with New Year reactions and retain the preview when returning to the hero |
 | `/?season=christmas` | Fall back to Auto while Christmas is disabled |
 | `/?season=default` | Show the original portfolio even during a holiday |

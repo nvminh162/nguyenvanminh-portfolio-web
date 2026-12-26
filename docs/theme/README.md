@@ -9,6 +9,7 @@ The [portfolio](https://nvminh162.id.vn/) supports light and dark mode. The head
 - [April Fools’ Day](https://nvminh162.id.vn/?season=april-fools) runs on 1 April. Select the little fish beside the portrait for another joke.
 - [Hung Kings Festival](https://nvminh162.id.vn/?season=hung-kings) falls on the tenth day of the third Vietnamese lunar month. Bronze drum patterns and Chim Lạc birds frame the page. The portrait and reactions stay unchanged.
 - [Vietnam](https://nvminh162.id.vn/?season=vietnam) runs from 29 April through 1 May and from 1 through 3 September. The same theme celebrates both national holiday windows.
+- [Mid-Autumn Festival](https://nvminh162.id.vn/?season=mid-autumn) runs from the 12th through the 16th day of the eighth lunar month. Look for a jade rabbit, a full moon and a star lantern.
 
 ## Choosing a season
 

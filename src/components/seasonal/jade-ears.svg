@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 145 100">
+  <g id="ear" transform="rotate(-22 50 83)">
+    <ellipse cx="51" cy="50" rx="19" ry="46" fill="#effff4" stroke="#80bfb7" stroke-width="3"/>
+    <ellipse cx="51" cy="51" rx="10" ry="35" fill="#ffbfaf"/>
+  </g>
+  <use href="#ear" transform="translate(145 0) scale(-1 1)"/>
+  <path d="M18 98Q68 57 127 98" fill="none" stroke="#a2ded1" stroke-width="8"/>
+</svg>
