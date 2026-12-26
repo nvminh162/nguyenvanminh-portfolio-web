@@ -111,7 +111,7 @@ On [April Fools’ Day](../../src/components/seasonal/april-fools.tsx), clownfis
 
 ### Hung Kings Festival
 
-The [Hung Kings Festival](../../src/components/seasonal/hung-kings.tsx) uses understated bronze and deep red tones. Two Đông Sơn drum motifs sit at opposite corners and [Chim Lạc birds](../../src/components/seasonal/lac-bird.svg) glide slowly along the margins. Reduced motion keeps the birds still. The original portrait, cursor and reactions remain in place.
+The [Hung Kings Festival](../../src/components/seasonal/hung-kings.tsx) places a deep red “Hung Kings Festival” badge with a bronze border below the original portrait. The portrait has no headwear or speech bubble. Two Đông Sơn drum motifs sit at opposite corners and [Chim Lạc birds](../../src/components/seasonal/lac-bird.svg) glide slowly along the margins. Reduced motion keeps the birds still. The cursor and reactions remain unchanged.
 
 ### Vietnam
 
@@ -138,7 +138,7 @@ For [Christmas](../../src/components/seasonal/christmas.tsx), [lights](../../src
 | `valentine` | Rose frame and a random wish | Floating hearts, ribbon hearts, a soft pink glow and a short mouse trail. | ❤️ 💘 🌹 💌 🧸 💝 |
 | `womens-day` | Flower crown, lilac frame and a random wish | Falling rose and tulip petals, corner tulips and a rose that blooms on click or tap. | 🌹 🌷 🌸 💐 🌻 💖 |
 | `april-fools` | A fish peeking over the frame | Occasional fish and bubbles. Select the fish for another joke. Avoid fake errors or disruptive controls. | 🐟 🤡 😂 🐠 🤣 🙃 |
-| `hung-kings` | Original portrait | Subtle Đông Sơn drum patterns and slow Chim Lạc motifs in bronze, antique gold and deep red. Keep the presentation understated. | Default |
+| `hung-kings` | Original portrait with a festival badge below it | Subtle Đông Sơn drum patterns and slow Chim Lạc motifs in bronze, antique gold and deep red. | Default |
 | `vietnam` | Nón lá | Vietnamese flag, drifting gold stars and red and gold fireworks. | 🇻🇳 ⭐ ❤️ 🪷 🕊️ 🌾 |
 | `mid-autumn` | Jade rabbit ears | A full moon, clouds, lanterns and star lanterns against the existing sky. Place a jade rabbit beside the portrait. | 🌕 🐇 🥮 ⭐ 🏮 🍵 |
 | `halloween` | Witch hat | Passing bats, pumpkins, corner cobwebs and an orange and purple cursor glow. | 🎃 👻 🦇 💀 🕷️ 🧛 |
@@ -157,7 +157,7 @@ Direct links with `/?season=<theme-id>` open an enabled event once. The seasonal
 | `/?season=valentine` | Show Valentine’s Day even during Tết |
 | `/?season=womens-day` | Show Women’s Day with a flower crown and tulips |
 | `/?season=april-fools` | Show the fish and its jokes |
-| `/?season=hung-kings` | Show bronze drums and Chim Lạc birds |
+| `/?season=hung-kings` | Show the festival badge below the portrait, bronze drums and Chim Lạc birds |
 | `/?season=vietnam` | Preview either Vietnamese national holiday window |
 | `/?season=mid-autumn` | Show the moon, lanterns and jade rabbit |
 | `/?season=halloween` | Show the Halloween decorations |

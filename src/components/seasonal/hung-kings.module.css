@@ -1,3 +1,9 @@
+.badge {
+  --badge: #5c211b;
+  --accent-edge: #d7a45e;
+  --badge-text: #ffe3ad;
+}
+
 .scene {
   color: #93501d;
   background:

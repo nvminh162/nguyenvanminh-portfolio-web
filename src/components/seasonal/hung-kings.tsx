@@ -1,6 +1,7 @@
 "use client";
 
 import { createPortal } from "react-dom";
+import { Sun } from "lucide-react";
 import shared from "./celebration.module.css";
 import styles from "./hung-kings.module.css";
 
@@ -27,13 +28,25 @@ function BronzeDrum() {
 export default function HungKings() {
   const main = document.querySelector("main");
   if (!main) return null;
-  return createPortal(
-    <div aria-hidden="true" className={`${shared.scene} ${styles.scene}`}>
-      <BronzeDrum />
-      <BronzeDrum />
-      <div className={styles.bird} />
-      <div className={styles.bird} />
-    </div>,
-    main
+  const portrait = main.querySelector("#portrait-frame");
+  return (
+    <>
+      {createPortal(
+        <div aria-hidden="true" className={`${shared.scene} ${styles.scene}`}>
+          <BronzeDrum />
+          <BronzeDrum />
+          <div className={styles.bird} />
+          <div className={styles.bird} />
+        </div>,
+        main
+      )}
+      {portrait && createPortal(
+        <div className={`${shared.greeting} ${styles.badge}`}>
+          <Sun size={16} aria-hidden="true" />
+          Hung Kings Festival
+        </div>,
+        portrait
+      )}
+    </>
   );
 }
