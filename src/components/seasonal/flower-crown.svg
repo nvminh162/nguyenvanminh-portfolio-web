@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 120">
+  <defs>
+    <g id="leaf">
+      <path d="M0 0Q2 -43 52 -34Q37 4 0 0" fill="#509478"/>
+      <path d="M0 0Q18 -21 52 -34Q37 4 0 0" fill="#275d52"/>
+    </g>
+    <g id="daisy" fill="#fff4d8">
+      <ellipse rx="6" ry="16"/><ellipse rx="6" ry="16" transform="rotate(60)"/>
+      <ellipse rx="6" ry="16" transform="rotate(-60)"/><circle r="5" fill="#ffa93e"/>
+    </g>
+    <g id="spray">
+      <path d="M141 64Q78 44 34 113" stroke="#426b4e" stroke-width="6" fill="none"/>
+      <use href="#leaf" transform="translate(102 60) rotate(-90)"/>
+      <use href="#leaf" transform="translate(130 55) rotate(-52) scale(.8)"/>
+      <use href="#leaf" transform="translate(109 76) rotate(-147) scale(.75)"/>
+      <use href="#leaf" transform="translate(56 85) rotate(-107)"/>
+      <use href="#leaf" transform="translate(48 103) rotate(-126) scale(.8)"/>
+      <use href="#leaf" transform="translate(44 87) rotate(41) scale(.65)"/>
+      <use href="#daisy" x="52" y="77"/><use href="#daisy" x="103" y="35"/>
+      <use href="#daisy" transform="translate(31 100) scale(.72)"/>
+      <use href="#daisy" transform="translate(68 46) scale(.6)"/>
+    </g>
+  </defs>
+  <use href="#spray"/><use href="#spray" transform="translate(300 0) scale(-1 1)"/>
+</svg>

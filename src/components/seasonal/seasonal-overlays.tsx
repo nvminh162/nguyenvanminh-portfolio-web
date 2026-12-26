@@ -5,6 +5,7 @@ import { useSeasonalTheme } from "./use-seasonal-theme";
 const NewYear = dynamic(() => import("./new-year"), { ssr: false });
 const LunarNewYear = dynamic(() => import("./lunar-new-year"), { ssr: false });
 const Valentine = dynamic(() => import("./valentine"), { ssr: false });
+const WomensDay = dynamic(() => import("./womens-day"), { ssr: false });
 
 const newYearReactions = [
   { id: "fireworks", emoji: "🎆", label: "Fireworks", color: "#7c3aed" },
@@ -33,10 +34,20 @@ const valentineReactions = [
   { id: "gift", emoji: "💝", label: "Gift", color: "#f43f5e" },
 ];
 
+const womensDayReactions = [
+  { id: "rose", emoji: "🌹", label: "Rose", color: "#e11d48" },
+  { id: "tulip", emoji: "🌷", label: "Tulip", color: "#db2777" },
+  { id: "blossom", emoji: "🌸", label: "Cherry blossom", color: "#ec4899" },
+  { id: "bouquet", emoji: "💐", label: "Bouquet", color: "#9333ea" },
+  { id: "sunflower", emoji: "🌻", label: "Sunflower", color: "#d97706" },
+  { id: "heart", emoji: "💖", label: "Sparkling heart", color: "#c026d3" },
+];
+
 const themes = [
   { id: "new-year", Effect: NewYear, reactions: newYearReactions },
   { id: "lunar-new-year", Effect: LunarNewYear, reactions: tetReactions },
   { id: "valentine", Effect: Valentine, reactions: valentineReactions },
+  { id: "womens-day", Effect: WomensDay, reactions: womensDayReactions },
 ];
 
 export default function SeasonalOverlays() {

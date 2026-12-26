@@ -3,7 +3,7 @@ export const seasons = [
   { id: "new-year", name: "New Year", enabled: true, calendar: "solar", dates: [["12-29", "01-03"]] },
   { id: "lunar-new-year", name: "Lunar New Year", enabled: true, calendar: "lunar", dates: [["12-23", "01-10"]] },
   { id: "valentine", name: "Valentine’s Day", enabled: true, calendar: "solar", dates: [["02-12", "02-14"]] },
-  { id: "womens-day", name: "Women’s Day", enabled: false, calendar: "solar", dates: [["03-07", "03-08"]] },
+  { id: "womens-day", name: "Women’s Day", enabled: true, calendar: "solar", dates: [["03-07", "03-08"]] },
   { id: "april-fools", name: "April Fools’ Day", enabled: false, calendar: "solar", dates: [["04-01", "04-01"]] },
   { id: "hung-kings", name: "Hung Kings Festival", enabled: false, calendar: "lunar", dates: [["03-10", "03-10"]] },
   { id: "vietnam", name: "Vietnam", enabled: false, calendar: "solar", dates: [["04-29", "05-01"], ["09-01", "09-03"]] },

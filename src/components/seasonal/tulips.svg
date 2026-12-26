@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360">
+  <defs>
+    <linearGradient id="leaf" x2=".7" y2="1">
+      <stop stop-color="#c5e498"/><stop offset=".5" stop-color="#539880"/><stop offset="1" stop-color="#214b53"/>
+    </linearGradient>
+    <linearGradient id="silk" x2=".25" y2="1">
+      <stop stop-color="#fff3d8"/><stop offset=".3" stop-color="#ffadba"/>
+      <stop offset=".76" stop-color="#e25480"/><stop offset="1" stop-color="#a22863"/>
+    </linearGradient>
+    <linearGradient id="fold" x2="1" y2=".2">
+      <stop stop-color="#bf3b79"/><stop offset=".65" stop-color="#ff9aa2"/><stop offset="1" stop-color="#ffe3cf"/>
+    </linearGradient>
+    <g id="tulip">
+      <path d="M0 0Q-62 -8 -37 -92Q-18 -92 0 -80Q16 -92 38 -88Q63 -13 0 0" fill="#ab2e68"/>
+      <path d="M0 0Q-67 -20 -3 -103Q57 -76 0 0" fill="url(#silk)"/>
+      <path d="M0 0Q-56 -2 -43 -95C-20 -77 19 -76 11 -3Z" fill="url(#fold)"/>
+      <path d="M-8 -1C-5 -48 8 -62 44 -86Q55 4 -8 -1" fill="url(#silk)"/>
+      <path d="M-6 -3Q2 -52 40 -82" fill="none" stroke="#ffe9d3" stroke-width="2"/>
+    </g>
+    <g id="sprig" fill="#fff3d4" stroke="#eac18a" stroke-width="1.5">
+      <path d="M0 0Q12 -80 5 -160M8 -97L-15 -132M8 -65L35 -121M7 -50L-25 -85" fill="none"/>
+      <circle cx="5" cy="-160" r="6"/><circle cx="-15" cy="-132" r="5"/>
+      <circle cx="35" cy="-121" r="7"/><circle cx="-25" cy="-85" r="6"/>
+    </g>
+  </defs>
+  <g stroke="#56967b" stroke-width="6" fill="none">
+    <path d="M-12 375Q96 224 52 114M12 376Q112 325 161 158M22 379Q115 288 248 273"/>
+  </g>
+  <g fill="url(#leaf)">
+    <path d="M-10 400Q128 335 110 73Q67 171 76 216Q66 312 -10 400"/>
+    <path d="M0 380Q22 199 -20 150Q66 188 37 298Z"/>
+    <path d="M52 363C112 244 215 254 241 167Q226 258 156 291Z"/>
+  </g>
+  <use href="#sprig" transform="translate(123 314) rotate(31)"/>
+  <use href="#sprig" transform="translate(65 234) rotate(-8) scale(.75)"/>
+  <use href="#tulip" transform="translate(52 118) rotate(-12) scale(.93)"/>
+  <use href="#tulip" transform="translate(160 164) rotate(24) scale(.78)"/>
+  <use href="#tulip" transform="translate(244 276) rotate(65) scale(.68)"/>
+  <path d="M-25 397C52 209 110 319 150 189Q148 292 84 305L4 388M54 370Q138 276 313 331Q222 315 147 368" fill="url(#leaf)"/>
+  <use href="#sprig" transform="translate(37 358) rotate(67) scale(.7)"/>
+</svg>

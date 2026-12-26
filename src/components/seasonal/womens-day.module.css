@@ -1,0 +1,115 @@
+.scene {
+  background:
+    radial-gradient(ellipse 36% 74% at 0 16%, #ad78ff30, transparent),
+    radial-gradient(ellipse 40% 55% at 105% 46%, #f894b738, transparent),
+    radial-gradient(ellipse 65% 34% at 50% 110%, #ca9bff2e, transparent);
+}
+
+.scene::before,
+.scene::after {
+  content: "";
+  position: absolute;
+  bottom: -1%;
+  width: min(19vw, 29vh);
+  aspect-ratio: 1;
+  background: url("./tulips.svg") center / contain no-repeat;
+}
+
+.scene::before {
+  left: -1%;
+}
+
+.scene::after {
+  right: -1%;
+  transform: scaleX(-1);
+  filter: hue-rotate(-45deg);
+}
+
+:global(#portrait-frame):has(> .crown) {
+  --halo-filter: hue-rotate(-115deg);
+  --accent-edge: #c79aed;
+  --badge: linear-gradient(115deg, #4c226f, #7c366f);
+  --badge-text: #fff6ed;
+  box-shadow: 0 0 0 6px #b78cd7, 0 0 56px #bf7dff65;
+}
+
+.crown {
+  position: absolute;
+  pointer-events: none;
+  top: 5%;
+  left: 29%;
+  width: 42%;
+  aspect-ratio: 2.5;
+  background:
+    url("./rose.svg") center 5% / 28% no-repeat,
+    url("./flower-crown.svg") center / contain no-repeat;
+  filter: drop-shadow(0 1px 1px #501d4e52);
+}
+
+.crown::before,
+.crown::after,
+.bloom {
+  position: absolute;
+  aspect-ratio: 1;
+  background: url("./rose.svg") center / contain no-repeat;
+}
+
+.crown::before,
+.crown::after {
+  content: "";
+  top: 34%;
+  width: 22%;
+}
+
+.crown::before {
+  left: 17%;
+  filter: hue-rotate(-53deg);
+}
+
+.crown::after {
+  right: 17%;
+  filter: hue-rotate(24deg);
+}
+
+.bloom {
+  width: 4rem;
+  translate: -50% -50%;
+  opacity: 0;
+}
+
+.petal {
+  position: absolute;
+  top: -2rem;
+  width: 1em;
+  height: 1.3em;
+  font-size: clamp(.7rem, 1.3vw, 1rem);
+  border-radius: 70% 30% 80% 20%;
+  background: linear-gradient(135deg, #fff1de, #ff9ea8 48%, #cb467c);
+  animation: flutter linear infinite;
+}
+
+.petal:nth-child(3n) {
+  border-radius: 40% 60% 20% 80%;
+  background: linear-gradient(145deg, #ffe2fa, #cf8cea 55%, #9653b6);
+}
+
+.petal:nth-child(4n + 1),
+.petal:nth-child(4n + 2) {
+  font-size: clamp(.45rem, .8vw, .65rem);
+}
+
+@media (max-width: 47.99rem) {
+  .scene::before,
+  .scene::after {
+    width: 29vw;
+  }
+  .petal:nth-child(n + 13) { display: none; }
+}
+
+@keyframes flutter {
+  0% { transform: translate(0, 0) rotate(-15deg) rotateY(0deg); opacity: 0; }
+  15%, 78% { opacity: .8; }
+  32% { transform: translate(2vw, 35vh) rotate(110deg) rotateY(65deg); }
+  68% { transform: translate(-2vw, 72vh) rotate(225deg) rotateY(-25deg); }
+  100% { transform: translate(1vw, 110vh) rotate(340deg) rotateY(75deg); opacity: 0; }
+}
