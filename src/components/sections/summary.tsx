@@ -61,10 +61,18 @@ const SummaryCardView = ({
             </Badge>
           </div>
         </CardHeader>
-        <CardContent>
-          <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-            {summary.content}
-          </p>
+        <CardContent className="space-y-4 text-base md:text-lg text-muted-foreground leading-relaxed">
+          {summary.paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+          {summary.funFact && (
+            <div className="space-y-4 pt-2">
+              <h4 className="font-bold text-card-foreground">Fun Fact</h4>
+              {summary.funFact.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          )}
         </CardContent>
       </Card>
     </motion.div>
