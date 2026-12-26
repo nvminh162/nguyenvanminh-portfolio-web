@@ -1,3 +1,36 @@
+/* Keep the fixed scene above the page background and behind every section. */
+:global(main):has(> .scene) {
+  isolation: isolate;
+}
+
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 35% 48% at 0 16%, #ffbd472e, transparent),
+    radial-gradient(ellipse 30% 50% at 100% 52%, #f7ab3021, transparent),
+    radial-gradient(ellipse 65% 32% at 50% 110%, #ffcb5429, transparent);
+}
+
+.scene::before,
+.scene::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: min(45vw, 85vh);
+  aspect-ratio: 2;
+  background: url("./gold-ribbon.svg") center / contain no-repeat;
+}
+
+.scene::after {
+  right: 0;
+  transform: scaleX(-1);
+  width: min(39vw, 70vh);
+}
+
 .confetti,
 .halo,
 .firework,
@@ -10,8 +43,37 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  mask-image: linear-gradient(to bottom, black 15%, transparent 36%),
-    linear-gradient(to right, black, transparent 11% 89%, black);
+  mask-image: linear-gradient(to bottom, black, transparent 24% 80%, black),
+    linear-gradient(to right, black 8%, transparent 24% 76%, black 92%);
+}
+
+.leftBurst {
+  width: min(22vw, 32vh);
+  left: -2%;
+  top: 6%;
+}
+
+.rightBurst {
+  width: min(17vw, 28vh);
+  right: -4%;
+  top: 35%;
+}
+
+@media (max-width: 47.99rem) {
+  .scene::before,
+  .scene::after {
+    width: 65vw;
+  }
+  .leftBurst {
+    width: 30vw;
+    left: -9%;
+    top: 8%;
+  }
+  .rightBurst {
+    width: 27vw;
+    right: -9%;
+    top: 48%;
+  }
 }
 
 .halo {
@@ -78,8 +140,12 @@
   transform: translateY(50%) skewX(-28deg) rotate(45deg);
 }
 
-.greeting {
+.greeting,
+.greeting svg {
   pointer-events: none;
+}
+
+.greeting {
   position: absolute;
   bottom: 0;
   left: 50%;
@@ -87,7 +153,7 @@
   display: flex;
   align-items: center;
   gap: .5rem;
-  padding: .2rem .2rem .2rem .8rem;
+  padding: .5rem .875rem;
   background: #171522;
   border: 1px solid #ebbb57;
   color: #ffde8d;
@@ -95,10 +161,6 @@
   white-space: nowrap;
   font: 600 clamp(.75rem, 1vw, .9rem) var(--font-inter), sans-serif;
   box-shadow: 0 4px 14px #0002;
-}
-
-.greeting button {
-  pointer-events: auto;
 }
 
 @media (min-width: 80rem) {
@@ -137,6 +199,12 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .scene::before,
+  .scene::after {
+    transform-origin: bottom;
+    animation: shimmer 5s ease-in-out infinite alternate;
+  }
+  .scene::after { animation-delay: -5s; }
   .halo::before {
     animation: gleam 10s linear infinite;
   }
@@ -146,9 +214,16 @@
   .firework + .firework {
     animation-delay: -1.8s;
   }
+  .scene .leftBurst { animation-delay: -1s; }
+  .scene .rightBurst { animation-delay: -2.8s; }
   .wish {
     animation: appear .55s ease-out both;
   }
+}
+
+@keyframes shimmer {
+  from { opacity: .72; scale: 1 .93; }
+  to { opacity: 1; scale: 1 1.04; }
 }
 
 @keyframes gleam {

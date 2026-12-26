@@ -11,7 +11,7 @@ Seasonal behaviour lives in [src/components/seasonal/](../../src/components/seas
 | Calendar and preview | The [catalogue](../../src/components/seasonal/config.ts) defines IDs, names, dates and priority in array order. Set an event's `enabled` flag to `true` with its implementation. The [hook](../../src/components/seasonal/use-seasonal-theme.ts), menu and URL validation use the same filtered list. |
 | Seasonal selector | The [header](../../src/components/header/header.tsx) shows the [selector](../../src/components/seasonal/seasonal-selector.tsx) immediately left of the light/dark button on the homepage in production and development. It uses [Button](../../src/components/ui/button.tsx) and [DropdownMenu](../../src/components/ui/dropdown-menu.tsx) with radio items. |
 | Colour mode | Leave the [light/dark toggle](../../src/components/theme/funny-theme-toggle.tsx), its preference and `next-themes` independent. Switching seasons must preserve the selected colour mode, and vice versa. |
-| Visual effects | [AppOverlays](../../src/components/app-overlays.tsx) mounts the seasonal overlays on the homepage. They provide optional items to the radial menu and dynamically load [New Year](../../src/components/seasonal/new-year.tsx). React portals attach decorations to the hero and its portrait frame. The original particle canvas and cursor remain independent. |
+| Visual effects | [AppOverlays](../../src/components/app-overlays.tsx) mounts the seasonal overlays on the homepage. They provide optional items to the radial menu and dynamically load [New Year](../../src/components/seasonal/new-year.tsx). React portals attach the fixed background to the main element and the portrait decorations to the portrait frame. The original particle canvas and cursor remain independent. |
 
 ### Selector behaviour
 
@@ -77,13 +77,13 @@ The design preserves the existing typography, content and layout. Accessories si
 
 New Year frames the original portrait in gold. A speech bubble displays one of eight [English wishes](../../src/components/seasonal/new-year.tsx), chosen at random when New Year opens. The wish stays the same while scrolling, switching colour modes or counting down. Reloading the page or reactivating the event draws again and can repeat a wish.
 
-The separate badge below the portrait uses the year of the date in Vietnam, including in a preview. For example, a preview on 26 December 2026 reads “Welcome 2026”. On 31 December the badge counts down to 2027. At midnight it switches to “Happy New Year 2027” through 3 January. The **×** on the badge selects **Default** and restores the original portrait and reactions.
+The separate badge below the portrait uses the year of the date in Vietnam, including in a preview. For example, a preview on 26 December 2026 reads “Welcome 2026”. On 31 December the badge counts down to 2027. At midnight it switches to “Happy New Year 2027” through 3 January. The badge is informational. To restore the original portrait, background and reactions, choose **Default** in the header calendar menu.
 
-Reduced motion disables the [frame shimmer, bubble entrance and firework animations](../../src/components/seasonal/new-year.module.css). Gold confetti uses fewer particles on mobile and stops when the hero leaves the viewport, the tab is hidden or reduced motion is enabled.
+The [fixed background](../../src/components/seasonal/new-year.module.css) sits behind all homepage sections. Fireworks bloom along the sides, [gold ribbons](../../src/components/seasonal/gold-ribbon.svg) shimmer in the lower corners and confetti falls around the edges. The background ignores pointer input. Gold confetti uses fewer particles on mobile and stops when the tab is hidden. Reduced motion disables the seasonal animations and confetti.
 
 | Theme | Portrait | Scene and interaction | Reaction palette |
 | --- | --- | --- | --- |
-| `new-year` | Shimmering gold frame and a speech bubble with a random wish | Gold confetti and fireworks. Count down to midnight on 31 December, then show the new year. | 🎆 🎇 🎉 🥂 🍾 ✨ |
+| `new-year` | Shimmering gold frame and a speech bubble with a random wish | Gold ribbons, confetti and fireworks across all sections. Count down to midnight on 31 December, then show the new year. | 🎆 🎇 🎉 🥂 🍾 ✨ |
 | `lunar-new-year` | Traditional khăn đóng | Falling yellow apricot and peach blossoms, red lanterns and lucky envelopes. Show the Vietnamese zodiac animal for the incoming lunar year, with fireworks and a greeting at midnight. | 🧧 🌸 🍊 🏮 💰 🐉 |
 | `valentine` | Heart-shaped glasses | Floating hearts, a soft pink glow and a short heart trail behind the pointer. | ❤️ 💘 🌹 💌 🧸 💝 |
 | `womens-day` | Flower crown | Rose and tulip petals, small corner flowers and a bloom on interaction. | 🌹 🌷 🌸 💐 🌻 💖 |

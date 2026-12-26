@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" fill="none">
+  <defs>
+    <linearGradient id="gold" x2="1" y2=".2">
+      <stop stop-color="#d88c1e"/>
+      <stop offset=".18" stop-color="#fff5bd"/>
+      <stop offset=".38" stop-color="#e6a333"/>
+      <stop offset=".6" stop-color="#ffdf7a"/>
+      <stop offset="1" stop-color="#d49228" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#ffcd53" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#e6880a" stop-opacity="0"/>
+    </radialGradient>
+    <g id="spark">
+      <circle r="25" fill="url(#glow)"/>
+      <path d="M0-18 Q1-1 13 0 Q1 1 0 18 Q-1 1-13 0 Q-1-1 0-18" fill="#fff4bd"/>
+    </g>
+    <g id="silk" stroke="url(#gold)" stroke-width=".9">
+      <path d="M-10 51C103 359 375 164 623 333"/>
+      <path d="M-10 61C114 346 359 172 617 333"/>
+      <path d="M-10 71C125 333 343 180 611 333"/>
+      <path d="M-10 81C136 320 327 188 605 333"/>
+      <path d="M-10 91C147 307 311 196 599 333"/>
+      <path d="M-10 101C158 294 295 204 593 333"/>
+    </g>
+  </defs>
+  <ellipse cx="46" cy="320" rx="424" ry="196" fill="url(#glow)" opacity=".42"/>
+  <path d="M-10 51C103 359 375 164 623 333C295 204 158 294-10 101Z" fill="url(#gold)" opacity=".19"/>
+  <use href="#silk" opacity=".8"/>
+  <use href="#silk" transform="translate(-44 51) scale(.94 .95)" opacity=".5"/>
+  <use href="#silk" transform="translate(-90 105) scale(.88 .91)" opacity=".35"/>
+  <g stroke="url(#gold)">
+    <path d="M-5 36C119 363 375 136 625 328" stroke-width="1.7"/>
+    <path d="M-5 5C104 339 405 120 625 317" stroke-width="2.6" stroke-dasharray=".1 9" stroke-linecap="round"/>
+    <path d="M-5 232C170 78 321 371 602 307" opacity=".72"/>
+    <path d="M-5 223C180 71 324 368 614 297" stroke-width="2" stroke-dasharray=".2 7" stroke-linecap="round"/>
+  </g>
+  <use href="#spark" x="89" y="172"/>
+  <use href="#spark" transform="translate(302 224) scale(.76)"/>
+  <use href="#spark" transform="translate(171 137) scale(.56)"/>
+  <use href="#spark" transform="translate(406 277) scale(.4)"/>
+</svg>

@@ -115,7 +115,7 @@ This repository contains the full source code for Nguyen Van Minh's personal por
 - **Radial Reactions** — Hold the right mouse button, drag to an emoji and release to trigger a burst of confetti and a shockwave.
 - **Sound Effects** — Keycap press/release audio and contextual sound events for interactive elements.
 - **Dark / Light Theme** — The site defaults to dark. Use the header toggle to switch modes. See the [theme guide](docs/theme/README.md) and [seasonal theme specification](docs/theme/seasonal-themes.md).
-- **Seasonal themes** — The [calendar icon](docs/theme/README.md#choosing-a-season) beside the light/dark toggle lets visitors preview events or turn them off until the next reload. From 29 December through 3 January in Vietnam, [New Year](https://nvminh162.id.vn/?season=new-year) adds a gold portrait frame, a random wish, fireworks, confetti and seasonal reactions.
+- **Seasonal themes** — The [calendar icon](docs/theme/README.md#choosing-a-season) beside the light/dark toggle lets visitors preview events or turn them off until the next reload. From 29 December through 3 January in Vietnam, [New Year](https://nvminh162.id.vn/?season=new-year) adds fireworks, gold ribbons and confetti across the homepage, plus a framed portrait, a random wish and seasonal reactions.
 - **Smooth Scroll** — Lenis-powered momentum scrolling with Framer Motion compatible scroll progress hooks.
 - **Preloader** — Animated intro sequence on initial page load.
 - **Contact Form** — A server-side form backed by a Next.js API route, Nodemailer, and honeypot bot protection.

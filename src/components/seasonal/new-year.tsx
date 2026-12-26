@@ -3,10 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import confetti from "canvas-confetti";
-import { Sparkles, X } from "lucide-react";
-import { Button } from "../ui/button";
+import { Sparkles } from "lucide-react";
 import { newYearDisplay } from "./calendar";
-import { selectSeason } from "./use-seasonal-theme";
 import styles from "./new-year.module.css";
 
 const wishes = [
@@ -26,18 +24,17 @@ function GoldConfetti() {
     const canvas = ref.current!;
     const fire = confetti.create(canvas, { resize: true });
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let visible = false;
     let timer: number;
     function burst() {
       const mobile = canvas.clientWidth < 768;
       for (const x of [0.09, 0.91]) {
         fire({
-          origin: { x, y: 0.05 + Math.random() * 0.1 },
+          origin: { x, y: Math.random() * 0.16 },
           colors: ["#ffce54", "#fff1ae", "#c48018", "#f5b755"],
-          particleCount: mobile ? 18 : 46,
+          particleCount: mobile ? 16 : 40,
           shapes: ["square", "circle"],
-          spread: 360, startVelocity: mobile ? 14 : 28,
-          gravity: 0.28, scalar: mobile ? 0.55 : 0.75, ticks: 240,
+          angle: 270, spread: 150, startVelocity: mobile ? 9 : 20,
+          gravity: canvas.clientHeight / 1050, scalar: mobile ? 0.55 : 0.8, ticks: 360,
           disableForReducedMotion: true,
         });
       }
@@ -45,19 +42,14 @@ function GoldConfetti() {
     function sync() {
       window.clearInterval(timer);
       fire.reset();
-      if (!visible || document.hidden || motion.matches) return;
+      if (document.hidden || motion.matches) return;
       burst();
-      timer = window.setInterval(burst, 3200);
+      timer = window.setInterval(burst, 2100);
     }
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      sync();
-    });
-    observer.observe(canvas);
+    sync();
     motion.addEventListener("change", sync);
     document.addEventListener("visibilitychange", sync);
     return () => {
-      observer.disconnect();
       motion.removeEventListener("change", sync);
       document.removeEventListener("visibilitychange", sync);
       window.clearInterval(timer);
@@ -96,13 +88,20 @@ function Countdown({ midnight }: { midnight: number }) {
 export default function NewYear({ midnight }: { midnight: number }) {
   const [wish] = useState(() => wishes[Math.floor(Math.random() * wishes.length)]);
   const portrait = document.getElementById("portrait-frame");
-  const hero = document.getElementById("hero");
-  if (!portrait || !hero) return null;
+  const main = portrait?.closest("main");
+  if (!portrait || !main) return null;
   const { year, countdown, january } = newYearDisplay(midnight - 1);
 
   return (
     <>
-      {createPortal(<GoldConfetti key={midnight} />, hero)}
+      {createPortal(
+        <div className={styles.scene} aria-hidden="true">
+          <GoldConfetti key={midnight} />
+          <Firework className={styles.leftBurst} />
+          <Firework className={styles.rightBurst} />
+        </div>,
+        main
+      )}
       {createPortal(
         <>
           <div aria-hidden="true" className={styles.halo} />
@@ -112,13 +111,6 @@ export default function NewYear({ midnight }: { midnight: number }) {
           <div className={styles.greeting}>
             <Sparkles size={15} aria-hidden="true" />
             {countdown ? <>{year + 1} in <Countdown midnight={midnight} /></> : `${january ? "Happy New Year" : "Welcome"} ${year}`}
-            <Button
-              variant="ghost" size="icon" className="size-7 rounded-full hover:bg-white/15"
-              aria-label="Turn off seasonal effects" title="Turn off seasonal effects"
-              onClick={() => selectSeason("default")}
-            >
-              <X size={15} aria-hidden="true" />
-            </Button>
           </div>
         </>,
         portrait
