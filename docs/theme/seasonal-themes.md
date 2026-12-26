@@ -121,6 +121,10 @@ The [Vietnam](../../src/components/seasonal/vietnam.tsx) theme places a [nón l�
 
 The [Mid-Autumn Festival](../../src/components/seasonal/mid-autumn.tsx) adds rabbit ears above the hairline and a [jade rabbit](../../src/components/seasonal/jade-rabbit.svg) beside the portrait. A full moon, soft clouds, a red lantern and a [star lantern](../../src/components/seasonal/star-lantern.svg) frame the page. The lanterns and rabbit stay still with reduced motion.
 
+### Halloween
+
+A [witch hat](../../src/components/seasonal/witch-hat.svg) sits above the eyes for [Halloween](../../src/components/seasonal/halloween.tsx). Bats cross the corners above carved pumpkins. An orange and purple glow follows mouse movement behind the content on devices with a fine pointer. Touch input skips the glow. Reduced motion keeps the bats still and disables the glow.
+
 ### Event designs
 
 | Theme | Portrait | Scene and interaction | Reaction palette |
@@ -152,6 +156,7 @@ Direct links with `/?season=<theme-id>` open an enabled event once. The seasonal
 | `/?season=hung-kings` | Show bronze drums and Chim Lạc birds |
 | `/?season=vietnam` | Preview either Vietnamese national holiday window |
 | `/?season=mid-autumn` | Show the moon, lanterns and jade rabbit |
+| `/?season=halloween` | Show the Halloween decorations |
 | `/?season=new-year#projects` | Open Projects with New Year reactions and retain the preview when returning to the hero |
 | `/?season=christmas` | Fall back to Auto while Christmas is disabled |
 | `/?season=default` | Show the original portfolio even during a holiday |

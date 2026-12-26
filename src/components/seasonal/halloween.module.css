@@ -1,0 +1,93 @@
+.scene {
+  background:
+    radial-gradient(ellipse 38% 65% at 5% 8%, #8d45de3b, transparent),
+    radial-gradient(ellipse 42% 60% at 95% 57%, #7939b42b, transparent),
+    radial-gradient(ellipse 80% 35% at 50% 110%, #f3772936, transparent);
+}
+
+.scene::before,
+.scene::after {
+  content: "";
+  position: absolute;
+  top: 3.5rem;
+  width: min(21vw, 36vh);
+  aspect-ratio: 1;
+  background: url("./web.svg") center / contain no-repeat;
+  opacity: .56;
+}
+
+.scene::after { right: 0; transform: scaleX(-1); }
+
+.glow {
+  position: absolute;
+  width: 17rem;
+  aspect-ratio: 1;
+  left: -8.5rem;
+  top: -8.5rem;
+  transform: translateX(-100%);
+  background: radial-gradient(#ff882354, #a340e42b 37%, transparent 70%);
+}
+
+.witch {
+  position: absolute;
+  pointer-events: none;
+  width: 46%;
+  top: -8%;
+  left: 27%;
+  aspect-ratio: 1.4;
+  background: url("./witch-hat.svg") center / contain no-repeat;
+  rotate: -6deg;
+}
+
+:global(#portrait-frame):has(> .witch) {
+  --halo-filter: hue-rotate(-18deg);
+  --accent-edge: #ffa449;
+  --badge: #341450;
+  --badge-text: #ffc17c;
+  box-shadow: 0 0 0 7px #7834ac, 0 0 64px #a538fe80;
+}
+
+.pumpkin {
+  position: absolute;
+  left: 2%;
+  bottom: 2%;
+  width: clamp(4rem, 12vw, 10rem);
+  aspect-ratio: 1.22;
+  background: url("./pumpkin.svg") center / contain no-repeat;
+  filter: drop-shadow(0 5px 20px #ff702d66);
+}
+
+.pumpkin + .pumpkin { left: auto; right: 3%; rotate: 9deg; scale: .73; }
+
+.bat {
+  position: absolute;
+  left: 6%;
+  top: 22%;
+  width: clamp(2.6rem, 7vw, 7rem);
+  aspect-ratio: 2;
+  background: url("./bat.svg") center / contain no-repeat;
+  rotate: -12deg;
+}
+
+.bat + .bat { top: 13%; left: 14%; scale: .58; rotate: 18deg; }
+.bat + .bat + .bat { top: 48%; left: 90%; scale: .8; }
+
+@media (max-width: 47.99rem) {
+  .witch { top: -5%; width: 41%; left: 29.5%; }
+  .bat { left: 1%; top: 12%; }
+  .bat + .bat { display: none; }
+  .bat + .bat + .bat { display: block; left: 87%; }
+  .pumpkin + .pumpkin { right: 12%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bat { animation: swoop 7s ease-in-out alternate infinite; }
+  .bat + .bat { animation-delay: -4s; }
+  .bat + .bat + .bat { animation-delay: -8s; }
+}
+
+@keyframes swoop {
+  0% { transform: translate(-40%, -25%) rotate(-15deg); }
+  50% { transform: translate(4%, 48%) rotate(10deg); }
+  100% { transform: translate(55%, -35%) rotate(-5deg); }
+}

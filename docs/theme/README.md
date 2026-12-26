@@ -10,6 +10,7 @@ The [portfolio](https://nvminh162.id.vn/) supports light and dark mode. The head
 - [Hung Kings Festival](https://nvminh162.id.vn/?season=hung-kings) falls on the tenth day of the third Vietnamese lunar month. Bronze drum patterns and Chim Lạc birds frame the page. The portrait and reactions stay unchanged.
 - [Vietnam](https://nvminh162.id.vn/?season=vietnam) runs from 29 April through 1 May and from 1 through 3 September. The same theme celebrates both national holiday windows.
 - [Mid-Autumn Festival](https://nvminh162.id.vn/?season=mid-autumn) runs from the 12th through the 16th day of the eighth lunar month. Look for a jade rabbit, a full moon and a star lantern.
+- [Halloween](https://nvminh162.id.vn/?season=halloween) runs from 25 through 31 October. Bats fly past cobwebs and pumpkins, and a soft glow follows the mouse.
 
 ## Choosing a season
 
@@ -25,7 +26,7 @@ The choice lasts while you navigate between sections. Refreshing the page restor
 | Header logo | The logo changes with the resolved light or dark mode. | [Header](../../src/components/header/header.tsx) · [Assets](../../src/data/assets.ts) |
 | Portrait | The face stays visible. Most events add a frame, a badge and a speech bubble. The bubble sits above the portrait on mobile and towards the upper right on wide screens. | [Hero](../../src/components/sections/hero.tsx) · [Shared decorations](../../src/components/seasonal/celebration.tsx) |
 | Background | Seasonal artwork stays behind the content as visitors scroll. The original particles remain independent. Reduced motion keeps the scene static and disables falling decorations and interactive blooms. | [Event designs](seasonal-themes.md#event-designs) · [Particles](../../src/components/Particles.tsx) |
-| Pointer | The elastic cursor stays in place. On Valentine’s Day a short trail of hearts follows the mouse. Touch input and reduced motion skip the trail. | [Cursor](../../src/components/ui/ElasticCursor.tsx) · [Heart trail](../../src/components/seasonal/valentine.tsx) |
+| Pointer | The elastic cursor stays in place. Valentine’s Day adds a trail of hearts and Halloween adds a warm glow. Both effects skip touch input and reduced motion. | [Cursor](../../src/components/ui/ElasticCursor.tsx) · [Heart trail](../../src/components/seasonal/valentine.tsx) · [Halloween](../../src/components/seasonal/halloween.tsx) |
 | Reactions | Hold the right mouse button over an empty homepage area, drag towards an emoji and release for confetti and a shockwave. The six [reaction choices](seasonal-themes.md#event-designs) follow the active event. | [Radial menu](../../src/components/radial-menu/index.tsx) · [Gesture hint](../../src/components/radial-menu/right-click-hint.tsx) |
 
 ## How the pieces fit together

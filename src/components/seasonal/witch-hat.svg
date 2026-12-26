@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 150">
+  <defs>
+    <linearGradient id="velvet"><stop stop-color="#1c0b2c"/><stop offset=".45" stop-color="#663b92"/><stop offset="1" stop-color="#200e38"/></linearGradient>
+  </defs>
+  <path d="M7 115Q103 66 204 119Q195 149 106 144Q27 143 7 115" fill="#210e33" stroke="#9b64bd" stroke-width="3"/>
+  <path d="M33 120L68 50L117 7L173 11L192 37L148 27L128 42L173 120Q104 147 33 120" fill="url(#velvet)" stroke="#412053" stroke-width="3"/>
+  <path d="M48 92Q100 111 154 88L168 112Q103 136 38 114Z" fill="#ec6926"/>
+  <rect x="83" y="95" width="36" height="30" rx="4" stroke="#ffdc70" stroke-width="6" fill="#271134"/>
+  <path d="M99 54L103 66L115 70L103 74L99 86L95 74L83 70L95 66Z" fill="#ffe6a4"/>
+</svg>

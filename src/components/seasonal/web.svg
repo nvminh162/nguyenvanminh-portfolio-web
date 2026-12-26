@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#a482bc" stroke-width="1.5">
+  <path d="M0 200V0H200M0 0L198 53M0 0L170 101M0 0L140 140M0 0L101 170M0 0L53 198"/>
+  <path id="arc" d="M0 182Q24 156 47 175Q57 145 91 153Q95 121 127 127Q121 95 153 91Q145 57 175 47Q156 24 182 0"/>
+  <use href="#arc" transform="scale(.78)"/><use href="#arc" transform="scale(.56)"/><use href="#arc" transform="scale(.34)"/><use href="#arc" transform="scale(.15)"/>
+</svg>

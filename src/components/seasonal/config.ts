@@ -8,7 +8,7 @@ export const seasons = [
   { id: "hung-kings", name: "Hung Kings Festival", enabled: true, calendar: "lunar", dates: [["03-10", "03-10"]] },
   { id: "vietnam", name: "Vietnam", enabled: true, calendar: "solar", dates: [["04-29", "05-01"], ["09-01", "09-03"]] },
   { id: "mid-autumn", name: "Mid-Autumn Festival", enabled: true, calendar: "lunar", dates: [["08-12", "08-16"]] },
-  { id: "halloween", name: "Halloween", enabled: false, calendar: "solar", dates: [["10-25", "10-31"]] },
+  { id: "halloween", name: "Halloween", enabled: true, calendar: "solar", dates: [["10-25", "10-31"]] },
   { id: "christmas", name: "Christmas", enabled: false, calendar: "solar", dates: [["12-10", "12-28"]] },
 ] as const;
 
