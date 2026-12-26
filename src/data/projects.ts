@@ -70,7 +70,7 @@ export const PROJECTS: Project[] = [
   {
     id: "chatly",
     name: "Chatly",
-    imageFile: "chatly.jpg",
+    imageFile: "chatly-social-platform.webp",
     description: "Real-Time Messaging and Social Networking",
     shortDescription: "Chat & Social Feeds",
     gradient: ["#00a3ff", "#1446fe"],
@@ -82,7 +82,7 @@ export const PROJECTS: Project[] = [
   {
     id: "nexatech",
     name: "NexaTech",
-    imageFile: "nexatech.jpg",
+    imageFile: "nexatech-ecommerce.webp",
     description: "Microservices-Based E-Commerce Platform",
     shortDescription: "E-Commerce Platform",
     gradient: ["#0a0604", "#34260d"],
