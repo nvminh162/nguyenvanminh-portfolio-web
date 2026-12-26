@@ -1,6 +1,6 @@
 // First matching event wins. Each inclusive range uses MM-DD in its own calendar.
 export const seasons = [
-  { id: "new-year", name: "New Year", enabled: false, calendar: "solar", dates: [["12-29", "01-03"]] },
+  { id: "new-year", name: "New Year", enabled: true, calendar: "solar", dates: [["12-29", "01-03"]] },
   { id: "lunar-new-year", name: "Lunar New Year", enabled: false, calendar: "lunar", dates: [["12-23", "01-10"]] },
   { id: "valentine", name: "Valentine’s Day", enabled: false, calendar: "solar", dates: [["02-12", "02-14"]] },
   { id: "womens-day", name: "Women’s Day", enabled: false, calendar: "solar", dates: [["03-07", "03-08"]] },

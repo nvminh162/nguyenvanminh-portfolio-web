@@ -26,7 +26,7 @@ const COOLDOWN_MS = 2000; // 2s cooldown after high-intensity burst
 const COOLDOWN_THRESHOLD = 0.7; // only trigger cooldown above this intensity
 const INTERACTIVE_SELECTOR = 'a, button, input, textarea, select, [contenteditable], img, video, audio, [data-radix-popper-content-wrapper], [data-radix-popper-content-wrapper] *';
 
-export default function RadialMenu() {
+export default function RadialMenu({ items = MENU_ITEMS }: { items?: MenuItem[] }) {
   const { socket } = useContext(SocketContext);
   const { playConfettiSound, startChargeTone, updateChargeTone, stopChargeTone } = useSounds();
   const [isOpen, setIsOpen] = useState(false);
@@ -96,7 +96,7 @@ export default function RadialMenu() {
     }, 1600);
   }, []);
 
-  const triggerConfetti = (x: number, y: number, item: MenuItem, int: number) => {
+  const triggerConfetti = useCallback((x: number, y: number, item: MenuItem, int: number) => {
     playConfettiSound(int);
     fireConfetti(x, y, item.emoji, int);
     const cx = x - window.scrollX;
@@ -109,7 +109,7 @@ export default function RadialMenu() {
       cooldownUntilRef.current = Date.now() + cooldownDuration;
       cooldownEndRef.current = Date.now() + cooldownDuration;
     }
-  };
+  }, [playConfettiSound, fireConfetti, spawnShockwave]);
 
   // Listen for remote confetti
   useEffect(() => {
@@ -126,7 +126,7 @@ export default function RadialMenu() {
       playConfettiSound(int);
       const cx = data.x - window.scrollX;
       const cy = data.y - window.scrollY;
-      const item = MENU_ITEMS.find(m => m.emoji === data.emoji);
+      const item = items.find(m => m.emoji === data.emoji);
       spawnShockwave(cx, cy, item?.color ?? '#fff', data.emoji, int);
     };
 
@@ -135,7 +135,7 @@ export default function RadialMenu() {
     return () => {
       socket.off("confetti-receive", handleConfettiReceive);
     };
-  }, [socket, fireConfetti, spawnShockwave]);
+  }, [socket, items, fireConfetti, playConfettiSound, spawnShockwave]);
 
   const handleMouseDown = useCallback((e: MouseEvent) => {
     if (e.button === 2) {
@@ -185,7 +185,7 @@ export default function RadialMenu() {
     updateChargeTone(rawIntensity);
 
     const angle = getAngle(origin, currentPos);
-    const count = MENU_ITEMS.length;
+    const count = items.length;
 
     const normalizedAngle = (angle + 90) % 360;
     const positiveAngle = normalizedAngle < 0 ? normalizedAngle + 360 : normalizedAngle;
@@ -194,7 +194,7 @@ export default function RadialMenu() {
     if (activeIndexRef.current !== index) {
       setActiveIndex(index);
     }
-  }, [updateChargeTone]);
+  }, [items.length, updateChargeTone]);
 
   const handleMouseUp = useCallback((e: MouseEvent) => {
     if (timerRef.current) {
@@ -206,7 +206,7 @@ export default function RadialMenu() {
 
     if (isOpenRef.current) {
       if (activeIndexRef.current !== null && !isDisabledRef.current) {
-        const item = MENU_ITEMS[activeIndexRef.current];
+        const item = items[activeIndexRef.current];
         const int = intensityRef.current;
         triggerConfetti(e.pageX, e.pageY, item, int);
 
@@ -234,7 +234,7 @@ export default function RadialMenu() {
       intensityRef.current = 0;
     } else {
     }
-  }, [triggerConfetti, stopChargeTone]);
+  }, [items, socket, triggerConfetti, stopChargeTone]);
 
   const handleContextMenu = useCallback((e: MouseEvent) => {
     if (suppressMenuRef.current) {
@@ -263,7 +263,7 @@ export default function RadialMenu() {
         isOpen={isOpen}
         disabled={isDisabled}
         position={menuPos}
-        items={MENU_ITEMS}
+        items={items}
         activeIndex={activeIndex}
         intensityRef={intensityRef}
         cooldownEndRef={cooldownEndRef}
@@ -271,7 +271,7 @@ export default function RadialMenu() {
       {shockwaves.map(sw => (
         <Shockwave key={sw.id} data={sw} />
       ))}
-      <RightClickHint />
+      <RightClickHint emoji={items[3].emoji} />
     </>
   );
 }

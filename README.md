@@ -115,6 +115,7 @@ This repository contains the full source code for Nguyen Van Minh's personal por
 - **Radial Reactions** — Hold the right mouse button, drag to an emoji and release to trigger a burst of confetti and a shockwave.
 - **Sound Effects** — Keycap press/release audio and contextual sound events for interactive elements.
 - **Dark / Light Theme** — The site defaults to dark. Use the header toggle to switch modes. See the [theme guide](docs/theme/README.md) and [seasonal theme specification](docs/theme/seasonal-themes.md).
+- **New Year** — From 29 December through 3 January in Vietnam, the homepage adds year glasses, gold confetti, fireworks and seasonal reactions. [Preview New Year](https://nvminh162.id.vn/?season=new-year) or use the close button by the portrait to turn it off.
 - **Smooth Scroll** — Lenis-powered momentum scrolling with Framer Motion compatible scroll progress hooks.
 - **Preloader** — Animated intro sequence on initial page load.
 - **Contact Form** — A server-side form backed by a Next.js API route, Nodemailer, and honeypot bot protection.
@@ -205,7 +206,7 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-The calendar button beside the light/dark toggle opens the [seasonal preview menu](docs/theme/README.md#previewing-a-season-in-development). It appears only in development and lists Auto, Default and any enabled events.
+The Season button beside the light/dark toggle opens the [seasonal preview menu](docs/theme/README.md#previewing-a-season-in-development). It appears only in development and lists Auto, Default and any enabled events.
 
 ### Production Build
 

@@ -4,7 +4,8 @@ import Particles from "@/components/Particles";
 import EasterEggs from "@/components/easter-eggs";
 import ElasticCursor from "@/components/ui/ElasticCursor";
 import { usePathname } from "next/navigation";
-import RadialMenu from "@/components/radial-menu/index";
+import { Suspense } from "react";
+import SeasonalOverlays from "./seasonal/seasonal-overlays";
 import ScrollToTop from "@/components/scroll-to-top";
 
 export default function AppOverlays() {
@@ -17,7 +18,7 @@ export default function AppOverlays() {
       />
       <EasterEggs />
       <ElasticCursor />
-      {isHome && <RadialMenu />}
+      {isHome && <Suspense fallback={null}><SeasonalOverlays /></Suspense>}
       <ScrollToTop />
     </>
   );

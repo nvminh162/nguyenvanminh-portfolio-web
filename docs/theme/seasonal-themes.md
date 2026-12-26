@@ -1,21 +1,21 @@
 # Seasonal themes
 
-The calendar and development selector are available. All holiday entries are disabled. The visual designs and event-specific preview URLs describe how each theme should behave once enabled. See the [theme guide](README.md) for the current visitor experience.
+**New Year** is available in both colour modes. The other nine events are designs only. The [theme guide](README.md) explains how to preview or dismiss the active event.
 
 ## Feature boundaries and removal
 
-Seasonal behaviour lives in [src/components/seasonal/](../../src/components/seasonal/). Only the development selector currently mounts the seasonal hook. When effects are introduced, resolve the active season at the overlay boundary independently of the selector.
+Seasonal behaviour lives in [src/components/seasonal/](../../src/components/seasonal/). The [homepage overlays](../../src/components/seasonal/seasonal-overlays.tsx) resolve the active season independently of the development selector.
 
 | Responsibility | Integration rule |
 | --- | --- |
 | Calendar and preview | The [catalogue](../../src/components/seasonal/config.ts) defines IDs, names, dates and priority in array order. Set an event's `enabled` flag to `true` with its implementation. The [hook](../../src/components/seasonal/use-seasonal-theme.ts), menu and URL validation use the same filtered list. |
 | Development selector | The [header](../../src/components/header/header.tsx) loads the [selector](../../src/components/seasonal/seasonal-selector.tsx) immediately left of the light/dark button in development only. It uses [Button](../../src/components/ui/button.tsx) and [DropdownMenu](../../src/components/ui/dropdown-menu.tsx) with radio items. |
 | Colour mode | Leave the [light/dark toggle](../../src/components/theme/funny-theme-toggle.tsx), its preference and `next-themes` independent. Switching seasons must preserve the selected colour mode, and vice versa. |
-| Visual effects | Compose seasonal decorations at the [overlay boundary](../../src/components/app-overlays.tsx). Reuse the particle canvas, cursor and reaction menu where practical. Pass optional artwork, settings or reaction items to existing components. Keep their original defaults and keep holiday IDs out of their implementations. |
+| Visual effects | [AppOverlays](../../src/components/app-overlays.tsx) mounts the seasonal overlays on the homepage. They provide optional items to the radial menu and dynamically load [New Year](../../src/components/seasonal/new-year.tsx). React portals attach decorations to the hero and its portrait frame. The original particle canvas and cursor remain independent. |
 
 ### Selector behaviour
 
-- The menu shows **Auto**, **Default** and one entry per enabled theme. Both national holidays share one Vietnam entry. A radio indicator marks the selection. Use the arrow keys and Enter to select or Escape to close.
+- The **Season** button displays the current choice on desktop and a calendar icon on mobile. Its menu shows **Auto**, **Default** and one entry per enabled theme. Both national holidays share one Vietnam entry. A radio indicator marks the selection. Use the arrow keys and Enter to select or Escape to close.
 - **Auto** removes only `season` and follows the calendar. **Default** sets `season=default` and suppresses decorations even during an event. A named choice uses the [preview URL](#preview-urls) for that theme.
 - Preserve the current section, scroll position and unrelated query parameters. The [section scroll handler](../../src/components/animated-background.tsx) must preserve the query string when it writes a hash. Keep this URL handling generic.
 - The preview lives only in the URL. Unknown and disabled theme IDs fall back to Auto.
@@ -24,7 +24,7 @@ Seasonal behaviour lives in [src/components/seasonal/](../../src/components/seas
 
 **Remove only the selector.** Remove the conditional dynamic import and render site from the header. The hook and calendar have no dependency on the selector.
 
-**Remove all seasonal behaviour.** Disconnect the selector and seasonal overlays, remove any optional inputs at their call sites, then remove the seasonal module and its dedicated assets. No shared component should import the seasonal catalogue or depend on a seasonal provider. The original portrait, particle background, cursor, six reactions and colour toggle must still work.
+**Remove all seasonal behaviour.** Disconnect the selector and replace the seasonal boundary in `AppOverlays` with the original homepage `<RadialMenu />`. Remove the portrait frame ID, seasonal module and seasonal tests. The original portrait, particle background, cursor, six reactions and colour toggle work without seasonal settings or a seasonal provider.
 
 Keep this specification and the [theme guide](README.md) in sync with any change to these boundaries. Document the actual integration points when they exist.
 
@@ -76,6 +76,8 @@ These examples use the [2027 Vietnamese lunar calendar](https://tao.inti.foundat
 
 The design preserves the existing typography, content and layout. Accessories sit over the portrait and scale with its frame. The original GitHub image stays unchanged. Themes without a cursor effect keep the existing cursor.
 
+New Year shows the upcoming year on the glasses and a welcome badge. On 31 December the badge counts down in Vietnam time. From 1 through 3 January it reads “Happy New Year” with the new year. The **×** button sets `season=default` and restores the original portrait and reactions. The [fireworks](../../src/components/seasonal/new-year.module.css) stay static with reduced motion. Gold confetti uses fewer particles on mobile and stops when the hero leaves the viewport, the tab is hidden or reduced motion is enabled.
+
 | Theme | Portrait | Scene and interaction | Reaction palette |
 | --- | --- | --- | --- |
 | `new-year` | Glasses showing the incoming year | Gold confetti and fireworks. Count down to midnight on 31 December, then show the new year. | 🎆 🎇 🎉 🥂 🍾 ✨ |
@@ -92,13 +94,14 @@ The design preserves the existing typography, content and layout. Accessories si
 
 ## Preview URLs
 
-Use `/?season=<theme-id>` to preview an enabled theme outside its normal dates. The development selector currently accepts only Auto and Default. A preview applies only to the current URL and survives section navigation.
+Use `/?season=<theme-id>` to preview an enabled theme outside its normal dates. A preview applies only to the current URL and survives section navigation. The selector and direct links both accept New Year. A preview changes the event while keeping the actual Vietnam date and time.
 
 | Example | Intended result |
 | --- | --- |
 | `/` | Select the theme from the calendar |
-| `/?season=christmas` | Show Christmas regardless of the date |
-| `/?season=lunar-new-year#projects` | Open Projects with Tết decorations |
+| `/?season=new-year` | Show New Year regardless of the date |
+| `/?season=new-year#projects` | Open Projects with New Year reactions and retain the preview when returning to the hero |
+| `/?season=christmas` | Fall back to Auto while Christmas is disabled |
 | `/?season=default` | Show the original portfolio even during a holiday |
 
 Removing the parameter restores calendar selection. A preview never changes the theme for other visitors.

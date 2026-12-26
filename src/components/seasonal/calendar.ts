@@ -8,6 +8,14 @@ export function untilVietnamMidnight(now: number) {
   return dayMs - ((now + vietnamOffset) % dayMs);
 }
 
+export function newYearDisplay(now: number) {
+  const date = new Date(now + vietnamOffset);
+  const january = date.getUTCMonth() === 0 && date.getUTCDate() <= 3;
+  const year = date.getUTCFullYear() + (january ? 0 : 1);
+  const countdown = date.getUTCMonth() === 11 && date.getUTCDate() === 31;
+  return { year, countdown, january };
+}
+
 export function calendarSeason(now: number, events: readonly Season[]) {
   if (!events.length) return "default";
 

@@ -8,7 +8,7 @@ import { useMediaQuery } from '@/hooks/use-media-query';
 const STORAGE_KEY = 'radial-menu-hint-dismissed';
 const gesture = { duration: 3, times: [0, 0.18, 0.5, 0.56, 0.82, 1], repeat: Infinity, repeatDelay: 3 };
 
-export function RightClickHint() {
+export function RightClickHint({ emoji }: { emoji: string }) {
   const hasMouse = useMediaQuery('(min-width: 768px) and (any-pointer: fine)');
   const [visible, setVisible] = useState(false);
   const reducedMotion = useReducedMotion();
@@ -57,7 +57,7 @@ export function RightClickHint() {
                 }}
                 transition={gesture}
               >
-                😢
+                {emoji}
               </motion.span>
             ))}
           </span>

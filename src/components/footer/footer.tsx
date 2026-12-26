@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { footer } from "./config";
 import { Button } from "@/components/ui/button";
 import { config } from "@/data/config";
@@ -9,7 +10,18 @@ import { Modal, ModalTrigger } from "../ui/animated-modal";
 import CustomModal from "../custom-modal";
 
 function Footer() {
-  const year = new Date().getFullYear();
+  // The prerendered page may have been built in the previous year.
+  const [year, setYear] = useState<number>();
+  useEffect(() => {
+    function updateYear() {
+      const now = new Date();
+      setYear(now.getFullYear());
+      const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      timer = window.setTimeout(updateYear, tomorrow.getTime() - now.getTime());
+    }
+    let timer = window.setTimeout(updateYear, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
   return (
     <footer className="flex w-full shrink-0 flex-col items-center gap-2 border-t border-border px-4 py-6 sm:flex-row md:px-6 sm:justify-between">
       <div></div>
