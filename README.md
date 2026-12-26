@@ -21,6 +21,7 @@ Featuring 3-D animations, scroll-driven experiences, and a fully responsive desi
 - [Author](#author)
 - [Tech Stack](#tech-stack)
 - [Key Features](#key-features)
+- [Theme documentation](docs/README.md)
 - [Project Showcase](#project-showcase)
 - [Professional Experience](#professional-experience)
 - [Getting Started](#getting-started)
@@ -109,16 +110,16 @@ This repository contains the full source code for Nguyen Van Minh's personal por
 
 - **3-D Interactive Scene** — A Spline-powered keyboard rendered in real-time WebGL that reacts to scroll position and section transitions.
 - **Scroll-Driven Hash Sync** — GSAP ScrollTrigger automatically updates the browser's URL hash (`#skills`, `#experience`, etc.) as the user scrolls, enabling direct deep-linking to any section.
-- **Animated Avatar Portrait** — A floating circular portrait with aura glow that transitions into different positions per section on both desktop and mobile.
+- **Avatar Portrait** — The hero displays a circular GitHub portrait with a soft glow.
 - **Elastic Custom Cursor** — A physics-based cursor that elastically follows pointer movement with spring inertia.
-- **Radial Context Menu** — A right-click radial menu with quick-action items and a shockwave effect.
+- **Radial Reactions** — Hold the right mouse button, drag to an emoji and release to trigger a burst of confetti and a shockwave.
 - **Sound Effects** — Keycap press/release audio and contextual sound events for interactive elements.
-- **Dark / Light Theme** — System-aware theme toggle with smooth colour transitions across the entire UI.
+- **Dark / Light Theme** — The site defaults to dark. Use the header toggle to switch modes. See the [theme guide](docs/README.md) and [seasonal theme specification](docs/seasonal-themes.md).
 - **Smooth Scroll** — Lenis-powered momentum scrolling with Framer Motion compatible scroll progress hooks.
 - **Preloader** — Animated intro sequence on initial page load.
 - **Contact Form** — A server-side form backed by a Next.js API route, Nodemailer, and honeypot bot protection.
 - **Resume PDF Viewer** — In-browser PDF rendering with a download shortcut.
-- **Particles Background** — A WebGL canvas particle system that responds to pointer proximity.
+- **Particles Background** — A 2D canvas draws particles that respond to pointer proximity.
 - **Scroll-to-Top Button** — A fixed bottom-right button that fades in when the user scrolls away from the top and smoothly returns to the top on click.
 - **Easter Eggs** — Hidden interactive surprises for curious visitors.
 - **SEO Optimised** — Full `Metadata` API coverage, Open Graph tags, Twitter cards, JSON-LD structured data, and `robots.txt`.
