@@ -4,6 +4,8 @@ The [portfolio](https://nvminh162.id.vn/) supports light and dark mode. The head
 
 The [seasonal theme specification](seasonal-themes.md) defines 10 holiday themes and their calendar. The site does not currently select holidays, load seasonal artwork or interpret `?season=` URLs.
 
+See [Feature boundaries and removal](seasonal-themes.md#feature-boundaries-and-removal) for the development-only selector, component reuse rules and how to remove seasonal effects independently of light and dark mode.
+
 ## What visitors can use
 
 | Feature | Behaviour | Source |

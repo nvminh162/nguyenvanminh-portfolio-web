@@ -2,6 +2,32 @@
 
 **Design specification.** This document defines the seasonal behaviour of the portfolio. For features available on the website, see the [theme guide](README.md). The preview URLs below are examples of the intended interface.
 
+## Feature boundaries and removal
+
+Keep seasonal behaviour in one optional feature under `src/components/seasonal/`. This is the proposed location. The existing portfolio must work with the feature absent.
+
+| Responsibility | Integration rule |
+| --- | --- |
+| Calendar and preview | Keep one catalogue of theme IDs, names, dates, priorities and effect settings. Derive the calendar, selector options and URL validation from it. Resolve the active season once and share the result across effects. |
+| Development selector | Mount one component immediately to the left of the light/dark button in the [header](../../src/components/header/header.tsx) during development only. Reuse [Button](../../src/components/ui/button.tsx) and [DropdownMenu](../../src/components/ui/dropdown-menu.tsx) with radio items. Keep the selector out of production builds. |
+| Colour mode | Leave the [light/dark toggle](../../src/components/theme/funny-theme-toggle.tsx), its preference and `next-themes` independent. Switching seasons must preserve the selected colour mode, and vice versa. |
+| Visual effects | Compose seasonal decorations at the [overlay boundary](../../src/components/app-overlays.tsx). Reuse the particle canvas, cursor and reaction menu where practical. Pass optional artwork, settings or reaction items to existing components. Keep their original defaults and keep holiday IDs out of their implementations. |
+
+### Selector behaviour
+
+- Show **Auto**, **Default** and one entry per theme. Both national holidays use the same Vietnam entry. Mark the current choice and support keyboard navigation and Escape.
+- **Auto** removes only `season` and follows the calendar. **Default** sets `season=default` and suppresses decorations even during an event. A named choice uses the [preview URL](#preview-urls) for that theme.
+- Preserve the current section, scroll position and unrelated query parameters. The [section scroll handler](../../src/components/animated-background.tsx) must preserve the query string when it writes a hash. Keep this URL handling generic.
+- Keep the preview in the URL. Do not save it as a colour preference or write a second copy to local storage. An unknown theme ID falls back to Auto.
+
+### Removing the feature
+
+**Remove only the selector.** Remove its import and render site from the header. The calendar, direct preview URLs and effects must work without the selector mounted.
+
+**Remove all seasonal behaviour.** Disconnect the selector and seasonal overlays, remove any optional inputs at their call sites, then remove the seasonal module and its dedicated assets. No shared component should import the seasonal catalogue or depend on a seasonal provider. The original portrait, particle background, cursor, six reactions and colour toggle must still work.
+
+Keep this specification and the [theme guide](README.md) in sync with any change to these boundaries. Document the actual integration points when they exist.
+
 ## Calendar
 
 The design covers **11 event windows, 10 seasonal themes and one default appearance**. Both Vietnamese national celebrations share `vietnam`. Each window specifies when the website shows decorations.
