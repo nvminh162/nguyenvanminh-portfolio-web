@@ -205,6 +205,8 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
+The calendar button beside the light/dark toggle opens the [seasonal preview menu](docs/theme/README.md#previewing-a-season-in-development). It appears only in development and lists Auto, Default and any enabled events.
+
 ### Production Build
 
 ```bash

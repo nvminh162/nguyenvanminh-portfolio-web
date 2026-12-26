@@ -16,7 +16,7 @@ const AnimatedBackground = () => {
   const isMobile = useMediaQuery("(max-width: 767px)");
   const pathname = usePathname();
 
-  const [activeSection, setActiveSection] = useState<Section>("hero");
+  const [activeSection, setActiveSection] = useState<Section | null>(null);
 
   // Scroll-trigger: update active section on home page
   useEffect(() => {
@@ -54,9 +54,9 @@ const AnimatedBackground = () => {
 
   // Sync URL hash — use replaceState to avoid double-hash from router.push
   useEffect(() => {
-    if (pathname !== "/") return;
+    if (pathname !== "/" || !activeSection) return;
     const hash = activeSection === "hero" ? "" : `#${activeSection}`;
-    window.history.replaceState(null, "", `/${hash}`);
+    window.history.replaceState(null, "", `/${window.location.search}${hash}`);
   }, [activeSection, pathname]);
 
   return null;

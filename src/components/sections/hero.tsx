@@ -57,7 +57,7 @@ const HeroSection = () => (
             <Tooltip delayDuration={300}>
               <TooltipTrigger asChild>
                 <Link
-                  href="/#collaborate"
+                  href="#collaborate"
                   className={buttonVariants({ variant: "outline", className: "h-11 hover:bg-accent" })}
                 >
                   Hire Me
@@ -70,7 +70,7 @@ const HeroSection = () => (
             <Tooltip delayDuration={300}>
               <TooltipTrigger asChild>
                 <Link
-                  href="/#contact"
+                  href="#contact"
                   className={buttonVariants({ variant: "outline", className: "h-11 hover:bg-accent" })}
                 >
                   Contact Me

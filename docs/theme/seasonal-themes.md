@@ -1,28 +1,28 @@
 # Seasonal themes
 
-**Design specification.** This document defines the seasonal behaviour of the portfolio. For features available on the website, see the [theme guide](README.md). The preview URLs below are examples of the intended interface.
+The calendar and development selector are available. All holiday entries are disabled. The visual designs and event-specific preview URLs describe how each theme should behave once enabled. See the [theme guide](README.md) for the current visitor experience.
 
 ## Feature boundaries and removal
 
-Keep seasonal behaviour in one optional feature under `src/components/seasonal/`. This is the proposed location. The existing portfolio must work with the feature absent.
+Seasonal behaviour lives in [src/components/seasonal/](../../src/components/seasonal/). Only the development selector currently mounts the seasonal hook. When effects are introduced, resolve the active season at the overlay boundary independently of the selector.
 
 | Responsibility | Integration rule |
 | --- | --- |
-| Calendar and preview | Keep one catalogue of theme IDs, names, dates, priorities and effect settings. Derive the calendar, selector options and URL validation from it. Resolve the active season once and share the result across effects. |
-| Development selector | Mount one component immediately to the left of the light/dark button in the [header](../../src/components/header/header.tsx) during development only. Reuse [Button](../../src/components/ui/button.tsx) and [DropdownMenu](../../src/components/ui/dropdown-menu.tsx) with radio items. Keep the selector out of production builds. |
+| Calendar and preview | The [catalogue](../../src/components/seasonal/config.ts) defines IDs, names, dates and priority in array order. Set an event's `enabled` flag to `true` with its implementation. The [hook](../../src/components/seasonal/use-seasonal-theme.ts), menu and URL validation use the same filtered list. |
+| Development selector | The [header](../../src/components/header/header.tsx) loads the [selector](../../src/components/seasonal/seasonal-selector.tsx) immediately left of the light/dark button in development only. It uses [Button](../../src/components/ui/button.tsx) and [DropdownMenu](../../src/components/ui/dropdown-menu.tsx) with radio items. |
 | Colour mode | Leave the [light/dark toggle](../../src/components/theme/funny-theme-toggle.tsx), its preference and `next-themes` independent. Switching seasons must preserve the selected colour mode, and vice versa. |
 | Visual effects | Compose seasonal decorations at the [overlay boundary](../../src/components/app-overlays.tsx). Reuse the particle canvas, cursor and reaction menu where practical. Pass optional artwork, settings or reaction items to existing components. Keep their original defaults and keep holiday IDs out of their implementations. |
 
 ### Selector behaviour
 
-- Show **Auto**, **Default** and one entry per theme. Both national holidays use the same Vietnam entry. Mark the current choice and support keyboard navigation and Escape.
+- The menu shows **Auto**, **Default** and one entry per enabled theme. Both national holidays share one Vietnam entry. A radio indicator marks the selection. Use the arrow keys and Enter to select or Escape to close.
 - **Auto** removes only `season` and follows the calendar. **Default** sets `season=default` and suppresses decorations even during an event. A named choice uses the [preview URL](#preview-urls) for that theme.
 - Preserve the current section, scroll position and unrelated query parameters. The [section scroll handler](../../src/components/animated-background.tsx) must preserve the query string when it writes a hash. Keep this URL handling generic.
-- Keep the preview in the URL. Do not save it as a colour preference or write a second copy to local storage. An unknown theme ID falls back to Auto.
+- The preview lives only in the URL. Unknown and disabled theme IDs fall back to Auto.
 
 ### Removing the feature
 
-**Remove only the selector.** Remove its import and render site from the header. The calendar, direct preview URLs and effects must work without the selector mounted.
+**Remove only the selector.** Remove the conditional dynamic import and render site from the header. The hook and calendar have no dependency on the selector.
 
 **Remove all seasonal behaviour.** Disconnect the selector and seasonal overlays, remove any optional inputs at their call sites, then remove the seasonal module and its dedicated assets. No shared component should import the seasonal catalogue or depend on a seasonal provider. The original portrait, particle background, cursor, six reactions and colour toggle must still work.
 
@@ -32,7 +32,7 @@ Keep this specification and the [theme guide](README.md) in sync with any change
 
 The design covers **11 event windows, 10 seasonal themes and one default appearance**. Both Vietnamese national celebrations share `vietnam`. Each window specifies when the website shows decorations.
 
-All dates use **day/month** and Vietnam time (`Asia/Ho_Chi_Minh`, UTC+7). Both endpoints are inclusive. A range such as 29/12–03/01 crosses the year boundary in its own calendar.
+The table uses **day/month** and Vietnam time (`Asia/Ho_Chi_Minh`, UTC+7). The catalogue stores zero-padded `MM-DD` pairs for comparison. Both endpoints are inclusive. A range such as 29/12–03/01 crosses the year boundary in its own calendar.
 
 | Occasion | Theme ID | Calendar | Active dates |
 | --- | --- | --- | --- |
@@ -55,7 +55,7 @@ All dates use **day/month** and Vietnam time (`Asia/Ho_Chi_Minh`, UTC+7). Both e
 2. Match the date against the event windows. Show only one seasonal theme. Tết takes precedence over Valentine’s Day. If no window matches, use `default`.
 3. Recheck at Vietnam midnight and when a background tab becomes visible again. Remove the previous decorations and restore the default reactions when the event ends.
 
-The calendar runs in the browser. It requires no external calendar API, scheduled job, database or annual redeployment. The site’s light or dark mode remains independent of the season.
+The [calendar](../../src/components/seasonal/calendar.ts) runs in the browser and uses `@nghiavuive/lunar_date_vi` for Vietnamese lunar dates. It requires no external calendar API, scheduled job, database or annual redeployment. The site’s light or dark mode remains independent of the season.
 
 ### Calendar examples
 
@@ -70,7 +70,7 @@ The calendar runs in the browser. It requires no external calendar API, schedule
 | 16 April 2027 | `hung-kings` | Tenth day of the third lunar month |
 | 15 September 2027 | `mid-autumn` | Full moon of the eighth lunar month |
 
-These examples use the [2027 Vietnamese lunar calendar](https://tao.inti.foundation/ngay-le-am-lich). The recurring rules above determine the dates in other years.
+These examples use the [2027 Vietnamese lunar calendar](https://tao.inti.foundation/ngay-le-am-lich) and assume all themes are enabled. Run `node --test tests/seasonal.test.mjs` with Node.js 22.18+ to check the full catalogue independently of which effects are enabled.
 
 ## Visual design
 
@@ -92,7 +92,7 @@ The design preserves the existing typography, content and layout. Accessories si
 
 ## Preview URLs
 
-Use `/?season=<theme-id>` to preview a theme outside its normal dates. The ID comes from the calendar table. A preview applies only to the current URL and should survive section navigation.
+Use `/?season=<theme-id>` to preview an enabled theme outside its normal dates. The development selector currently accepts only Auto and Default. A preview applies only to the current URL and survives section navigation.
 
 | Example | Intended result |
 | --- | --- |

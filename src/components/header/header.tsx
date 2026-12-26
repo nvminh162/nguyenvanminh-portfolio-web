@@ -14,6 +14,12 @@ import { logoAssets } from "@/data/assets";
 import { GitHubFollowersButton } from "../ui/shadcn-io/github-followers-button";
 import Image from "next/image";
 import { useTheme } from "next-themes";
+import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
+
+const SeasonalSelector = process.env.NODE_ENV === "development"
+  ? dynamic(() => import("../seasonal/seasonal-selector"), { ssr: false })
+  : null;
 
 interface HeaderProps {
   loader?: boolean;
@@ -22,6 +28,7 @@ interface HeaderProps {
 const Header = ({ loader }: HeaderProps) => {
   const [isActive, setIsActive] = useState<boolean>(false);
   const { resolvedTheme } = useTheme();
+  const isHome = usePathname() === "/";
   const [mounted, setMounted] = useState(false);
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => setMounted(true));
@@ -50,7 +57,7 @@ const Header = ({ loader }: HeaderProps) => {
       }}
     >
       <div className={cn(styles.bar, "flex items-center justify-between")}>
-        <Link href="/" className="flex items-center justify-center">
+        <Link href={isHome ? "#hero" : "/"} className="flex items-center justify-center">
           <Image
             src={logoSrc}
             alt="logo"
@@ -61,6 +68,7 @@ const Header = ({ loader }: HeaderProps) => {
           />
         </Link>
 
+        {SeasonalSelector && <SeasonalSelector />}
         <FunnyThemeToggle className="w-5 h-5 mr-2 md:mr-4 flex" />
         {config.githubUsername && (
           <GitHubFollowersButton

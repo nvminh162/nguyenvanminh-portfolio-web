@@ -4,9 +4,8 @@ import styles from "./style.module.scss";
 import { blur, translate } from "../../anim";
 import { Link as LinkType } from "@/types";
 import { cn } from "@/lib/utils";
-import { useParams } from "next/navigation";
-import { JSX, useEffect, useState } from "react";
-import FunnyThemeToggle from "@/components/theme/funny-theme-toggle";
+import { usePathname } from "next/navigation";
+import { JSX, useState } from "react";
 
 interface SelectedLink {
   isActive: boolean;
@@ -26,13 +25,9 @@ export default function Body({
   setSelectedLink,
   setIsActive,
 }: BodyProps) {
-  const params = useParams();
-  const [currentHref, setCurrentHref] = useState("/");
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const { pathname, hash } = window.location;
-    setCurrentHref(pathname + hash);
-  }, [params]);
+  const pathname = usePathname();
+  const [hash] = useState(() => typeof window === "undefined" ? "" : window.location.hash);
+  const currentHref = hash === "#hero" ? pathname : pathname + hash;
 
   const getChars = (word: string) => {
     const chars: JSX.Element[] = [];
@@ -58,11 +53,12 @@ export default function Body({
     <div className={cn(styles.body, "flex flex-col items-end md:flex-row")}>
       {links.map((link, index) => {
         const { title, href, target } = link;
+        const section = href === "/" ? "#hero" : href.replace(/^\/#/, "#");
 
         return (
           <Link
             key={`l_${index}`}
-            href={href}
+            href={pathname === "/" ? section : href}
             target={target}
             className="cursor-can-hover rounded-lg"
           >

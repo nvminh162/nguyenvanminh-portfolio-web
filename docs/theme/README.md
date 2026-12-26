@@ -2,7 +2,7 @@
 
 The [portfolio](https://nvminh162.id.vn/) supports light and dark mode. The header toggle changes the colour scheme. The background particles, portrait, cursor and reactions work independently of the date.
 
-The [seasonal theme specification](seasonal-themes.md) defines 10 holiday themes and their calendar. The site does not currently select holidays, load seasonal artwork or interpret `?season=` URLs.
+The [seasonal calendar](seasonal-themes.md) defines 10 holiday themes. All events are disabled, so visitors see the original portfolio year-round. The development build includes a calendar button for previewing enabled themes.
 
 See [Feature boundaries and removal](seasonal-themes.md#feature-boundaries-and-removal) for the development-only selector, component reuse rules and how to remove seasonal effects independently of light and dark mode.
 
@@ -20,6 +20,10 @@ See [Feature boundaries and removal](seasonal-themes.md#feature-boundaries-and-r
 
 The [root layout](../../src/app/layout.tsx) wraps the page and overlays in the same theme provider. The colour scheme controls readability and logo contrast. A seasonal theme is an optional decoration layer. For example, Christmas should work in either light or dark mode without changing the visitor’s preference.
 
-The [section scroll handler](../../src/components/animated-background.tsx) writes section hashes such as `#projects`. It currently replaces the URL without preserving query parameters. Seasonal previews must retain the selected season when the section changes.
+## Previewing a season in development
+
+Run `npm run dev` and open the calendar button immediately left of the light/dark toggle. **Auto** follows the calendar and **Default** sets `?season=default` to suppress seasonal decorations. These currently look identical. Each event appears in the menu once enabled in the [catalogue](../../src/components/seasonal/config.ts). The selection lives in the URL and leaves the colour preference unchanged.
+
+The [selector](../../src/components/seasonal/seasonal-selector.tsx) reads the [seasonal hook](../../src/components/seasonal/use-seasonal-theme.ts), which combines URL selection and the [calendar](../../src/components/seasonal/calendar.ts). The [scroll handler](../../src/components/animated-background.tsx), [header navigation](../../src/components/header/nav/body/body.tsx) and hero links preserve the query string when moving between sections. Production has no selector or seasonal artwork.
 
 For local installation and build commands, see [Getting started](../../README.md#getting-started).

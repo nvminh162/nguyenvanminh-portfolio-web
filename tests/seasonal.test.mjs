@@ -1,0 +1,55 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { calendarSeason, untilVietnamMidnight } from "../src/components/seasonal/calendar.ts";
+import { availableSeasons, previewChoice, seasons } from "../src/components/seasonal/config.ts";
+
+test("the full calendar follows Vietnam midnight, inclusive ranges and Tết priority", () => {
+  const cases = [
+    ["2026-12-09", "default"],
+    ["2026-12-10", "christmas"],
+    ["2026-12-28", "christmas"],
+    ["2026-12-29", "new-year"],
+    ["2027-01-01", "new-year"],
+    ["2027-01-03", "new-year"],
+    ["2027-01-04", "default"],
+    ["2027-01-29", "default"],
+    ["2027-01-30", "lunar-new-year"],
+    ["2027-02-14", "lunar-new-year"],
+    ["2027-02-15", "lunar-new-year"],
+    ["2027-02-16", "default"],
+    ["2028-02-14", "valentine"],
+    ["2027-03-08", "womens-day"],
+    ["2027-04-01", "april-fools"],
+    ["2027-04-16", "hung-kings"],
+    ["2027-04-29", "vietnam"],
+    ["2027-05-01", "vietnam"],
+    ["2027-05-02", "default"],
+    ["2027-09-03", "vietnam"],
+    ["2027-09-12", "mid-autumn"],
+    ["2027-09-15", "mid-autumn"],
+    ["2027-09-17", "default"],
+    ["2027-10-31", "halloween"],
+    ["1995-09-09", "mid-autumn"],
+    ["1995-10-08", "default"], // Repeated eighth lunar month.
+  ];
+  for (const [day, expected] of cases) {
+    const start = Date.parse(day + "T00:00:00+07:00");
+    assert.equal(calendarSeason(start, seasons), expected, day);
+    assert.equal(calendarSeason(start + 86_399_999, seasons), expected, day);
+  }
+  assert.equal(untilVietnamMidnight(Date.parse("2026-12-28T16:59:59.999Z")), 1);
+  assert.equal(untilVietnamMidnight(Date.parse("2026-12-28T17:00:00Z")), 86_400_000);
+});
+
+test("preview and automatic selection skip unavailable themes", () => {
+  assert.equal(previewChoice(null), "auto");
+  assert.equal(previewChoice("unknown"), "auto");
+  assert.equal(previewChoice("default"), "default");
+  for (const { id, enabled } of seasons) {
+    assert.equal(previewChoice(id), enabled ? id : "auto");
+  }
+  const overlap = Date.parse("2027-02-14T00:00:00Z");
+  assert.equal(calendarSeason(overlap, []), "default");
+  assert.equal(calendarSeason(overlap, seasons.filter(s => s.id === "valentine")), "valentine");
+  assert.equal(availableSeasons.every(s => s.enabled), true);
+});
