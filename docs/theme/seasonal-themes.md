@@ -1,6 +1,6 @@
 # Seasonal themes
 
-**New Year**, **Lunar New Year**, **Valentine’s Day** and **Women’s Day** are available in both colour modes. The other six themes are designs only. The [theme guide](README.md) explains how to preview or dismiss the active event.
+The [theme guide](README.md) lists available themes in both colour modes. The design table includes planned events.
 
 ## Feature boundaries and removal
 
@@ -105,6 +105,10 @@ A [flower crown](../../src/components/seasonal/flower-crown.svg) rests on the ha
 
 [Tulips](../../src/components/seasonal/tulips.svg) frame the lower corners as pink and lilac petals fall along the sides of every homepage section. Small screens show half as many petals. Clicking or tapping an open area makes a [rose](../../src/components/seasonal/rose.svg) open, rise and fade behind the content. A new click restarts the bloom. Reduced motion keeps the crown and tulips, stops the petals and disables the bloom.
 
+### April Fools’ Day
+
+On [April Fools’ Day](../../src/components/seasonal/april-fools.tsx), clownfish and rising bubbles frame the page. Select the fish beside the portrait by mouse, touch or keyboard to cycle through six fish jokes. The face stays clear. The bubbles stop and the fish stay still with reduced motion.
+
 ### Event designs
 
 | Theme | Portrait | Scene and interaction | Reaction palette |
@@ -113,7 +117,7 @@ A [flower crown](../../src/components/seasonal/flower-crown.svg) rests on the ha
 | `lunar-new-year` | Traditional khăn đóng | Falling yellow apricot and peach blossoms, red lanterns and lucky envelopes. Show the Vietnamese zodiac animal for the incoming lunar year, with fireworks and a greeting at midnight. | 🧧 🌸 🍊 🏮 💰 🐉 |
 | `valentine` | Rose frame and a random wish | Floating hearts, ribbon hearts, a soft pink glow and a short mouse trail. | ❤️ 💘 🌹 💌 🧸 💝 |
 | `womens-day` | Flower crown, lilac frame and a random wish | Falling rose and tulip petals, corner tulips and a rose that blooms on click or tap. | 🌹 🌷 🌸 💐 🌻 💖 |
-| `april-fools` | Novelty glasses and moustache | Occasional fish and bubbles. The portrait hides a playful surprise. Avoid fake errors or disruptive controls. | 🐟 🤡 😂 🐠 🤣 🙃 |
+| `april-fools` | A fish peeking over the frame | Occasional fish and bubbles. Select the fish for another joke. Avoid fake errors or disruptive controls. | 🐟 🤡 😂 🐠 🤣 🙃 |
 | `hung-kings` | Original portrait | Subtle Đông Sơn drum patterns and slow Chim Lạc motifs in bronze, antique gold and deep red. Keep the presentation understated. | Default |
 | `vietnam` | Nón lá | Vietnamese flag, drifting gold stars and red and gold fireworks. | 🇻🇳 ⭐ ❤️ 🪷 🕊️ 🌾 |
 | `mid-autumn` | Jade rabbit ears | A full moon, clouds, lanterns and star lanterns against the existing sky. Place a jade rabbit beside the portrait. | 🌕 🐇 🥮 ⭐ 🏮 🍵 |
@@ -132,6 +136,7 @@ Direct links with `/?season=<theme-id>` open an enabled event once. The seasonal
 | `/?season=lunar-new-year` | Show Tết with the zodiac for the current year in Vietnam |
 | `/?season=valentine` | Show Valentine’s Day even during Tết |
 | `/?season=womens-day` | Show Women’s Day with a flower crown and tulips |
+| `/?season=april-fools` | Show the fish and its jokes |
 | `/?season=new-year#projects` | Open Projects with New Year reactions and retain the preview when returning to the hero |
 | `/?season=christmas` | Fall back to Auto while Christmas is disabled |
 | `/?season=default` | Show the original portfolio even during a holiday |

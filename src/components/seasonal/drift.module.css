@@ -1,0 +1,27 @@
+.field > div {
+  position: absolute;
+  top: -2rem;
+  font-size: clamp(.7rem, 1.3vw, 1rem);
+  animation: drift linear infinite;
+}
+
+.field > div:nth-child(4n + 1),
+.field > div:nth-child(4n + 2) {
+  font-size: clamp(.45rem, .8vw, .65rem);
+}
+
+@media (max-width: 47.99rem) {
+  .field > div:nth-child(n + 13) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field { display: none; }
+}
+
+@keyframes drift {
+  0% { transform: translate(0, 0) rotate(-15deg); opacity: 0; }
+  15%, 78% { opacity: .8; }
+  32% { transform: translate(2vw, 35vh) rotate(110deg); }
+  68% { transform: translate(-2vw, 72vh) rotate(225deg); }
+  100% { transform: translate(1vw, 110vh) rotate(340deg); opacity: 0; }
+}

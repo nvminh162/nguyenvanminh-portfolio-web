@@ -115,7 +115,7 @@ This repository contains the full source code for Nguyen Van Minh's personal por
 - **Radial Reactions** — Hold the right mouse button, drag to an emoji and release to trigger a burst of confetti and a shockwave.
 - **Sound Effects** — Keycap press/release audio and contextual sound events for interactive elements.
 - **Dark / Light Theme** — The site defaults to dark. Use the header toggle to switch modes. See the [theme guide](docs/theme/README.md) and [seasonal theme specification](docs/theme/seasonal-themes.md).
-- **Seasonal themes** — The [header calendar](docs/theme/README.md#choosing-a-season) follows Vietnam time and lets visitors preview events or turn them off until the next reload. Try [New Year fireworks](https://nvminh162.id.vn/?season=new-year), [Tết lanterns and blossoms](https://nvminh162.id.vn/?season=lunar-new-year), [Valentine’s Day hearts](https://nvminh162.id.vn/?season=valentine) or [Women’s Day flowers](https://nvminh162.id.vn/?season=womens-day). Each event includes portrait decorations, wishes and seasonal reactions.
+- **Seasonal themes** — The [header calendar](docs/theme/README.md#choosing-a-season) follows Vietnam time and lets visitors [preview an event](docs/theme/seasonal-themes.md#preview-urls) or turn off decorations until the next reload. Seasonal artwork and reactions work in both colour modes.
 - **Smooth Scroll** — Lenis-powered momentum scrolling with Framer Motion compatible scroll progress hooks.
 - **Preloader** — Animated intro sequence on initial page load.
 - **Contact Form** — A server-side form backed by a Next.js API route, Nodemailer, and honeypot bot protection.

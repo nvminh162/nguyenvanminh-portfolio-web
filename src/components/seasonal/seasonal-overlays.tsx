@@ -6,6 +6,7 @@ const NewYear = dynamic(() => import("./new-year"), { ssr: false });
 const LunarNewYear = dynamic(() => import("./lunar-new-year"), { ssr: false });
 const Valentine = dynamic(() => import("./valentine"), { ssr: false });
 const WomensDay = dynamic(() => import("./womens-day"), { ssr: false });
+const AprilFools = dynamic(() => import("./april-fools"), { ssr: false });
 
 const newYearReactions = [
   { id: "fireworks", emoji: "🎆", label: "Fireworks", color: "#7c3aed" },
@@ -43,11 +44,21 @@ const womensDayReactions = [
   { id: "heart", emoji: "💖", label: "Sparkling heart", color: "#c026d3" },
 ];
 
+const aprilFoolsReactions = [
+  { id: "fish", emoji: "🐟", label: "Fish", color: "#0284c7" },
+  { id: "clown", emoji: "🤡", label: "Clown", color: "#e11d48" },
+  { id: "laugh", emoji: "😂", label: "Laugh", color: "#d97706" },
+  { id: "tropical-fish", emoji: "🐠", label: "Tropical fish", color: "#0891b2" },
+  { id: "rolling-laugh", emoji: "🤣", label: "Rolling laugh", color: "#ea580c" },
+  { id: "upside-down", emoji: "🙃", label: "Upside down", color: "#8b5cf6" },
+];
+
 const themes = [
   { id: "new-year", Effect: NewYear, reactions: newYearReactions },
   { id: "lunar-new-year", Effect: LunarNewYear, reactions: tetReactions },
   { id: "valentine", Effect: Valentine, reactions: valentineReactions },
   { id: "womens-day", Effect: WomensDay, reactions: womensDayReactions },
+  { id: "april-fools", Effect: AprilFools, reactions: aprilFoolsReactions },
 ];
 
 export default function SeasonalOverlays() {

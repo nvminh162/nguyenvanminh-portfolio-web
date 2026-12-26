@@ -49,7 +49,7 @@ export default function Celebration({ className, scene, fireworks, wish, greetin
         <>
           <div aria-hidden="true" className={styles.halo} />
           {children}
-          <p className={styles.wish}>{wish}</p>
+          <p className={styles.wish} aria-live="polite">{wish}</p>
           <div className={styles.greeting}>{greeting}</div>
         </>,
         portrait

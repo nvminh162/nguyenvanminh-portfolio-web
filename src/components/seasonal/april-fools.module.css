@@ -1,0 +1,75 @@
+.scene {
+  background:
+    radial-gradient(ellipse 30% 70% at 0 25%, #1fcbd631, transparent),
+    radial-gradient(ellipse 28% 45% at 100% 55%, #48c7fa36, transparent),
+    linear-gradient(transparent 78%, #02abc827);
+}
+
+.scene::before,
+.scene::after {
+  content: "";
+  position: absolute;
+  bottom: -10vh;
+  left: -10%;
+  width: 75%;
+  height: 19vh;
+  border-radius: 50%;
+  border-top: 2px solid #60d8db91;
+  background: linear-gradient(#2ccfd938, #005ea752);
+  box-shadow: 0 -9px #09c1cd1c, 0 -18px #4ec2e91a;
+  rotate: 6deg;
+}
+
+.scene::after { left: 35%; rotate: -7deg; }
+.scene .bubble {
+  width: 1.35em;
+  aspect-ratio: 1;
+  animation-direction: reverse;
+  border-radius: 50%;
+  border: 1px solid #44bfdc99;
+  background: radial-gradient(circle at 30% 25%, white 6%, transparent 16%, #60d1e612 51%, #21aab874);
+}
+
+:global(#portrait-frame):has(> .fish) {
+  --halo-filter: hue-rotate(137deg);
+  --accent-edge: #61cedc;
+  --badge: #073e53;
+  --badge-text: #cffbff;
+}
+
+.fish,
+.swimmer {
+  position: absolute;
+  background: url("./clownfish.svg") center / contain no-repeat;
+  aspect-ratio: 1.7;
+  width: clamp(3.5rem, 9vw, 8rem);
+}
+
+.fish {
+  bottom: 15%;
+  right: -10%;
+  width: 32%;
+  min-width: 4.5rem;
+  border-radius: 45%;
+  pointer-events: auto;
+  rotate: -15deg;
+  filter: drop-shadow(0 3px 5px #07273444);
+}
+
+.fish:focus-visible { outline: 2px solid #16bbce; }
+.swimmer { left: 3%; top: 18%; scale: -1 1; }
+.swimmer + .swimmer { left: auto; right: 2%; top: 72%; scale: .7; filter: hue-rotate(164deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .fish { transition: rotate .25s, scale .25s; }
+  .fish:is(:hover, :focus-visible) { rotate: 8deg; scale: 1.14; }
+  .swimmer { animation: swim 17s ease-in-out infinite; }
+  .swimmer + .swimmer { animation-delay: -7s; animation-direction: reverse; }
+}
+
+@keyframes swim {
+  0%, 100% { translate: 0 0; rotate: -8deg; }
+  35% { translate: 3vw -4vh; rotate: 7deg; }
+  60% { translate: -1vw 4vh; rotate: -6deg; }
+  82% { translate: 2vw 1vh; rotate: 4deg; }
+}
