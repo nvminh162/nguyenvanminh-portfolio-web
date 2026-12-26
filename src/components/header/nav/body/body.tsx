@@ -26,6 +26,7 @@ export default function Body({
   setIsActive,
 }: BodyProps) {
   const pathname = usePathname();
+  const SectionLink = pathname === "/" ? "a" : Link;
   const [hash] = useState(() => typeof window === "undefined" ? "" : window.location.hash);
   const currentHref = hash === "#hero" ? pathname : pathname + hash;
 
@@ -56,7 +57,7 @@ export default function Body({
         const section = href === "/" ? "#hero" : href.replace(/^\/#/, "#");
 
         return (
-          <Link
+          <SectionLink
             key={`l_${index}`}
             href={pathname === "/" ? section : href}
             target={target}
@@ -79,7 +80,7 @@ export default function Body({
             >
               {getChars(title)}
             </motion.p>
-          </Link>
+          </SectionLink>
         );
       })}
     </div>

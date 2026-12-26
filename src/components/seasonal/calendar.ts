@@ -11,7 +11,7 @@ export function untilVietnamMidnight(now: number) {
 export function newYearDisplay(now: number) {
   const date = new Date(now + vietnamOffset);
   const january = date.getUTCMonth() === 0 && date.getUTCDate() <= 3;
-  const year = date.getUTCFullYear() + (january ? 0 : 1);
+  const year = date.getUTCFullYear();
   const countdown = date.getUTCMonth() === 11 && date.getUTCDate() === 31;
   return { year, countdown, january };
 }

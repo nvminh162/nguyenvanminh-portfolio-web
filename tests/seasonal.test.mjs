@@ -41,15 +41,19 @@ test("the full calendar follows Vietnam midnight, inclusive ranges and Tết pri
   assert.equal(untilVietnamMidnight(Date.parse("2026-12-28T17:00:00Z")), 86_400_000);
 });
 
-test("New Year keeps the incoming year across midnight in Vietnam", () => {
+test("the badge year changes at Vietnam midnight and only December 31 counts down", () => {
   const midnight = Date.parse("2026-12-31T17:00:00Z");
   assert.equal(previewChoice("new-year"), "new-year");
   assert.equal(calendarSeason(midnight - 1, availableSeasons), "new-year");
   assert.equal(calendarSeason(midnight, availableSeasons), "new-year");
-  assert.deepEqual(newYearDisplay(midnight - 1), { year: 2027, countdown: true, january: false });
+  assert.equal(newYearDisplay(Date.parse("2023-05-14T08:00:00Z")).year, 2023);
+  assert.equal(newYearDisplay(Date.parse("2026-12-26T08:00:00Z")).year, 2026);
+  assert.deepEqual(newYearDisplay(midnight - 86_400_001), { year: 2026, countdown: false, january: false });
+  assert.deepEqual(newYearDisplay(midnight - 86_400_000), { year: 2026, countdown: true, january: false });
+  assert.deepEqual(newYearDisplay(midnight - 1), { year: 2026, countdown: true, january: false });
   assert.deepEqual(newYearDisplay(midnight), { year: 2027, countdown: false, january: true });
   assert.equal(newYearDisplay(Date.parse("2027-01-03T16:59:59Z")).year, 2027);
-  assert.equal(newYearDisplay(Date.parse("2027-12-29T12:00:00Z")).year, 2028);
+  assert.equal(newYearDisplay(Date.parse("2027-12-29T12:00:00Z")).year, 2027);
   assert.equal(calendarSeason(Date.parse("2027-01-03T17:00:00Z"), availableSeasons), "default");
 });
 

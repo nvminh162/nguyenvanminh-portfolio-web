@@ -9,6 +9,17 @@ import { newYearDisplay } from "./calendar";
 import { selectSeason } from "./use-seasonal-theme";
 import styles from "./new-year.module.css";
 
+const wishes = [
+  "May the idea you keep coming back to finally come to life.",
+  "I hope you find people who make big ideas feel possible.",
+  "May your work reach someone who really needed it.",
+  "I hope you spend more late nights laughing than working.",
+  "May you get good news you can’t wait to share.",
+  "I hope you make time for the things that make time fly.",
+  "May you have the courage to be a beginner again.",
+  "I hope you get to say “I made this” a little more often.",
+];
+
 function GoldConfetti() {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
@@ -19,14 +30,14 @@ function GoldConfetti() {
     let timer: number;
     function burst() {
       const mobile = canvas.clientWidth < 768;
-      for (const x of [0.08, 0.92]) {
+      for (const x of [0.09, 0.91]) {
         fire({
-          origin: { x, y: 0.12 + Math.random() * 0.13 },
-          colors: ["#ffce54", "#fff1ae", "#e09924", "#ffc277"],
-          particleCount: mobile ? 12 : 35,
-          shapes: ["square", "circle", "star"],
-          spread: 360, startVelocity: mobile ? 12 : 23,
-          gravity: 0.35, scalar: mobile ? 0.6 : 0.85, ticks: 230,
+          origin: { x, y: 0.05 + Math.random() * 0.1 },
+          colors: ["#ffce54", "#fff1ae", "#c48018", "#f5b755"],
+          particleCount: mobile ? 18 : 46,
+          shapes: ["square", "circle"],
+          spread: 360, startVelocity: mobile ? 14 : 28,
+          gravity: 0.28, scalar: mobile ? 0.55 : 0.75, ticks: 240,
           disableForReducedMotion: true,
         });
       }
@@ -36,7 +47,7 @@ function GoldConfetti() {
       fire.reset();
       if (!visible || document.hidden || motion.matches) return;
       burst();
-      timer = window.setInterval(burst, 4800);
+      timer = window.setInterval(burst, 3200);
     }
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
@@ -58,37 +69,15 @@ function GoldConfetti() {
 
 function Firework({ className }: { className: string }) {
   return (
-    <svg aria-hidden="true" className={`${styles.firework} ${className}`} viewBox="-52 -52 104 104">
+    <svg aria-hidden="true" className={`${styles.firework} ${className}`} viewBox="-56 -56 112 112">
       {Array.from({ length: 12 }, (_, i) => (
         <g key={i} transform={`rotate(${i * 30})`} stroke="currentColor" strokeLinecap="round">
-          <path d="M0 -12V-34 M0 -42V-44" strokeWidth="2" />
-          <path d="M4 -15L7 -26 M9 -34L9.5 -36" strokeWidth="1.4" opacity=".7" />
+          <path d="M0 -7V-18 M0 -22V-39 M0 -45V-47" strokeWidth="1.3" />
+          <path d="M2 -12L5 -28 M6 -33L6.2 -34 M5 -14L8 -22" opacity=".7" />
+          <circle cx="14" cy="-36" r=".8" />
         </g>
       ))}
-      <path fill="currentColor" d="M0 -9L2 -2L9 0L2 2L0 9L-2 2L-9 0L-2 -2Z" />
-    </svg>
-  );
-}
-
-function YearGlasses({ year }: { year: number }) {
-  return (
-    <svg aria-hidden="true" className={styles.glasses} viewBox="0 0 120 44">
-      <defs>
-        <linearGradient id="gold-frame" x2="0" y2="1">
-          <stop stopColor="#fff7be" />
-          <stop offset=".5" stopColor="#ffd256" />
-          <stop offset="1" stopColor="#bd6505" />
-        </linearGradient>
-      </defs>
-      <path d="M4 16H116" stroke="#a8630d" strokeWidth="7" />
-      <path d="M4 15H116" stroke="#ffdc60" strokeWidth="4" />
-      {[36, 84].map((x, i) => (
-        <g key={x}>
-          <rect x={x - 21} y="5" width="42" height="34" rx="15" fill="#171529" stroke="url(#gold-frame)" strokeWidth="4" />
-          <text x={x} y="30" textAnchor="middle" fontSize="22" fill="#ffdc64">{String(year).slice(i * 2, i * 2 + 2)}</text>
-        </g>
-      ))}
-      <path fill="white" d="M22 0L24 8L32 10L24 12L22 20L20 12L12 10L20 8Z" />
+      <circle r="3" fill="currentColor" />
     </svg>
   );
 }
@@ -105,6 +94,7 @@ function Countdown({ midnight }: { midnight: number }) {
 }
 
 export default function NewYear({ midnight }: { midnight: number }) {
+  const [wish] = useState(() => wishes[Math.floor(Math.random() * wishes.length)]);
   const portrait = document.getElementById("portrait-frame");
   const hero = document.getElementById("hero");
   if (!portrait || !hero) return null;
@@ -116,12 +106,12 @@ export default function NewYear({ midnight }: { midnight: number }) {
       {createPortal(
         <>
           <div aria-hidden="true" className={styles.halo} />
-          <Firework className="top-[4%] -left-[19%] w-[29%]" />
-          <Firework className="-top-[13%] -right-[15%] w-[38%]" />
-          <YearGlasses year={year} />
+          <Firework className="-top-[10%] -left-[32%] w-[49%]" />
+          <Firework className="top-[68%] -right-[29%] w-[41%]" />
+          <p className={styles.wish}>{wish}</p>
           <div className={styles.greeting}>
             <Sparkles size={15} aria-hidden="true" />
-            {countdown ? <>{year} in <Countdown midnight={midnight} /></> : `${january ? "Happy New Year" : "Welcome"} ${year}`}
+            {countdown ? <>{year + 1} in <Countdown midnight={midnight} /></> : `${january ? "Happy New Year" : "Welcome"} ${year}`}
             <Button
               variant="ghost" size="icon" className="size-7 rounded-full hover:bg-white/15"
               aria-label="Turn off seasonal effects" title="Turn off seasonal effects"

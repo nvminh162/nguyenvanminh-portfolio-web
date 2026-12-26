@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { File } from "lucide-react";
 import {
   Tooltip,
@@ -47,21 +46,21 @@ const HeroSection = () => (
           </p>
 
           <div className="mx-auto mt-6 grid max-w-xs grid-cols-2 gap-2.5 font-sans sm:flex sm:max-w-none sm:flex-wrap sm:justify-center md:justify-start">
-            <Link
+            <a
               href="#resume"
               className={buttonVariants({ className: "col-span-2 h-11 gap-2 hover:bg-primary/90" })}
             >
               <File size={18} aria-hidden="true" />
               Resume
-            </Link>
+            </a>
             <Tooltip delayDuration={300}>
               <TooltipTrigger asChild>
-                <Link
+                <a
                   href="#collaborate"
                   className={buttonVariants({ variant: "outline", className: "h-11 hover:bg-accent" })}
                 >
                   Hire Me
-                </Link>
+                </a>
               </TooltipTrigger>
               <TooltipContent side="bottom">
                 Collaborate with me for any projects or ideas.
@@ -69,12 +68,12 @@ const HeroSection = () => (
             </Tooltip>
             <Tooltip delayDuration={300}>
               <TooltipTrigger asChild>
-                <Link
+                <a
                   href="#contact"
                   className={buttonVariants({ variant: "outline", className: "h-11 hover:bg-accent" })}
                 >
                   Contact Me
-                </Link>
+                </a>
               </TooltipTrigger>
               <TooltipContent side="bottom">
                 Contact me for any questions or collaborations.
