@@ -25,7 +25,6 @@ export const contact = {
     tiktok: "https://www.tiktok.com/@nvminh162",
     zalo: "https://zalo.me/0353999798",
     telegram: "https://t.me/nvminh162",
-    leetcode: "https://leetcode.com/nvminh162",
     codesandbox: "https://codesandbox.io/u/nvminh162",
   },
 } as const;
@@ -131,14 +130,6 @@ export const SOCIAL_ROW2: ContactGroup = [
     icon: "/assets/contact/github.svg",
     label: "GitHub",
     background: "bg-[#24292e]",
-  },
-  {
-    id: "leetcode",
-    href: contact.social.leetcode,
-    icon: "/assets/contact/leetcode.svg",
-    label: "Leetcode",
-    background: "bg-[#FFA116]",
-    textColor: "text-black",
   },
 ];
 

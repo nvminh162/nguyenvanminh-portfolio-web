@@ -47,7 +47,6 @@ This repository contains the full source code for Nguyen Van Minh's personal por
 | **Phone** | [(VN) +84 0353.999.798](tel:+840353999798) |
 | **GitHub** | [github.com/nvminh162](https://github.com/nvminh162) |
 | **LinkedIn** | [linkedin.com/in/nvminh162](https://www.linkedin.com/in/nvminh162) |
-| **LeetCode** | [leetcode.com/nvminh162](https://leetcode.com/nvminh162) |
 | **Facebook** | [facebook.com/nvminh162](https://www.facebook.com/nvminh162) |
 | **Instagram** | [instagram.com/nvminh162](https://www.instagram.com/nvminh162) |
 | **X / Twitter** | [x.com/nvminh162](https://x.com/nvminh162) |
