@@ -113,6 +113,10 @@ On [April Fools’ Day](../../src/components/seasonal/april-fools.tsx), clownfis
 
 The [Hung Kings Festival](../../src/components/seasonal/hung-kings.tsx) uses understated bronze and deep red tones. Two Đông Sơn drum motifs sit at opposite corners and [Chim Lạc birds](../../src/components/seasonal/lac-bird.svg) glide slowly along the margins. Reduced motion keeps the birds still. The original portrait, cursor and reactions remain in place.
 
+### Vietnam
+
+The [Vietnam](../../src/components/seasonal/vietnam.tsx) theme places a [nón lá](../../src/components/seasonal/non-la.svg) above the forehead and the [national flag](../../src/components/seasonal/vietnam-flag.svg) near the top left. Gold stars drift along the edges, red and gold fireworks bloom on opposite sides and red silk frames the bottom. Both holiday windows share one preview and one reaction palette.
+
 ### Event designs
 
 | Theme | Portrait | Scene and interaction | Reaction palette |
@@ -142,6 +146,7 @@ Direct links with `/?season=<theme-id>` open an enabled event once. The seasonal
 | `/?season=womens-day` | Show Women’s Day with a flower crown and tulips |
 | `/?season=april-fools` | Show the fish and its jokes |
 | `/?season=hung-kings` | Show bronze drums and Chim Lạc birds |
+| `/?season=vietnam` | Preview either Vietnamese national holiday window |
 | `/?season=new-year#projects` | Open Projects with New Year reactions and retain the preview when returning to the hero |
 | `/?season=christmas` | Fall back to Auto while Christmas is disabled |
 | `/?season=default` | Show the original portfolio even during a holiday |

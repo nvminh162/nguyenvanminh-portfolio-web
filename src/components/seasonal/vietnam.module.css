@@ -1,0 +1,64 @@
+.scene {
+  background:
+    radial-gradient(ellipse 34% 52% at 0 16%, #ed282337, transparent),
+    radial-gradient(ellipse 30% 55% at 100% 72%, #e69a1c26, transparent);
+}
+
+.scene::before {
+  content: "";
+  position: absolute;
+  left: 3vw;
+  top: 12%;
+  width: clamp(4rem, 10vw, 10rem);
+  aspect-ratio: 1.4;
+  background: url("./vietnam-flag.svg") center / contain no-repeat;
+  filter: drop-shadow(0 6px 12px #ba161e44);
+}
+
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: min(14vh, 15vw);
+  background: url("./red-silk.svg") center bottom / 100% 100% no-repeat;
+}
+
+.scene > svg:first-of-type {
+  left: -6%;
+  top: 44%;
+  color: #ed3931;
+  filter: drop-shadow(0 0 5px #ee281d73);
+}
+
+.scene > svg:last-of-type {
+  top: 57%;
+  color: #eeb62f;
+}
+
+.star {
+  width: 1.1em;
+  aspect-ratio: 1;
+  background: linear-gradient(120deg, #ffe270, #e19704);
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 80% 93%, 50% 71%, 20% 93%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+.hat {
+  position: absolute;
+  pointer-events: none;
+  width: 47%;
+  left: 26.5%;
+  top: 2%;
+  aspect-ratio: 2;
+  background: url("./non-la.svg") center / contain no-repeat;
+  filter: drop-shadow(0 2px 2px #5d230944);
+}
+
+:global(#portrait-frame):has(> .hat) {
+  --badge: linear-gradient(110deg, #960616, #c2131b, #950518);
+  --badge-text: #fff4bc;
+  box-shadow: 0 0 0 8px #be151c, 0 0 50px #ef1d264d;
+}
+
+@media (max-width: 47.99rem) {
+  .scene::before { top: 4.1rem; left: 2vw; width: 3.1rem; }
+}
