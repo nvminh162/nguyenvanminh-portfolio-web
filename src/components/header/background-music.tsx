@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, Music, Pause, Volume2, VolumeX } from "lucide-react";
+import { ChevronDown, Volume2, VolumeX } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "../ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
@@ -15,6 +15,7 @@ export default function BackgroundMusic() {
   const [playing, setPlaying] = useState(false);
   const [volume, setVolume] = useState(defaultVolume);
   const action = playing ? "Pause Hello Vietnam" : "Play Hello Vietnam";
+  const Speaker = playing && volume > 0 ? Volume2 : VolumeX;
 
   useEffect(() => {
     const player = audio.current!;
@@ -74,7 +75,7 @@ export default function BackgroundMusic() {
         aria-label={action}
         onClick={togglePlayback}
       >
-        {playing ? <Pause size={19} fill="currentColor" /> : <Music size={20} />}
+        <Speaker size={22} aria-hidden="true" />
       </Button>
       <Popover>
         <PopoverTrigger asChild>
