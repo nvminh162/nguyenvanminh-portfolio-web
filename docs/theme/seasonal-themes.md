@@ -78,7 +78,7 @@ These examples use the [2027 Vietnamese lunar calendar](https://tao.inti.foundat
 
 ## Visual design
 
-[Warp Speed Scroll](README.md#warp-speed-scroll) runs behind the seasonal scene in both colour modes. Selecting Default removes event artwork and keeps the star field. Reduced motion disables star trails across all themes.
+[Warp Speed Scroll](README.md#warp-speed-scroll) runs behind the seasonal scene. All events use the same scroll speed response, with darker trails in light mode. Selecting Default removes event artwork and keeps the star field. Reduced motion disables star trails across all themes.
 
 The reaction menu loads only when a fine pointer is available. The [reaction gesture](../../src/components/radial-menu/gesture.ts) uses the nearest of six directions with the first emoji at the top. Losing focus cancels a pending gesture. Reduced motion suppresses page shake.
 

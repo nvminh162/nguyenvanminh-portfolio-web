@@ -35,7 +35,7 @@ The choice lasts while you navigate between sections. Refreshing the page restor
 
 ## Warp Speed Scroll
 
-The experimental [star field](../../src/components/effects/particles.tsx) drifts slowly at rest. Scroll down to fly through the stars. Scroll up or use **Scroll to top** to reverse direction. Faster movement produces longer blue and violet trails. They fade as scrolling slows. Choose **Default** in the calendar to see the stars without event artwork.
+The experimental [star field](../../src/components/effects/particles.tsx) drifts gently at rest. Faster scrolling stretches the stars into blue and violet trails. Light mode uses deeper colours and wider strokes for contrast against the pale background. Dark mode uses cyan and lavender with bright tips. Scroll up or use **Scroll to top** to reverse direction. Choose **Default** in the calendar to see the stars without event artwork.
 
 The canvas projects stars at different depths in both colour modes. It samples page movement without intercepting wheel, touch or keyboard input. Reduced motion keeps the stars still and disables trails.
 

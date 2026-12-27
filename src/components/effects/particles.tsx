@@ -31,6 +31,8 @@ export default function Particles({ className, quantity = 30 }: ParticleProps) {
 
     const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
     const dark = resolvedTheme === "dark";
+    const blue = dark ? "#38bdf8" : "#2563eb";
+    const violet = dark ? "#a78bfa" : "#7c3aed";
     let particles: ReturnType<typeof newParticle>[] = [];
     let width = 0;
     let height = 0;
@@ -56,15 +58,14 @@ export default function Particles({ className, quantity = 30 }: ParticleProps) {
       const currentY = window.scrollY;
       const target = Math.tanh((currentY - scrollY) / Math.max(1, elapsed * 1.6));
       scrollY = currentY;
-      const response = Math.abs(target) > Math.abs(speed) ? 0.07 : 0.18;
-      speed += (target - speed) * (1 - Math.exp(-dt / response));
+      speed += (target - speed) * (1 - Math.exp(-dt / 0.1));
       const warp = Math.abs(speed);
       offsetX += (mouseX * 0.035 - offsetX) * dt * 3;
       offsetY += (mouseY * 0.035 - offsetY) * dt * 3;
       context.clearRect(0, 0, width, height);
       for (const p of particles) {
         // Project from a looping depth interval. Fade both ends before wrapping.
-        p.z = (p.z + 1 - dt * (0.018 + speed * 1.35)) % 1;
+        p.z = (p.z + 1 - dt * (0.009 + speed * 0.675)) % 1;
         const scale = 1 / (0.32 + p.z);
         const dx = (p.x * width + offsetX) * scale;
         const dy = (p.y * height + offsetY) * scale;
@@ -72,7 +73,7 @@ export default function Particles({ className, quantity = 30 }: ParticleProps) {
         const y = height / 2 + dy;
         const fade = Math.min(1, p.z * 8, (1 - p.z) * 6);
         const radius = p.size * scale;
-        const length = speed * Math.min(0.52, scale * 0.28);
+        const length = speed * Math.min(0.26, scale * 0.14);
         const tailX = x - dx * length;
         const tailY = y - dy * length;
         // An outgoing streak can still be visible after its tip leaves the screen.
@@ -82,17 +83,17 @@ export default function Particles({ className, quantity = 30 }: ParticleProps) {
         if (warp > 0.025) {
           const trail = context.createLinearGradient(tailX, tailY, x, y);
           trail.addColorStop(0, "transparent");
-          trail.addColorStop(0.65, p.blue ? "#38bdf8" : "#a78bfa");
-          trail.addColorStop(1, dark ? "#e0f2fe" : "#3347ab");
+          trail.addColorStop(0.65, p.blue ? blue : violet);
+          trail.addColorStop(1, dark ? "#e0f2fe" : "#1e3a8a");
           context.strokeStyle = trail;
-          context.lineWidth = Math.min(2.4, radius + 0.5);
-          context.globalAlpha = fade * p.brightness * Math.min(1, warp * 2) * (dark ? 1 : 0.68);
+          context.lineWidth = Math.min(2.4, radius + (dark ? 0.5 : 0.9));
+          context.globalAlpha = fade * p.brightness * Math.min(1, warp * 2) * (dark ? 0.8 : 1);
           context.beginPath();
           context.moveTo(tailX, tailY);
           context.lineTo(x, y);
           context.stroke();
         }
-        context.globalAlpha = fade * p.brightness * Math.min(1, (dark ? 0.76 : 0.32) + warp * 0.6);
+        context.globalAlpha = fade * p.brightness * ((dark ? 0.76 : 0.56) + warp * 0.24);
         context.beginPath();
         context.arc(x, y, radius, 0, Math.PI * 2);
         context.fill();
