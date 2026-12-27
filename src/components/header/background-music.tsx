@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, Volume2, VolumeX } from "lucide-react";
+import { Volume2, VolumeX } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "../ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
@@ -12,9 +12,10 @@ const defaultVolume = 50;
 export default function BackgroundMusic() {
   const audio = useRef<HTMLAudioElement>(null);
   const mixer = useRef<{ context: AudioContext; level: AudioParam } | null>(null);
+  const [open, setOpen] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [volume, setVolume] = useState(defaultVolume);
-  const action = playing ? "Pause Hello Vietnam" : "Play Hello Vietnam";
+  const action = playing ? "Music volume" : "Play Hello Vietnam";
   const Speaker = playing && volume > 0 ? Volume2 : VolumeX;
 
   useEffect(() => {
@@ -58,7 +59,13 @@ export default function BackgroundMusic() {
   }
 
   return (
-    <div className="mr-1 flex items-center md:mr-4">
+    <Popover
+      open={open}
+      onOpenChange={next => {
+        setOpen(next);
+        if (next && !playing) void togglePlayback();
+      }}
+    >
       <audio
         ref={audio}
         loop
@@ -67,56 +74,46 @@ export default function BackgroundMusic() {
         onPause={() => setPlaying(false)}
         onError={() => setPlaying(false)}
       />
-      <Button
-        variant="ghost"
-        size="icon"
-        className="size-9 hover:bg-accent"
-        title={action}
-        aria-label={action}
-        onClick={togglePlayback}
-      >
-        <Speaker size={22} aria-hidden="true" />
-      </Button>
-      <Popover>
-        <PopoverTrigger asChild>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="h-9 w-6 hover:bg-accent"
-            aria-label="Music volume"
-            title="Music volume"
-          >
-            <ChevronDown size={15} />
-          </Button>
-        </PopoverTrigger>
-        <PopoverContent
-          aria-label="Hello Vietnam"
-          className="z-[1001] w-60 space-y-2 rounded-xl font-sans text-sm"
-          collisionPadding={12}
-          sideOffset={10}
+      <PopoverTrigger asChild>
+        <Button
+          variant="ghost"
+          size="icon"
+          className="hover:bg-accent data-[state=open]:bg-accent"
+          title={action}
+          aria-label={action}
         >
-          <div className="flex items-center justify-between">
-            <span className="font-semibold">Hello Vietnam</span>
-            <span className="tabular-nums text-muted-foreground">{volume}%</span>
-          </div>
-          <div className="flex items-center gap-3">
-            {volume ? <Volume2 size={18} /> : <VolumeX size={18} />}
-            <input
-              type="range"
-              aria-label="Music volume"
-              aria-valuetext={`${volume}%`}
-              min="0"
-              max="100"
-              value={volume}
-              onChange={event => {
-                setVolume(event.target.valueAsNumber);
-                applyVolume(event.target.valueAsNumber);
-              }}
-              className="h-7 min-w-0 flex-1 cursor-pointer accent-foreground"
-            />
-          </div>
-        </PopoverContent>
-      </Popover>
-    </div>
+          <Speaker size={22} aria-hidden="true" />
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent
+        aria-label="Hello Vietnam"
+        className="z-[1001] w-60 space-y-1 rounded-xl px-4 py-3 font-sans text-sm"
+        collisionPadding={12}
+        sideOffset={8}
+      >
+        <div className="flex items-center justify-between">
+          <span className="font-semibold">Hello Vietnam</span>
+          <Button variant="secondary" size="sm" onClick={togglePlayback}>
+            {playing ? "Pause" : "Play"}
+          </Button>
+        </div>
+        <div className="flex items-center gap-3">
+          <input
+            type="range"
+            aria-label="Music volume"
+            aria-valuetext={`${volume}%`}
+            min="0"
+            max="100"
+            value={volume}
+            onChange={event => {
+              setVolume(event.target.valueAsNumber);
+              applyVolume(event.target.valueAsNumber);
+            }}
+            className="h-10 min-w-0 flex-1 cursor-pointer accent-foreground"
+          />
+          <span className="w-10 text-right tabular-nums">{volume}%</span>
+        </div>
+      </PopoverContent>
+    </Popover>
   );
 }

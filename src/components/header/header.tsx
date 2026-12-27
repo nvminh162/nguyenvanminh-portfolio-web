@@ -59,7 +59,7 @@ const Header = () => {
         duration: 0.8,
       }}
     >
-      <div className={cn(styles.bar, "flex items-center justify-between")}>
+      <div className={cn(styles.bar, "gap-0.5 min-[400px]:gap-1 md:gap-2")}>
         <HomeLink onClick={() => setIsActive(false)} href={isHome ? "#hero" : "/"} className="flex items-center justify-center">
           <Image
             src={logoSrc}
@@ -73,11 +73,11 @@ const Header = () => {
 
         <BackgroundMusic />
         {isHome && <SeasonalSelector />}
-        <FunnyThemeToggle mounted={mounted} className="w-5 h-5 mr-2 md:mr-4 flex" />
+        <FunnyThemeToggle mounted={mounted} />
         {config.githubUsername && (
           <GitHubFollowersButton
             username={config.githubUsername}
-            className="mr-2 md:mr-4 max-[360px]:[&>div]:gap-1 max-[360px]:[&>div]:px-1.5"
+            className="md:mx-2 max-[360px]:[&>div]:gap-1 max-[360px]:[&>div]:px-1.5"
           />
         )}
         <Button
@@ -89,7 +89,7 @@ const Header = () => {
           onClick={() => setIsActive(!isActive)}
           className={cn(
             styles.el,
-            "m-0 p-0 h-6 bg-transparent flex items-center justify-center"
+            "size-10 p-0 bg-transparent md:w-auto"
           )}
         >
           <div className="relative hidden md:flex items-center">

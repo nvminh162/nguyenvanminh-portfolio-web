@@ -16,7 +16,7 @@ The [portfolio](https://nvminh162.id.vn/) supports light and dark mode. The head
 
 ## Choosing a season
 
-Open the calendar icon immediately left of the light/dark button in the header. Choose **Default** to turn off seasonal effects from any section. **Auto** follows the date in Vietnam. Choose an event by name to preview it. The [selector](../../src/components/seasonal/seasonal-selector.tsx) lists each event enabled in the [catalogue](../../src/components/seasonal/config.ts).
+Open the calendar between the speaker and the light/dark button in the header. All three controls have equal touch targets. Choose **Default** to turn off seasonal effects from any section. **Auto** follows the date in Vietnam. Choose an event by name to preview it. The [selector](../../src/components/seasonal/seasonal-selector.tsx) lists each event enabled in the [catalogue](../../src/components/seasonal/config.ts).
 
 The choice lasts while you navigate between sections. Refreshing the page restores **Auto** and keeps your colour preference. A [direct preview link](seasonal-themes.md#preview-urls) applies once and removes its `season` parameter, so refreshing it also restores **Auto**.
 

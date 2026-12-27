@@ -24,7 +24,7 @@ export default function SeasonalSelector() {
         <Button
           variant="ghost"
           size="icon"
-          className="mr-2 size-9 hover:bg-accent md:mr-4"
+          className="hover:bg-accent"
           aria-label={`Seasonal theme: ${name}`}
           title={`Seasonal theme: ${name}`}
         >
