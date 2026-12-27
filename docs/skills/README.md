@@ -12,7 +12,9 @@ Open [Skills](http://127.0.0.1:3000/#skills) in the local preview. Eight planets
 
 Drag horizontally to rotate the map. Vertical swipes still scroll the page. Hover over a planet or focus it with Tab to pause the orbits and see the group and project count. Select the planet by click, tap, Enter or Space to bring it closer and list matching projects. Project links open in a new tab. Use **Back** or Escape to return. Escape restores focus to the selected planet.
 
-**Pause orbits** stops automatic movement. **Reset orbits** restores the starting positions. Reduced motion disables automatic rotation and zoom animation while keeping manual rotation and selection available.
+**Reset orbits** restores the starting positions. Reduced motion disables automatic rotation and zoom animation while keeping manual rotation and selection available.
+
+The planets sit directly on the page background. Orbit lines, labels and project details adapt to the current colour mode.
 
 ## Data and rendering
 

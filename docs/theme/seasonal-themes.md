@@ -90,7 +90,7 @@ Clothing and headwear are part of each photo. Frames, badges and speech bubbles 
 
 The [event registry](../../src/components/seasonal/seasonal-overlays.tsx) applies each event’s `logoTint` to the [NVM home link](../../src/components/header/home-logo.tsx) through `--logo-tint`. Auto and manual previews use the same colours. Returning to Default restores the steel finish. The [logo styles](../../src/components/header/home-logo.module.css) control the lighting and motion independently of the calendar.
 
-The central NVM mark and technology colours in [Skill Universe](../skills/README.md) remain constant across all events.
+Seasonal backgrounds remain visible behind the orbits in [Skill Universe](../skills/README.md). The central NVM mark and planet colours stay the same across events.
 
 | Event | Finish | Event | Finish |
 | --- | --- | --- | --- |

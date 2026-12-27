@@ -192,7 +192,10 @@ test("scroll to top reverses wheel momentum and reduced motion freezes the stars
 test("Skill Universe rotates, opens matching projects and restores keyboard focus", async t => {
   const page = await open(t, "/?season=default#skills");
   const panel = page.getByRole("region", { name: "Skill Universe" });
-  await panel.getByRole("button", { name: "Pause orbits" }).click();
+  await panel.getByRole("button", { name: "Reset orbits" }).waitFor();
+  assert.equal(await panel.getByRole("button", { name: /^(Pause|Play) orbits$/ }).count(), 0);
+  assert.equal(await panel.evaluate(el => getComputedStyle(el).backgroundColor), "rgba(0, 0, 0, 0)");
+  await page.emulateMedia({ reducedMotion: "reduce" });
   const java = panel.getByRole("button", { name: "Java", exact: true });
   const start = await java.boundingBox();
   await page.mouse.move(start.x + 22, start.y + 22);
@@ -201,8 +204,6 @@ test("Skill Universe rotates, opens matching projects and restores keyboard focu
   await page.mouse.up();
   assert.notEqual((await java.boundingBox()).y, start.y);
   await panel.getByRole("button", { name: "Reset orbits" }).click();
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await panel.getByRole("button", { name: "Play orbits" }).waitFor({ state: "detached" });
   for (const planet of planets) {
     const button = panel.getByRole("button", { name: planet.name, exact: true });
     await button.press("Enter");

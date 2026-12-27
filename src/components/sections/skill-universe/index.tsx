@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { useInView, useMotionValue } from "motion/react";
-import { ArrowUpRight, MoveHorizontal, Orbit, Pause, Play, RotateCcw, X } from "lucide-react";
+import { ArrowUpRight, MoveHorizontal, Orbit, RotateCcw, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { logoPath } from "@/data/assets";
@@ -28,12 +28,11 @@ export default function SkillUniverse() {
   const visible = useInView(sky);
   const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
   const [renderer, setRenderer] = useState<ReturnType<typeof createRenderer>>();
-  const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState<number | null>(null);
   const [selected, setSelected] = useState<number | null>(null);
   const angle = useMotionValue(0);
   const drag = useRef<{ start: number; angle: number; moved: boolean } | null>(null);
-  const moving = visible && !paused && !reduced && hovered === null && selected === null;
+  const moving = visible && !reduced && hovered === null && selected === null;
 
   useEffect(() => {
     if (!near) return;
@@ -150,17 +149,9 @@ export default function SkillUniverse() {
             <X size={16} aria-hidden /> Back
           </Button>
         ) : (
-          <>
-            <Button variant="ghost" size="icon" aria-label="Reset orbits" title="Reset orbits" onClick={() => angle.set(0)}>
-              <RotateCcw size={16} aria-hidden />
-            </Button>
-            {!reduced && (
-              <Button variant="ghost" size="icon" aria-label={paused ? "Play orbits" : "Pause orbits"}
-                title={paused ? "Play orbits" : "Pause orbits"} onClick={() => setPaused(!paused)}>
-                {paused ? <Play size={16} aria-hidden /> : <Pause size={16} aria-hidden />}
-              </Button>
-            )}
-          </>
+          <Button variant="ghost" size="icon" aria-label="Reset orbits" title="Reset orbits" onClick={() => angle.set(0)}>
+            <RotateCcw size={16} aria-hidden />
+          </Button>
         )}
       </div>
       <div ref={sky} className={styles.sky} data-detail={!!current} data-webgl={!!renderer}
@@ -202,7 +193,7 @@ export default function SkillUniverse() {
         ))}
         {selected !== null && current && (
           <div className={styles.details} aria-live="polite">
-            <div className={styles.category} style={{ color: current.color }}>{current.group}</div>
+            <div className={styles.category} style={{ color: `color-mix(in srgb, ${current.color} 42%, currentColor)` }}>{current.group}</div>
             <h4>{current.name}</h4>
             <p>Used in {projectCount(selected)}</p>
             {projects[selected].map(project => (

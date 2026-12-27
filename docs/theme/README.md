@@ -39,7 +39,7 @@ Select the NVM mark to return to the hero section. Its metallic finish is darker
 
 Move the pointer across the link to tilt the mark and shift its reflection. A highlight follows the outline once on hover or keyboard focus. The link stays in place, and the elastic cursor ring disappears over the mark. Touch input keeps the logo level. Reduced motion keeps the finish static.
 
-[Skill Universe](../skills/README.md) reuses the NVM outline in the centre of its orbits. Its star field stays dark in both colour modes to preserve the contrast of the planet labels.
+[Skill Universe](../skills/README.md) reuses the NVM outline in the centre of its orbits. The planets appear directly over the page background. Orbit lines, labels and project details follow the active colour mode.
 
 ## Warp Speed Scroll
 

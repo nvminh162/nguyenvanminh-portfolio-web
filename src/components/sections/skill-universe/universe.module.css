@@ -1,31 +1,10 @@
 .panel {
   container-type: inline-size;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
   margin-bottom: 2rem;
-  border: 1px solid #45598270;
-  border-radius: 1rem;
-  background:
-    radial-gradient(ellipse at 50% 50%, #2e4e9c40, transparent 52%),
-    radial-gradient(ellipse at 90% 110%, #293a796b, transparent 46%),
-    radial-gradient(ellipse at 5% 0, #36276b69, transparent 55%),
-    #04091b;
-  color: #f4f8ff;
+  --orbit: color-mix(in srgb, #6396ff 55%, hsl(var(--foreground)));
+  --secondary-text: hsl(var(--foreground) / .76);
+  color: hsl(var(--foreground));
   font-family: var(--font-inter), sans-serif;
-  box-shadow: 0 12px 36px #030b2321;
-}
-
-.panel::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(1px 1px at 7% 35%, #abbaff, transparent) 0 0 / 67px 91px,
-    radial-gradient(1px 1px at 38% 7%, #ffffffcf, transparent) 0 0 / 113px 79px,
-    radial-gradient(1.5px 1.5px at 73% 62%, #85bbffad, transparent) 0 0 / 97px 137px,
-    radial-gradient(1px 1px at 40% 40%, #deeaff80, transparent) 0 0 / 43px 49px;
 }
 
 .toolbar, .toolbar h3, .hint, .details a {
@@ -35,7 +14,6 @@
 }
 
 .toolbar {
-  gap: .15rem;
   height: 3.75rem;
   padding: 0 1rem 0 1.35rem;
 }
@@ -47,9 +25,7 @@
   letter-spacing: -.025em;
 }
 
-.toolbar h3 svg, .hint svg { color: #94caff; }
-.toolbar button { color: #d8e5ff; }
-.toolbar button:hover { background: #a4c9ff21; }
+.toolbar h3 svg, .hint svg { color: var(--orbit); }
 
 .panel .sky {
   position: relative;
@@ -69,10 +45,11 @@
 
 .system { inset: 2.9rem min(13%, 3.75rem); }
 .orbit {
-  border: 1px solid #89bbff3d;
+  border: 1px solid var(--orbit);
   border-radius: 50%;
+  opacity: .24;
 }
-.orbit:nth-child(odd) { border-color: #8faaff5c; }
+.orbit:nth-child(odd) { opacity: .36; }
 
 .sun {
   left: 50%;
@@ -126,7 +103,7 @@
   border: 1px solid var(--tint);
 }
 .planet:enabled:is(:hover, :focus-visible)::before {
-  box-shadow: 0 0 0 2px #070e26, 0 0 0 3px var(--tint), 0 0 22px var(--tint);
+  box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 3px var(--tint), 0 0 22px var(--tint);
 }
 .panel .planet span {
   position: absolute;
@@ -134,10 +111,9 @@
   left: 50%;
   transform: translateX(-50%);
   white-space: nowrap;
-  color: #eef5ff;
   font-size: .8rem;
   font-weight: 600;
-  text-shadow: 0 1px 3px #03081b, 0 0 6px #03081b;
+  text-shadow: 0 1px 3px hsl(var(--background)), 0 0 6px hsl(var(--background));
   pointer-events: auto;
 }
 .planet:disabled { pointer-events: none; }
@@ -147,7 +123,7 @@
   height: 3.25rem;
   font-size: .8rem;
   justify-content: center;
-  color: #b7c8e7;
+  color: var(--secondary-text);
 }
 
 .details {
@@ -156,7 +132,6 @@
   align-content: center;
   overflow: auto;
   padding: .5rem;
-  color: #f5f8ff;
   scrollbar-width: thin;
 }
 .category {
@@ -166,16 +141,16 @@
   letter-spacing: .12em;
 }
 .details h4 { font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 700; letter-spacing: -.04em; }
-.details p { color: #afbddb; font-size: .875rem; margin-bottom: .75rem; }
+.details p { color: var(--secondary-text); font-size: .875rem; margin-bottom: .75rem; }
 .details a {
   justify-content: space-between;
   min-height: 2.75rem;
-  border-top: 1px solid #94b4ff36;
+  border-top: 1px solid hsl(var(--foreground) / .18);
   font-size: .95rem;
   font-weight: 550;
 }
-.details a:hover, .details a:focus-visible { color: #94dfff; }
-.details a small { margin-left: auto; font-weight: 400; color: #acbddc; }
+.details a:hover, .details a:focus-visible { color: var(--orbit); }
+.details a small { margin-left: auto; font-weight: 400; color: var(--secondary-text); }
 .details a svg { flex-shrink: 0; }
 .sky[data-detail="true"] { margin-bottom: 3.25rem; }
 
