@@ -41,6 +41,7 @@ async function checkPortrait(page, id) {
 
 test("homepage identity is present in HTML and stays off error routes", async () => {
   const html = await (await fetch(baseURL)).text();
+  assert.match(html, /<h1\b[^>]*>Van Minh<\/h1>/);
   assert.deepEqual(
     Array.from(html.matchAll(/<section\b[^>]*\bid="([^"]+)"/g), match => match[1]),
     ["hero", "summary", "skills", "projects", "resume", "collaborate", "contact"],
@@ -148,6 +149,24 @@ test("the initial anchor survives the Projects pin and keyboard navigation", asy
   await page.waitForFunction(() => Math.abs(document.querySelector("#skills").getBoundingClientRect().top - 72) < 2);
   await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
   await page.waitForURL(/\?ref=test#contact$/);
+});
+
+test("scroll to top reverses wheel momentum and reduced motion freezes the stars", async t => {
+  const page = await open(t, "/?season=default");
+  await page.getByText("#OpenToWork", { exact: true }).waitFor();
+  await page.mouse.wheel(0, 1900);
+  await page.waitForFunction(() => window.scrollY > 300);
+  await page.getByRole("button", { name: "Scroll to top" }).click();
+  await page.waitForFunction(() => window.scrollY === 0);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const stars = page.locator("canvas.size-full");
+  const snapshot = () => stars.evaluate(canvas => canvas.toDataURL());
+  await page.waitForFunction(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const still = await snapshot();
+  await page.mouse.wheel(0, 480);
+  await page.waitForFunction(() => window.scrollY > 0);
+  assert.ok(still === await snapshot());
 });
 
 test("project tilt loads near the track and respects reduced motion", async t => {

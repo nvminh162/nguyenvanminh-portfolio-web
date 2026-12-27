@@ -78,6 +78,8 @@ These examples use the [2027 Vietnamese lunar calendar](https://tao.inti.foundat
 
 ## Visual design
 
+[Warp Speed Scroll](README.md#warp-speed-scroll) runs behind the seasonal scene in both colour modes. Selecting Default removes event artwork and keeps the star field. Reduced motion disables star trails across all themes.
+
 The reaction menu loads only when a fine pointer is available. The [reaction gesture](../../src/components/radial-menu/gesture.ts) uses the nearest of six directions with the first emoji at the top. Losing focus cancels a pending gesture. Reduced motion suppresses page shake.
 
 Store square 1024 × 1024 WebP portraits in [public/assets/avatars](../../public/assets/avatars/). The [path helper](../../src/data/assets.ts) uses the catalogue ID as the filename, for example `lunar-new-year.webp`. Both Vietnam windows use `vietnam.webp`. If an event portrait fails to load, `default.webp` replaces it while the event stays active. Selecting another event requests its own image.

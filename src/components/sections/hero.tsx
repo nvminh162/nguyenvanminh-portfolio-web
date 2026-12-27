@@ -10,6 +10,7 @@ import { portraitPath } from "@/data/assets";
 import { buttonVariants } from "../ui/button";
 import ScrollDownIcon from "../scroll-down-icon";
 import SectionWrapper from "../ui/section-wrapper";
+import HeroName from "./hero-name";
 
 const HeroSection = () => (
   <SectionWrapper id="hero">
@@ -27,16 +28,7 @@ const HeroSection = () => (
           <p className="font-sans text-sm font-semibold text-slate-600 sm:text-base dark:text-slate-300">
             Hi, I am
           </p>
-          <Tooltip delayDuration={300}>
-            <TooltipTrigger asChild>
-              <h1 className="mt-2 font-display text-[clamp(2.5rem,12vw,5.5rem)] leading-none tracking-[-0.055em] text-foreground md:text-[clamp(3.25rem,6.75vw,6rem)]">
-                {config.author}
-              </h1>
-            </TooltipTrigger>
-            <TooltipContent side="top" className="dark:bg-white dark:text-black">
-              There’s something waiting for you in DevTools.
-            </TooltipContent>
-          </Tooltip>
+          <HeroName name={config.author} />
           <p className="mt-3 font-sans text-base text-slate-600 sm:text-lg dark:text-slate-300">
             {config.role}
           </p>

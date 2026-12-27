@@ -33,6 +33,12 @@ The choice lasts while you navigate between sections. Refreshing the page restor
 | Pointer | The elastic cursor follows a fine pointer above 768 px when motion is enabled. Valentine’s Day adds a trail of hearts and Halloween adds a warm glow. Both effects skip touch input and reduced motion. | [Cursor](../../src/components/effects/elastic-cursor.tsx) · [Heart trail](../../src/components/seasonal/valentine.tsx) · [Halloween](../../src/components/seasonal/halloween.tsx) |
 | Reactions | Hold the right mouse button over an empty homepage area, drag towards an emoji and release for confetti and a shockwave. The gesture selects the nearest emoji direction. With reduced motion the page does not shake. The six [reaction choices](seasonal-themes.md#event-designs) follow the active event. | [Radial menu](../../src/components/radial-menu/index.tsx) · [Gesture hint](../../src/components/radial-menu/right-click-hint.tsx) |
 
+## Warp Speed Scroll
+
+The experimental [star field](../../src/components/effects/particles.tsx) drifts slowly at rest. Scroll down to fly through the stars. Scroll up or use **Scroll to top** to reverse direction. Faster movement produces longer blue and violet trails. They fade as scrolling slows. Choose **Default** in the calendar to see the stars without event artwork.
+
+The canvas projects stars at different depths in both colour modes. It samples page movement without intercepting wheel, touch or keyboard input. Reduced motion keeps the stars still and disables trails.
+
 ## How the pieces fit together
 
 The [root layout](../../src/app/layout.tsx) wraps the page and overlays in the same colour provider. The [seasonal overlays](../../src/components/seasonal/seasonal-overlays.tsx) use the [seasonal hook](../../src/components/seasonal/use-seasonal-theme.ts) to combine the in-memory choice and the [calendar](../../src/components/seasonal/calendar.ts). The effect registry is checked against the catalogue IDs at compile time. It supplies optional reactions and loads only the active event’s decorations. See [Feature boundaries and removal](seasonal-themes.md#feature-boundaries-and-removal) for integration details.

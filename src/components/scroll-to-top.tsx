@@ -2,9 +2,11 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUp } from "lucide-react";
+import { useLenis } from "lenis/react";
 
 const ScrollToTop = () => {
   const [show, setShow] = useState(false);
+  const lenis = useLenis();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -15,7 +17,10 @@ const ScrollToTop = () => {
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const immediate = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Replace any pending wheel animation so it cannot pull the page back down.
+    if (lenis) lenis.scrollTo(0, { duration: 1.2, immediate });
+    else window.scrollTo({ top: 0, behavior: immediate ? "instant" : "smooth" });
   };
 
   return (

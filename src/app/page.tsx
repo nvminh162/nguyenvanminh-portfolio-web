@@ -82,7 +82,7 @@ export default function MainPage() {
         }}
       />
       <SectionHashSync />
-      <main className="bg-slate-100 dark:bg-transparent canvas-overlay-mode">
+      <main className="canvas-overlay-mode">
         <HeroSection />
         <SummarySection />
         <SkillsSection />

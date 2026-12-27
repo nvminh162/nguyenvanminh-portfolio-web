@@ -1,20 +1,17 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
 
-function newParticle(width: number, height: number) {
+function newParticle() {
   return {
-    x: Math.random() * width,
-    y: Math.random() * height,
-    offsetX: 0,
-    offsetY: 0,
-    size: Math.floor(Math.random() * 2) + 0.1,
-    alpha: 0,
-    brightness: Math.random() * 0.6 + 0.1,
-    dx: Math.random() * 0.5 - 0.25,
-    dy: Math.random() * 0.5 - 0.25,
-    magnetism: 0.1 + Math.random() * 4,
+    x: Math.random() - 0.5,
+    y: Math.random() - 0.5,
+    z: Math.random(),
+    size: 0.4 + Math.random() * 0.8,
+    brightness: 0.3 + Math.random() * 0.65,
+    blue: Math.random() < 0.65,
   };
 }
 
@@ -25,6 +22,7 @@ type ParticleProps = {
 
 export default function Particles({ className, quantity = 30 }: ParticleProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const { resolvedTheme } = useTheme();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -32,43 +30,71 @@ export default function Particles({ className, quantity = 30 }: ParticleProps) {
     if (!canvas || !context) return;
 
     const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    const dark = resolvedTheme === "dark";
     let particles: ReturnType<typeof newParticle>[] = [];
     let width = 0;
     let height = 0;
     let mouseX = 0;
     let mouseY = 0;
+    let offsetX = 0;
+    let offsetY = 0;
+    let scrollY = window.scrollY;
+    let speed = 0;
     let frame = 0;
 
     let lastFrame = 0;
     const draw = (now = performance.now()) => {
-      // Cap canvas work on fast displays without tying drift speed to refresh rate.
       const elapsed = now - lastFrame;
-      if (motion.matches && elapsed < 1000 / 30 - 1) {
+      const fps = Math.abs(speed) > 0.04 ? 60 : 30;
+      if (motion.matches && elapsed < 1000 / fps - 1) {
         frame = requestAnimationFrame(draw);
         return;
       }
-      const step = Math.min(elapsed, 50) / (1000 / 60);
+      const dt = Math.min(elapsed, 50) / 1000;
       lastFrame = now;
+      // Sample actual travel so wheel, touch, keyboard and smooth scrolling agree.
+      const currentY = window.scrollY;
+      const target = Math.tanh((currentY - scrollY) / Math.max(1, elapsed * 1.6));
+      scrollY = currentY;
+      const response = Math.abs(target) > Math.abs(speed) ? 0.07 : 0.18;
+      speed += (target - speed) * (1 - Math.exp(-dt / response));
+      const warp = Math.abs(speed);
+      offsetX += (mouseX * 0.035 - offsetX) * dt * 3;
+      offsetY += (mouseY * 0.035 - offsetY) * dt * 3;
       context.clearRect(0, 0, width, height);
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        p.x += p.dx * step;
-        p.y += p.dy * step;
-        p.offsetX += (mouseX * p.magnetism / 50 - p.offsetX) * step / 50;
-        p.offsetY += (mouseY * p.magnetism / 50 - p.offsetY) * step / 50;
+      for (const p of particles) {
+        // Project from a looping depth interval. Fade both ends before wrapping.
+        p.z = (p.z + 1 - dt * (0.018 + speed * 1.35)) % 1;
+        const scale = 1 / (0.32 + p.z);
+        const dx = (p.x * width + offsetX) * scale;
+        const dy = (p.y * height + offsetY) * scale;
+        const x = width / 2 + dx;
+        const y = height / 2 + dy;
+        const fade = Math.min(1, p.z * 8, (1 - p.z) * 6);
+        const radius = p.size * scale;
+        const length = speed * Math.min(0.52, scale * 0.28);
+        const tailX = x - dx * length;
+        const tailY = y - dy * length;
+        // An outgoing streak can still be visible after its tip leaves the screen.
+        if (Math.min(x, tailX) > width || Math.max(x, tailX) < 0 ||
+            Math.min(y, tailY) > height || Math.max(y, tailY) < 0) continue;
 
-        const x = p.x + p.offsetX;
-        const y = p.y + p.offsetY;
-        const edge = Math.min(x, width - x, y, height - y) - p.size;
-        if (edge < -2 * p.size) {
-          particles[i] = newParticle(width, height);
-          continue;
+        if (warp > 0.025) {
+          const trail = context.createLinearGradient(tailX, tailY, x, y);
+          trail.addColorStop(0, "transparent");
+          trail.addColorStop(0.65, p.blue ? "#38bdf8" : "#a78bfa");
+          trail.addColorStop(1, dark ? "#e0f2fe" : "#3347ab");
+          context.strokeStyle = trail;
+          context.lineWidth = Math.min(2.4, radius + 0.5);
+          context.globalAlpha = fade * p.brightness * Math.min(1, warp * 2) * (dark ? 1 : 0.68);
+          context.beginPath();
+          context.moveTo(tailX, tailY);
+          context.lineTo(x, y);
+          context.stroke();
         }
-        // Fade near the edges to hide the point where particles recycle.
-        p.alpha = motion.matches ? Math.min(p.brightness, p.alpha + 0.02 * step) : p.brightness;
-        context.globalAlpha = p.alpha * Math.max(0, Math.min(1, edge / 20));
+        context.globalAlpha = fade * p.brightness * Math.min(1, (dark ? 0.76 : 0.32) + warp * 0.6);
         context.beginPath();
-        context.arc(x, y, p.size, 0, Math.PI * 2);
+        context.arc(x, y, radius, 0, Math.PI * 2);
         context.fill();
       }
       if (motion.matches) frame = requestAnimationFrame(draw);
@@ -76,6 +102,9 @@ export default function Particles({ className, quantity = 30 }: ParticleProps) {
 
     const sync = () => {
       cancelAnimationFrame(frame);
+      scrollY = window.scrollY;
+      speed = 0;
+      lastFrame = performance.now();
       if (!document.hidden) draw();
     };
 
@@ -86,8 +115,9 @@ export default function Particles({ className, quantity = 30 }: ParticleProps) {
       canvas.width = width * ratio;
       canvas.height = height * ratio;
       context.scale(ratio, ratio);
-      context.fillStyle = "white";
-      particles = Array.from({ length: width < 768 ? Math.ceil(quantity / 2) : quantity }, () => newParticle(width, height));
+      context.fillStyle = dark ? "white" : "#3454a1";
+      const count = width < 768 ? Math.ceil(quantity / 2) : quantity;
+      if (particles.length !== count) particles = Array.from({ length: count }, newParticle);
       sync();
     };
 
@@ -108,14 +138,14 @@ export default function Particles({ className, quantity = 30 }: ParticleProps) {
       motion.removeEventListener("change", sync);
       document.removeEventListener("visibilitychange", sync);
     };
-  }, [quantity]);
+  }, [quantity, resolvedTheme]);
 
   return (
     <div
-      className={cn(className, "dark:bg-gradient-to-tl from-black via-zinc-600/20 to-black")}
+      className={cn(className, "pointer-events-none dark:bg-gradient-to-tl from-black via-zinc-600/20 to-black")}
       aria-hidden="true"
     >
-      <canvas ref={canvasRef} className="size-full" />
+      <canvas ref={canvasRef} className="size-full bg-slate-100 dark:bg-transparent" />
     </div>
   );
 }
