@@ -216,6 +216,35 @@ test("workspace objects share navigation, music, colour mode and season with the
   await page.waitForURL(/#contact$/);
 });
 
+test("dragging workspace links rotates the room and wheel zoom requires Explore", async t => {
+  const page = await open(t, "/?season=default#workspace");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const desk = page.locator("#workspace");
+  const monitor = desk.locator('[data-object="monitor"]');
+  const canvas = desk.locator("canvas");
+  await monitor.waitFor();
+  const start = await monitor.boundingBox();
+  const x = start.x + start.width / 2, y = start.y + start.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 150, y + 30, { steps: 6 });
+  await page.mouse.up();
+  await page.waitForFunction(x => document.querySelector('[data-object="monitor"]').getBoundingClientRect().x < x - 10, start.x);
+  assert.ok(page.url().endsWith("#workspace"));
+  await canvas.dblclick({ position: { x: 85, y: 110 } });
+  await page.waitForFunction(x => Math.abs(document.querySelector('[data-object="monitor"]').getBoundingClientRect().x - x) < 1, start.x);
+  await desk.getByRole("button", { name: "Explore", exact: true }).click();
+  const scroll = await page.evaluate(() => scrollY);
+  await page.mouse.move(x, y);
+  await page.mouse.wheel(0, -120);
+  await page.waitForFunction(w => document.querySelector('[data-object="monitor"]').getBoundingClientRect().width > w * 1.3, start.width);
+  assert.equal(await page.evaluate(() => scrollY), scroll);
+  await page.keyboard.press("Escape");
+  await desk.getByRole("button", { name: "Explore", exact: true }).waitFor();
+  await page.mouse.wheel(0, 100);
+  await page.waitForFunction(y => scrollY > y, scroll);
+});
+
 test("Skill Universe rotates, opens matching projects and restores keyboard focus", async t => {
   const page = await open(t, "/?season=default#skills");
   const panel = page.getByRole("region", { name: "Skill Universe" });

@@ -88,6 +88,8 @@ Clothing and headwear are part of each photo. Frames, badges and speech bubbles 
 
 ### Workspace decorations
 
+Rotating or zooming the room preserves the selected season. Changing seasons keeps the camera angle. The clock shows Vietnam time during previews. Rain and stars follow dark mode independently of event selection.
+
 The [workspace](../workspace/README.md) follows the same resolved season as the portrait. The wall print and calendar accent change for every event. The printed date stays on the current day in Vietnam, including during previews. The sideboard holds a Christmas tree, a birthday cake, yellow blossoms for Lunar New Year or pink flowers for Valentine’s Day and Women’s Day. Other events keep the potted plant. Preview the room with [Christmas](https://nvminh162.id.vn/?season=christmas#workspace) or [Lunar New Year](https://nvminh162.id.vn/?season=lunar-new-year#workspace).
 
 ### Logo finishes

@@ -1,0 +1,198 @@
+import { MathUtils, OrthographicCamera, Vector3, type Scene, type WebGLRenderer } from "three";
+
+type Model = {
+  scene: Scene;
+  targets: Map<string, { center: [number, number, number]; width: number; height: number }>;
+  animate: (time: number, chair: number) => void;
+};
+
+export function orbitView(canvas: HTMLCanvasElement) {
+  const height = 9.96,
+    width = height * 1.26;
+  const camera = new OrthographicCamera(-width / 2, width / 2, height / 2, -height / 2, 0.1, 80);
+  const home = { yaw: 0.51, pitch: 0.46, zoom: 1 };
+  const goal = { ...home },
+    pose = { ...home };
+  let tick = () => {};
+  let tilt = 0,
+    lift = 0,
+    chair = 0,
+    swivel = 0;
+  function reset() {
+    Object.assign(goal, home);
+    tilt = lift = swivel = 0;
+    tick();
+  }
+  function zoom(step: number) {
+    goal.zoom = MathUtils.clamp(goal.zoom + step, 0.84, 1.55);
+    tick();
+  }
+  function rotate(horizontal: number, vertical: number) {
+    goal.yaw = MathUtils.clamp(goal.yaw + horizontal, 0.08, 0.82);
+    goal.pitch = MathUtils.clamp(goal.pitch + vertical, 0.24, 0.72);
+    tick();
+  }
+
+  function start(root: HTMLElement, renderer: WebGLRenderer, model: Model, reduced: boolean) {
+    const buttons = Array.from(root.querySelectorAll<HTMLElement>("[data-object]"), (el) => ({
+      el,
+      target: model.targets.get(el.dataset.object!)!,
+    }));
+    const point = new Vector3();
+    let w = 0,
+      h = 0,
+      left = 0,
+      top = 0;
+    function project() {
+      const distance = 18 * Math.cos(pose.pitch);
+      camera.position.set(distance * Math.sin(pose.yaw), 2.6 + 18 * Math.sin(pose.pitch), distance * Math.cos(pose.yaw));
+      camera.lookAt(0, 2.6, 0);
+      camera.zoom = pose.zoom;
+      camera.updateProjectionMatrix();
+      camera.updateMatrixWorld();
+      for (const { el, target } of buttons) {
+        point.set(...target.center).project(camera);
+        el.style.visibility = Math.abs(point.x) > 1 || Math.abs(point.y) > 1 ? "hidden" : "";
+        el.style.left = left + ((point.x + 1) * w) / 2 + "px";
+        el.style.top = top + ((1 - point.y) * h) / 2 + "px";
+        el.style.width = Math.max(24, (target.width / width) * w * pose.zoom) + "px";
+        el.style.height = Math.max(24, (target.height / height) * h * pose.zoom) + "px";
+      }
+    }
+
+    let frame = 0,
+      last = 0,
+      time = 0,
+      dirty = true;
+    function render(now: number) {
+      frame = 0;
+      if (document.hidden || !w) return;
+      const elapsed = now - last;
+      if (!dirty && elapsed < (w < 540 ? 48 : 32)) {
+        tick();
+        return;
+      }
+      const dt = Math.min(80, elapsed) / 1000;
+      last = now;
+      const ease = reduced ? 1 : 1 - Math.exp(-dt * 12);
+      const approach = (a: number, b: number) => (Math.abs(a - b) < 0.0005 ? b : a + (b - a) * ease);
+      const yaw = approach(pose.yaw, goal.yaw + tilt),
+        pitch = approach(pose.pitch, goal.pitch + lift);
+      const scale = approach(pose.zoom, goal.zoom);
+      if (dirty || yaw !== pose.yaw || pitch !== pose.pitch || scale !== pose.zoom) {
+        pose.yaw = yaw;
+        pose.pitch = pitch;
+        pose.zoom = scale;
+        project();
+        root.dataset.ready = "true";
+        dirty = false;
+      }
+      if (!reduced) time += dt;
+      chair = approach(chair, swivel);
+      model.animate(time, chair);
+      renderer.render(model.scene, camera);
+      if (!reduced) tick();
+    }
+    tick = () => {
+      if (!frame) frame = requestAnimationFrame(render);
+    };
+    const resize = new ResizeObserver(() => {
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+      left = canvas.offsetLeft;
+      top = canvas.offsetTop;
+      const ratio = Math.min(devicePixelRatio, w < 540 ? 2 : 1.5);
+      renderer.setSize(w * ratio, h * ratio, false);
+      dirty = true;
+      tick();
+    });
+    resize.observe(root);
+    resize.observe(canvas);
+    let drag: { id: number; x: number; y: number; active: boolean } | undefined;
+    const onDesk = (e: Event) =>
+      e.target === canvas || (e.target instanceof HTMLElement && e.target.hasAttribute("data-object"));
+    const explore = () => root.dataset.explore === "true";
+    function down(e: PointerEvent) {
+      if (!e.isPrimary || e.button !== 0 || !onDesk(e)) return;
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, active: false };
+    }
+    function move(e: PointerEvent) {
+      if (!e.isPrimary) return;
+      if (drag && drag.id === e.pointerId && e.buttons) {
+        const dx = e.clientX - drag.x,
+          dy = e.clientY - drag.y;
+        if (!drag.active && Math.hypot(dx, dy) < 6) return;
+        if (!drag.active) {
+          canvas.setPointerCapture(e.pointerId);
+          root.dataset.dragging = "true";
+          drag.active = true;
+          tilt = lift = swivel = 0;
+        }
+        drag.x = e.clientX;
+        drag.y = e.clientY;
+        rotate((-dx / w) * 1.9, (dy / h) * 0.94);
+      } else if (!reduced && e.pointerType === "mouse") {
+        if (!onDesk(e)) {
+          leave();
+          return;
+        }
+        const rect = canvas.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / w - 0.5,
+          y = (e.clientY - rect.top) / h - 0.5;
+        tilt = x * 0.14;
+        lift = -y * 0.08;
+        swivel = Math.abs(x) < 0.14 && y > 0.04 && y < 0.34 ? -0.32 : 0;
+      }
+    }
+    function leave() {
+      tilt = lift = swivel = 0;
+    }
+    function up() {
+      drag = undefined;
+      delete root.dataset.dragging;
+    }
+    function wheel(e: WheelEvent) {
+      if (!explore() || !onDesk(e) || e.ctrlKey || e.metaKey) return;
+      e.preventDefault();
+      e.stopPropagation();
+      zoom(-MathUtils.clamp(e.deltaY * (e.deltaMode ? 16 : 1) * 0.0015, -0.16, 0.16));
+    }
+    const events = new AbortController();
+    const options = { signal: events.signal };
+    root.addEventListener(
+      "dragstart",
+      (event) => {
+        if (drag) event.preventDefault();
+      },
+      options,
+    );
+    root.addEventListener("pointerdown", down, options);
+    root.addEventListener("pointermove", move, options);
+    root.addEventListener("pointerleave", leave, options);
+    root.addEventListener("pointerup", up, options);
+    root.addEventListener("pointercancel", up, options);
+    root.addEventListener("wheel", wheel, { ...options, passive: false });
+    document.addEventListener("visibilitychange", tick, options);
+    let clock: number;
+    function nextMinute() {
+      clock = window.setTimeout(
+        () => {
+          tick();
+          nextMinute();
+        },
+        60000 - (Date.now() % 60000),
+      );
+    }
+    if (reduced) nextMinute();
+    return () => {
+      events.abort();
+      resize.disconnect();
+      cancelAnimationFrame(frame);
+      clearTimeout(clock);
+      tick = () => {};
+      up();
+      leave();
+    };
+  }
+  return { controls: { zoom, rotate, reset }, start };
+}

@@ -2,6 +2,8 @@
 
 The initial HTML includes the portfolio sections. The [entrance animation](../../src/components/preloader/style.module.scss) uses CSS, ignores pointer input and finishes without waiting for hydration. It is skipped when scripting is disabled or the visitor prefers reduced motion.
 
+[My Workspace](../workspace/README.md) targets 30 frames per second, or 20 on canvases narrower than 540 px. Screen and window textures refresh at most eight times per second. The wall clock refreshes once per minute. Hidden scenes stop drawing. Reduced motion draws on demand for camera controls, clock and layout changes.
+
 [Skill Universe](../skills/README.md) loads Three.js within 350 px of the map. It caps the canvas pixel ratio at 2 and updates automatic orbits at approximately 30 frames per second while visible. Hovering over, focusing or selecting a planet stops automatic rotation. The orbits also stop when the map leaves the viewport.
 
 The [project track](../../src/components/sections/projects/index.tsx) measures its scroll distance at startup to keep anchor positions stable. It waits until the cards approach the viewport to load tilt effects for fine pointers with motion enabled.

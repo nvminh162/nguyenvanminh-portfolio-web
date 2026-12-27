@@ -1,9 +1,11 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { artwork, type Artwork, type Decoration } from "./art";
+import { orbitView } from "./orbit-view";
 
 type Point = [number, number, number];
-type Paint = string | THREE.MeshBasicMaterial;
+type Paint = string | THREE.MeshBasicMaterial | THREE.MeshLambertMaterial;
 const ink = "#20253a",
   charcoal = "#37435c",
   cream = "#fff1d7",
@@ -16,13 +18,17 @@ function furnish(dark: boolean, season: Decoration, date: number) {
     targets.set(id, { center, width, height });
   }
 
-  const paints = new Map<string, THREE.MeshLambertMaterial>();
+  const paints = new Map<string, THREE.MeshPhongMaterial>();
+  const screens = new Map<Artwork, THREE.CanvasTexture>();
+  const leaves: THREE.Mesh[] = [];
+  let parent: THREE.Group | THREE.Scene = scene;
   function place(shape: THREE.BufferGeometry, xyz: Point, color: Paint) {
-    if (typeof color === "string" && !paints.has(color)) paints.set(color, new THREE.MeshLambertMaterial({ color }));
+    if (typeof color === "string" && !paints.has(color))
+      paints.set(color, new THREE.MeshPhongMaterial({ color, shininess: 14, specular: "#15161d" }));
     const mesh = new THREE.Mesh(shape, typeof color === "string" ? paints.get(color)! : color);
     mesh.position.set(...xyz);
     mesh.castShadow = mesh.receiveShadow = typeof color === "string";
-    scene.add(mesh);
+    parent.add(mesh);
     return mesh;
   }
   function box(at: Point, size: Point, color: Paint, radius = 0) {
@@ -37,13 +43,19 @@ function furnish(dark: boolean, season: Decoration, date: number) {
     return mesh;
   }
   function picture(kind: Artwork, at: Point, width: number, height: number, yaw = 0) {
-    const map = new THREE.CanvasTexture(artwork(kind, dark, season, date));
-    map.colorSpace = THREE.SRGBColorSpace;
-    map.anisotropy = 4;
+    let map = screens.get(kind);
+    if (!map) {
+      map = new THREE.CanvasTexture(artwork(kind, dark, season, date));
+      map.colorSpace = THREE.SRGBColorSpace;
+      map.anisotropy = 2;
+      screens.set(kind, map);
+    }
     const panel = place(
       new THREE.PlaneGeometry(width, height),
       at,
-      new THREE.MeshBasicMaterial({ map, transparent: true }),
+      kind === "wood"
+        ? new THREE.MeshLambertMaterial({ map })
+        : new THREE.MeshBasicMaterial({ map, transparent: kind === "logo" }),
     );
     panel.rotation.y = yaw;
     return panel;
@@ -53,18 +65,53 @@ function furnish(dark: boolean, season: Decoration, date: number) {
     light.position.set(...at);
     scene.add(light);
   }
+  const haze = document.createElement("canvas");
+  haze.width = haze.height = 96;
+  const brush = haze.getContext("2d")!;
+  const fade = brush.createRadialGradient(48, 48, 0, 48, 48, 48);
+  fade.addColorStop(0, "#fff");
+  fade.addColorStop(0.4, "#ffffff68");
+  fade.addColorStop(1, "#ffffff00");
+  brush.fillStyle = fade;
+  brush.fillRect(0, 0, 96, 96);
+  const soft = new THREE.CanvasTexture(haze);
+  function halo(at: Point, w: number, h: number, color: string, opacity: number) {
+    const sprite = new THREE.Sprite(
+      new THREE.SpriteMaterial({
+        map: soft,
+        color,
+        transparent: true,
+        opacity,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      }),
+    );
+    sprite.position.set(...at);
+    sprite.scale.set(w, h, 1);
+    scene.add(sprite);
+    return sprite;
+  }
+  function shade(at: Point, w: number, h: number) {
+    const shade = place(
+      new THREE.PlaneGeometry(w, h),
+      at,
+      new THREE.MeshBasicMaterial({ map: soft, transparent: true, color: "#140921", opacity: 0.66, depthWrite: false }),
+    );
+    shade.rotation.x = -Math.PI / 2;
+  }
   const neon = new THREE.MeshBasicMaterial({ color: dark ? "#68e7ff" : "#558abb" });
   const gold = new THREE.MeshBasicMaterial({ color: "#ffdd8c" });
   const wood = dark ? "#b37153" : oak;
-  const wall = dark ? "#354069" : "#b6d7de";
-  scene.add(new THREE.HemisphereLight(dark ? "#c5d3ff" : "#fff8ee", dark ? "#947dac" : "#e4c9c0", dark ? 1.48 : 2.1));
-  const sun = new THREE.DirectionalLight(dark ? "#b7cfff" : "#ffedd3", dark ? 1.85 : 2.25);
+  const wall = dark ? "#353361" : "#b6d7de";
+  scene.add(new THREE.HemisphereLight(dark ? "#b4caff" : "#fff8ee", dark ? "#947dac" : "#e4c9c0", dark ? 1.21 : 1.96));
+  const sun = new THREE.DirectionalLight(dark ? "#b7cfff" : "#ffedd3", dark ? 1.37 : 2.05);
   sun.position.set(4, 9, 6);
   sun.castShadow = true;
   Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7, near: 0.1, far: 24 });
   sun.shadow.mapSize.set(1024, 1024);
   sun.shadow.normalBias = 0.025;
   sun.shadow.bias = -0.0004;
+  sun.shadow.radius = 3;
   scene.add(sun);
 
   // Cutaway shell, planked floor and a window overlooking the city.
@@ -83,9 +130,12 @@ function furnish(dark: boolean, season: Decoration, date: number) {
   box([-3.84, 4.11, 0.23], [0.1, 0.065, 4.08], ink);
   box([-3.84, 1.96, 0.23], [0.5, 0.13, 4.5], oak, 0.035);
   glow(dark ? "#ff7196" : "#ffe8bc", [-3.4, 3.3, 0.2], dark ? 4 : 2, 4.5);
+  halo([-3.67, 3.5, 0.22], 4.4, 4, dark ? "#a35eff" : "#ffe2ac", 0.24);
   box([0.35, 0.08, 1.14], [5.5, 0.07, 3.26], dark ? "#7062a6" : "#f1b75f", 0.035);
   box([0.35, 0.121, 1.14], [5.23, 0.02, 2.99], dark ? "#444873" : "#f9db99");
   for (const x of [-1.97, 2.67]) box([x, 0.136, 1.14], [0.05, 0.012, 2.9], cream);
+  shade([0.61, 0.15, 1.36], 3.8, 2.9);
+  shade([0.26, 0.065, -1.33], 7.3, 2.66);
 
   function plant(x: number, y: number, z: number, s: number) {
     cylinder([x, y + 0.25 * s, z], 0.36 * s, 0.5 * s, cream, 0.27 * s);
@@ -99,6 +149,7 @@ function furnish(dark: boolean, season: Decoration, date: number) {
         ["#13ab82", "#72c562", "#078573"][i % 3],
       );
       leaf.rotation.set(0.19 + i * 0.106, a, 0, "YXZ");
+      leaves.push(leaf);
     }
   }
 
@@ -114,6 +165,14 @@ function furnish(dark: boolean, season: Decoration, date: number) {
     );
   }
   plant(-1.64, 4.09, -2.56, 0.71);
+  box([-2.49, 3.55, -2.79], [1.69, 0.58, 0.19], ink, 0.08);
+  picture("clock", [-2.49, 3.55, -2.686], 1.55, 0.46);
+  box([-2.43, 3.95, -2.5], [2.54, 0.034, 0.12], gold);
+  if (dark) {
+    glow("#ff9552", [-2.48, 3.84, -2.38], 1.25, 2);
+    halo([0.28, 4.73, -2.72], 2.95, 1.9, "#2dd3ff", 0.36);
+    halo([-2.46, 3.91, -2.42], 2.25, 0.5, "#ff9d50", 0.42);
+  }
   picture("logo", [0.25, 4.77, -2.87], 1.62, 0.74);
   if (dark) glow("#4eceff", [0.26, 4.73, -2.52], 1.9, 2.1);
   box([2.96, 4.45, -2.83], [1.2, 1.36, 0.1], cream, 0.055);
@@ -125,6 +184,16 @@ function furnish(dark: boolean, season: Decoration, date: number) {
 
   // Desk, drawers and backlighting.
   box([0.35, 1.82, -1.42], [7, 0.2, 2.58], oak, 0.075);
+  const desktop = picture("wood", [0.35, 1.922, -1.42], 6.88, 2.46);
+  desktop.rotation.x = -Math.PI / 2;
+  desktop.receiveShadow = true;
+  shade([0.06, 1.929, -2], 3.5, 1.36);
+  shade([-2.12, 1.929, -1.02], 2.2, 1.71);
+  box([0.35, 1.724, -0.206], [6.8, 0.04, 0.072], neon);
+  if (dark) {
+    glow("#6c55ff", [0.3, 1.45, -0.67], 3.9, 3.45);
+    halo([0.33, 1.63, -0.17], 4.8, 0.51, "#9681ff", 0.32);
+  }
   box([0.35, 1.7, -1.42], [6.83, 0.07, 2.45], "#864a34");
   box([0.35, 1.96, -2.66], [6.72, 0.07, 0.07], neon);
   for (const x of [-2.47, 3.17]) {
@@ -142,6 +211,13 @@ function furnish(dark: boolean, season: Decoration, date: number) {
   box([0.06, 2.42, -1.9], [0.23, 0.025, 0.015], neon);
   action("monitor", [0.06, 3.24, -1.88], 2.6, 1.48);
   glow("#429bff", [0.05, 3.1, -2.36], dark ? 4.5 : 0.85, 3.5);
+  const cable = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0.2, 2.89, -2.14),
+    new THREE.Vector3(0.38, 2.15, -2.29),
+    new THREE.Vector3(1.1, 1.98, -2.53),
+    new THREE.Vector3(1.8, 1.91, -2.83),
+  ]);
+  place(new THREE.TubeGeometry(cable, 18, 0.029, 6, false), [0, 0, 0], ink);
 
   function keyboard(x: number, y: number, z: number, scale: number) {
     box([x, y, z], [1.67 * scale, 0.075, 0.6 * scale], charcoal, 0.035);
@@ -164,6 +240,8 @@ function furnish(dark: boolean, season: Decoration, date: number) {
   cylinder([2.71, 3.52, -2.17], 0.23, 0.49, "#ff9e32", 0.47).rotation.z = -0.33;
   cylinder([2.64, 3.29, -2.17], 0.445, 0.03, gold).rotation.z = -0.33;
   glow("#ffac51", [2.55, 3.12, -2.08], dark ? 5.5 : 1.8, 3.6);
+  halo([2.49, 3.19, -2.01], 2.1, 1.6, "#ff9933", dark ? 0.78 : 0.38);
+  halo([2.6, 3.25, -2.1], 1.04, 0.47, "#ffe8a3", 0.85);
   action("lamp", [2.74, 3.49, -2.12], 0.95, 0.79);
   box([1.99, 2.4, -1.72], [0.68, 0.95, 0.64], ink, 0.095);
   for (const [y, r] of [
@@ -175,15 +253,16 @@ function furnish(dark: boolean, season: Decoration, date: number) {
     oval([1.99, y, -1.32], [r * 0.43, r * 0.43, 0.07], ink);
   }
   action("speaker", [1.96, 2.45, -1.36], 0.69, 0.88);
-  box([3, 2, -0.63], [0.78, 0.13, 0.55], ink, 0.05);
-  box([3, 2.51, -0.69], [0.59, 1.07, 0.105], ink, 0.06).rotation.x = -0.23;
-  picture("phone", [3, 2.52, -0.627], 0.5, 0.95).rotation.x = -0.23;
-  box([3, 2.96, -0.72], [0.2, 0.045, 0.03], ink);
-  action("phone", [3.07, 2.49, -0.63], 0.65, 1.04);
+  box([3.32, 2, -0.63], [0.78, 0.13, 0.55], ink, 0.05);
+  box([3.32, 2.51, -0.69], [0.59, 1.07, 0.105], ink, 0.06).rotation.x = -0.23;
+  picture("phone", [3.32, 2.52, -0.627], 0.5, 0.95).rotation.x = -0.23;
+  box([3.32, 2.96, -0.72], [0.2, 0.045, 0.03], ink);
+  action("phone", [3.34, 2.51, -0.63], 0.65, 1.04);
   cylinder([-1.03, 2.19, -0.47], 0.227, 0.45, "#f58a43", 0.19);
   cylinder([-1.03, 2.42, -0.47], 0.19, 0.017, "#462421");
   place(new THREE.TorusGeometry(0.13, 0.04, 8, 24), [-1.27, 2.21, -0.47], "#f58a43");
   action("cup", [-1.07, 2.22, -0.46], 0.62, 0.65);
+  const steam = Array.from({ length: 8 }, () => halo([-1.03, 2.48, -0.47], 0.2, 0.4, "#fff5e2", 0.26));
 
   // Swivel chair and low sideboard.
   cylinder([0.61, 0.59, 1.36], 0.105, 0.89, ink);
@@ -192,6 +271,8 @@ function furnish(dark: boolean, season: Decoration, date: number) {
     box([0.61 + 0.44 * Math.sin(a), 0.29, 1.36 + 0.44 * Math.cos(a)], [0.105, 0.105, 0.9], ink, 0.035).rotation.y = a;
     oval([0.61 + 0.85 * Math.sin(a), 0.208, 1.36 + 0.85 * Math.cos(a)], [0.125, 0.125, 0.125], charcoal);
   }
+  const seat = new THREE.Group();
+  parent = seat;
   box([0.61, 1.14, 1.33], [1.58, 0.36, 1.47], ink, 0.16);
   box([0.61, 1.28, 1.33], [1.52, 0.21, 1.41], "#566281", 0.1);
   for (const x of [-0.24, 1.46]) {
@@ -202,6 +283,12 @@ function furnish(dark: boolean, season: Decoration, date: number) {
   box([0.61, 2.04, 2.13], [1.38, 1.54, 0.22], ink, 0.1).rotation.x = 0.12;
   for (let j = 0; j < 6; j++) box([0.61, 1.77 + j * 0.14, 2.226 + j * 0.016], [1.14, 0.038, 0.038], "#464f6d", 0.017);
   box([0.61, 2.98, 2.13], [1.05, 0.43, 0.33], charcoal, 0.15);
+  const pivot = new THREE.Group();
+  pivot.position.set(0.61, 0, 1.36);
+  seat.position.copy(pivot.position).negate();
+  pivot.add(seat);
+  scene.add(pivot);
+  parent = scene;
 
   box([-3.26, 0.62, 1.26], [1.44, 1.14, 3.14], wood, 0.07);
   for (let j = 0; j < 3; j++) {
@@ -253,15 +340,95 @@ function furnish(dark: boolean, season: Decoration, date: number) {
       }
     }
   }
-  plant(3.39, 0.06, 1.87, 1.27);
-  return { scene, targets };
+  // The two intake fans sit behind a tinted panel on the case.
+  shade([3.26, 0.064, 1.66], 1.97, 2.72);
+  box([3.28, 1.12, 1.54], [1.29, 2, 1.85], ink, 0.11);
+  box([3.92, 1.13, 1.53], [0.034, 1.68, 1.53], "#101525");
+  box([3.96, 1.56, 1.46], [0.05, 0.38, 1.04], charcoal, 0.02);
+  for (const y of [0.63, 1.47]) box([3.99, y, 1.58], [0.036, 0.057, 1.12], neon);
+  box(
+    [4.012, 1.13, 1.53],
+    [0.024, 1.76, 1.59],
+    new THREE.MeshBasicMaterial({ color: "#476594", transparent: true, opacity: 0.32 }),
+  );
+  box([3.28, 2.122, 1.56], [1.02, 0.03, 1.48], charcoal);
+  for (let i = 0; i < 9; i++) box([2.91 + i * 0.09, 2.14, 1.55], [0.037, 0.012, 1.12], ink);
+  const fans = [0.69, 1.55].map((y, i) => {
+    const color = i ? "#47eaff" : "#c27bff";
+    cylinder([3.28, y, 2.467], 0.394, 0.04, "#0d0e21").rotation.x = Math.PI / 2;
+    const rim = new THREE.MeshBasicMaterial({ color });
+    place(new THREE.TorusGeometry(0.37, 0.036, 8, 40), [3.28, y, 2.5], rim);
+    const rotor = new THREE.Group();
+    rotor.position.set(3.28, y, 2.51);
+    parent = rotor;
+    for (let j = 0; j < 7; j++) {
+      const a = (j * 2 * Math.PI) / 7;
+      oval([Math.cos(a) * 0.213, Math.sin(a) * 0.213, 0], [0.135, 0.056, 0.026], i ? "#56aadc" : "#8766da").rotation.z =
+        a + 0.48;
+    }
+    oval([0, 0, 0.015], [0.102, 0.102, 0.05], ink);
+    parent = scene;
+    scene.add(rotor);
+    halo([3.28, y, 2.58], 1.54, 1.48, color, dark ? 0.52 : 0.3);
+    return rotor;
+  });
+  if (dark) glow("#6356ff", [3.28, 0.4, 2.72], 1.22, 1.94);
+  // Bake stationary parts into one draw call per rigid assembly.
+  const solid = new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 14, specular: "#15161d" });
+  for (const group of [scene, seat, ...fans]) {
+    const pieces: THREE.BufferGeometry[] = [];
+    for (const mesh of [...group.children]) {
+      if (!(mesh instanceof THREE.Mesh) || !mesh.material.isMeshPhongMaterial || leaves.includes(mesh)) continue;
+      mesh.updateMatrix();
+      const geometry = mesh.geometry.index ? mesh.geometry.toNonIndexed() : mesh.geometry;
+      geometry.applyMatrix4(mesh.matrix);
+      const colors = new Float32Array(geometry.attributes.position.count * 3);
+      for (let i = 0; i < colors.length; i += 3) mesh.material.color.toArray(colors, i);
+      geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+      pieces.push(geometry);
+      group.remove(mesh);
+    }
+    const assembly = new THREE.Mesh(mergeGeometries(pieces), solid);
+    assembly.castShadow = assembly.receiveShadow = true;
+    group.add(assembly);
+  }
+  let frame = -1,
+    minute = -1;
+  function animate(t: number, chair: number) {
+    pivot.rotation.y = chair;
+    leaves.forEach((leaf, i) => (leaf.rotation.x = 0.19 + (i % 9) * 0.106 + 0.055 * Math.sin(t * 1.5 + i * 0.78)));
+    fans.forEach((fan) => (fan.rotation.z = -t * 3.2));
+    neon.color.setHSL(0.54 + 0.12 * Math.sin(t * 0.86), 0.96, dark ? 0.7 : 0.52);
+    steam.forEach((p, i) => {
+      const u = (t * 0.5 + i / steam.length) % 1;
+      p.position.set(
+        -1.03 + 0.118 * Math.sin(u * 8 + t * 1.8) * u,
+        2.44 + u * 0.97,
+        -0.46 + 0.045 * Math.cos(t * 3 + u * 6),
+      );
+      p.scale.set(0.104 + u * 0.27, 0.27 + 0.21 * u, 1);
+      p.material.opacity = 0.36 * (1 - u);
+    });
+    const next = Math.floor(t * 8),
+      now = Math.floor(Date.now() / 60000);
+    if (frame === next && minute === now) return;
+    for (const kind of ["monitor", "window", "keyboard", "laptop", "clock"] as const) {
+      if (kind === "clock" ? minute === now : frame === next) continue;
+      const map = screens.get(kind)!;
+      artwork(kind, dark, season, date, t, map.image);
+      map.needsUpdate = true;
+    }
+    frame = next;
+    minute = now;
+  }
+  return { scene, targets, animate };
 }
 
 function disposeScene(scene: THREE.Scene) {
   scene.traverse((object) => {
     if (object instanceof THREE.DirectionalLight) object.shadow.dispose();
-    if (object instanceof THREE.Mesh) {
-      object.geometry.dispose();
+    if (object instanceof THREE.Mesh || object instanceof THREE.Sprite) {
+      if (object instanceof THREE.Mesh) object.geometry.dispose();
       object.material.map?.dispose();
       object.material.dispose();
     }
@@ -274,31 +441,21 @@ export function createRoom(canvas: HTMLCanvasElement) {
   const renderer = new THREE.WebGLRenderer({ canvas, context, alpha: true, antialias: true });
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
-  const height = 9.96,
-    width = height * 1.26;
-  const camera = new THREE.OrthographicCamera(-width / 2, width / 2, height / 2, -height / 2, 0.1, 80);
-  camera.position.set(8, 10.6, 14);
-  camera.lookAt(0, 2.6, 0);
-  camera.updateMatrixWorld();
+  renderer.shadowMap.autoUpdate = false;
+  const view = orbitView(canvas);
   let model: ReturnType<typeof furnish> | undefined;
   let lastKey = "";
   return {
-    draw(dark: boolean, season: Decoration, date: number) {
+    ...view.controls,
+    show(root: HTMLElement, dark: boolean, season: Decoration, date: number, reduced: boolean) {
       const key = [dark, season, date].join();
       if (!model || key !== lastKey) {
         if (model) disposeScene(model.scene);
         model = furnish(dark, season, date);
+        renderer.shadowMap.needsUpdate = true;
         lastKey = key;
       }
-      const ratio = Math.min(window.devicePixelRatio, 2);
-      renderer.setSize(canvas.clientWidth * ratio, canvas.clientHeight * ratio, false);
-      renderer.render(model.scene, camera);
-      const points = new Map<string, { x: number; y: number; width: number; height: number }>();
-      model.targets.forEach((target, id) => {
-        const p = new THREE.Vector3(...target.center).project(camera);
-        points.set(id, { x: (1 + p.x) / 2, y: (1 - p.y) / 2, width: target.width / width, height: target.height / height });
-      });
-      return points;
+      return view.start(root, renderer, model, reduced);
     },
     dispose() {
       if (model) disposeScene(model.scene);

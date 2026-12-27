@@ -3,7 +3,23 @@
 import { useEffect, useRef, useState } from "react";
 import { useInView } from "motion/react";
 import { useTheme } from "next-themes";
-import { BookOpen, CalendarDays, Coffee, LampDesk, Laptop, Monitor, Smartphone, Volume2, VolumeX } from "lucide-react";
+import {
+  BookOpen,
+  CalendarDays,
+  Coffee,
+  LampDesk,
+  Laptop,
+  Monitor,
+  Smartphone,
+  Volume2,
+  VolumeX,
+  RotateCcw,
+  ZoomIn,
+  ZoomOut,
+  Scan,
+  MoveHorizontal,
+} from "lucide-react";
+import { useMediaQuery } from "@/hooks/use-media-query";
 import { contact } from "@/data/contact";
 import { toggleMusicEvent } from "@/components/header/background-music";
 import SeasonalSelector from "@/components/seasonal/seasonal-selector";
@@ -29,6 +45,8 @@ export default function Workspace() {
   const [room, setRoom] = useState<ReturnType<typeof createRoom> | null>();
   const [playing, setPlaying] = useState(false);
   const [coffee, setCoffee] = useState(-1);
+  const [explore, setExplore] = useState(false);
+  const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
 
   useEffect(() => {
     const audio = document.getElementById("background-music") as HTMLAudioElement;
@@ -66,26 +84,13 @@ export default function Workspace() {
 
   useEffect(() => {
     if (!room || !visible || !midnight) return;
-    const root = layout.current!;
-    const surface = canvas.current!;
-    const targets = root.querySelectorAll<HTMLElement>("[data-object]");
-    const observer = new ResizeObserver(() => {
-      const points = room.draw(dark, active, midnight - 1);
-      // Each object and its text shortcut share one keyboard stop.
-      targets.forEach((target) => {
-        const point = points.get(target.dataset.object!);
-        if (!point) return;
-        target.style.left = surface.offsetLeft + point.x * surface.clientWidth + "px";
-        target.style.top = surface.offsetTop + point.y * surface.clientHeight + "px";
-        target.style.width = Math.max(24, point.width * surface.clientWidth) + "px";
-        target.style.height = Math.max(24, point.height * surface.clientHeight) + "px";
-      });
-      root.dataset.ready = "true";
-    });
-    observer.observe(root);
-    observer.observe(surface);
-    return () => observer.disconnect();
-  }, [room, visible, active, dark, midnight]);
+    return room.show(layout.current!, dark, active, midnight - 1, reduced);
+  }, [room, visible, active, dark, midnight, reduced]);
+
+  function reset() {
+    setExplore(false);
+    room?.reset();
+  }
 
   const actions = [
     { id: "monitor", icon: Monitor, label: "Projects", href: "#projects" },
@@ -110,13 +115,78 @@ export default function Workspace() {
 
   return (
     <section id="workspace" aria-labelledby="workspace-title" className="relative px-4 py-16">
-      <div ref={layout} className={styles.layout}>
+      <div
+        ref={layout}
+        className={styles.layout}
+        data-explore={explore}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") reset();
+          if (event.target !== canvas.current || !room) return;
+          const x = Number(event.key === "ArrowRight") - Number(event.key === "ArrowLeft");
+          const y = Number(event.key === "ArrowUp") - Number(event.key === "ArrowDown");
+          if (x || y) {
+            event.preventDefault();
+            room.rotate(x * 0.11, y * 0.08);
+          }
+        }}
+      >
         <div className={styles.heading}>
           <h2 id="workspace-title">My Workspace</h2>
           <p>{room === null ? "Explore my portfolio with these shortcuts." : "Choose an object to explore my desk."}</p>
         </div>
         <div className={styles.stage}>
-          <canvas ref={canvas} aria-hidden="true" data-fallback={room === null} />
+          <canvas
+            ref={canvas}
+            data-fallback={room === null}
+            tabIndex={room ? 0 : -1}
+            aria-label="3D workspace. Drag or use the arrow keys to rotate. Double-click to reset."
+            onDoubleClick={reset}
+          />
+          <div className={styles.tools}>
+            {room && (
+              <>
+                <span>
+                  <MoveHorizontal size={16} aria-hidden /> Drag to rotate
+                </span>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  title="Zoom out"
+                  aria-label="Zoom out of workspace"
+                  onClick={() => room.zoom(-0.15)}
+                >
+                  <ZoomOut size={17} />
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  title="Zoom in"
+                  aria-label="Zoom in on workspace"
+                  onClick={() => room.zoom(0.15)}
+                >
+                  <ZoomIn size={17} />
+                </Button>
+                <Button variant="ghost" size="icon" title="Reset view" aria-label="Reset workspace view" onClick={reset}>
+                  <RotateCcw size={16} />
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  aria-pressed={explore}
+                  title="Enable wheel zoom"
+                  onClick={() => {
+                    if (explore) reset();
+                    else {
+                      setExplore(true);
+                      room.zoom(0.23);
+                    }
+                  }}
+                >
+                  <Scan size={16} aria-hidden /> {explore ? "Done" : "Explore"}
+                </Button>
+              </>
+            )}
+          </div>
         </div>
         <div className={styles.actions}>
           {actions.map(({ id, icon: Icon, label, href, run }) => {

@@ -67,23 +67,34 @@
   pointer-events: auto;
   border-radius: 35%;
 }
-.actions [data-object]::before {
-  content: "";
-  width: .46rem;
-  height: .46rem;
-  border-radius: 50%;
-  background: white;
-  box-shadow: 0 0 0 2px #233450a8, 0 0 0 5px #ffffff40;
+.layout[data-ready] canvas, .actions [data-object] {
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
 }
-.actions [data-object="calendar"]::before { transform: translate(32%, -235%); }
+.layout[data-ready] canvas { pointer-events: auto; cursor: grab; }
+.layout[data-dragging] canvas { cursor: grabbing; }
+.layout[data-dragging] [data-object] { pointer-events: none; }
+.layout[data-explore="true"] :is(canvas, [data-object]) { touch-action: pinch-zoom; }
+.layout canvas:focus-visible { outline: 2px solid #5c93df; border-radius: 1rem; }
+:global(body):has(.layout canvas:hover) :global(#jelly-id) { opacity: 0; }
 .actions :is(:hover, :focus-visible, [data-state="open"]) > [data-object]::before {
-  background: #7ef6ff;
-  box-shadow: 0 0 0 3px #15588e, 0 0 0 9px #69dfff7a, 0 0 28px 14px #69dfff65;
+  content: "";
+  position: absolute;
+  inset: -20%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #88f2ff38, #46caff51 36%, transparent 72%);
+  filter: drop-shadow(0 0 8px #37e2ff);
 }
+.tools, .tools span, .tools button { display: flex; align-items: center; gap: .4rem; }
+.tools { min-height: 2.75rem; justify-content: center; font-size: .8rem; gap: .18rem; color: hsl(var(--foreground) / .78); }
+.tools span { margin-right: 1rem; }
+.tools button:hover, .tools button[aria-pressed="true"] { background: hsl(var(--foreground) / .1); }
+.tools button:last-child { border: 1px solid hsl(var(--foreground) / .16); border-radius: 2rem; }
+@media(max-width: 445px) { .tools span { display: none; } }
 .actions :is(:hover, :focus-visible) > [data-object]::after {
   content: attr(data-label);
   position: absolute;
-  bottom: calc(50% + 1.1rem);
+  bottom: 96%;
   padding: .25rem .65rem;
   white-space: nowrap;
   border-radius: .5rem;
@@ -106,7 +117,7 @@
 }
 @media (max-width: 590px) {
   .actions { max-width: 23rem; grid-template-columns: repeat(2, 1fr); }
-  .actions [data-object]::before { width: .32rem; height: .32rem; box-shadow: 0 0 0 1px #233450a8, 0 0 0 3px #ffffff50; }
+
 }
 @media (scripting: none) {
   .stage, .actions > button, .heading p { display: none; }

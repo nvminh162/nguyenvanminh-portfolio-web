@@ -18,13 +18,34 @@ const accents = {
   christmas: ["#197855", "❄"],
 };
 
-export type Artwork = "window" | "calendar" | "art" | "monitor" | "laptop" | "book" | "logo" | "phone" | "keyboard";
+export type Artwork =
+  | "window"
+  | "calendar"
+  | "art"
+  | "monitor"
+  | "laptop"
+  | "book"
+  | "logo"
+  | "phone"
+  | "keyboard"
+  | "clock"
+  | "wood";
+const clock = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Ho_Chi_Minh", hour: "2-digit", minute: "2-digit" });
 
-export function artwork(kind: Artwork, dark: boolean, season: Decoration, date: number) {
-  const canvas = document.createElement("canvas");
-  canvas.width = 768;
-  canvas.height = 512;
+export function artwork(
+  kind: Artwork,
+  dark: boolean,
+  season: Decoration,
+  date: number,
+  seconds = 0,
+  canvas = document.createElement("canvas"),
+) {
+  if (canvas.width !== 384) {
+    canvas.width = 384;
+    canvas.height = 256;
+  }
   const c = canvas.getContext("2d")!;
+  c.setTransform(0.5, 0, 0, 0.5, 0, 0);
   const [accent, symbol] = accents[season];
   const rect = (x: number, y: number, w: number, h: number, color: string) => {
     c.fillStyle = color;
@@ -46,9 +67,22 @@ export function artwork(kind: Artwork, dark: boolean, season: Decoration, date: 
   if (kind === "window") {
     c.fillStyle = "#fff7cf";
     c.beginPath();
-    c.arc(555, 125, 57, 0, 2 * Math.PI);
+    c.arc(465, 116, 54, 0, 2 * Math.PI);
     c.fill();
-    if (dark) for (let i = 0; i < 55; i++) rect((i * 73) % 768, (i * i * 31) % 220, 3, 3, "#fff4d8");
+    if (dark)
+      for (let i = 0; i < 55; i++) {
+        const size = 4 + 2 * Math.sin(seconds * 2 + i);
+        rect((i * 73) % 768, (i * i * 31) % 220, size, size, "#fff4d8");
+      }
+    for (let i = 0; i < 4; i++) {
+      const x = ((i * 269 + 60 + seconds * (10 + 3 * i)) % 1060) - 140;
+      const y = 74 + i * 43;
+      c.fillStyle = dark ? "#ffd4ef2e" : "#ffffffa0";
+      c.beginPath();
+      c.ellipse(x, y, 116, 9, 0, 0, Math.PI * 2);
+      c.ellipse(x + 32, y - 7, 44, 18, 0, 0, Math.PI * 2);
+      c.fill();
+    }
     for (let row = 0; row < 2; row++) {
       for (let i = 0; i < 16; i++) {
         const x = i * 52 - row * 18,
@@ -62,6 +96,33 @@ export function artwork(kind: Artwork, dark: boolean, season: Decoration, date: 
         }
       }
     }
+    if (dark) {
+      c.strokeStyle = "#ccedff70";
+      c.lineWidth = 2;
+      c.beginPath();
+      for (let i = 0; i < 62; i++) {
+        const y = ((i * i * 197 + seconds * (420 + i * 4)) % 560) - 48;
+        const x = ((i * 337 + 80) % 848) - y * 0.14;
+        c.moveTo(x, y);
+        c.lineTo(x - 5, y + 34);
+      }
+      c.stroke();
+    }
+  } else if (kind === "wood") {
+    rect(0, 0, 768, 512, dark ? "#a45c43" : "#d8975f");
+    for (let i = 0; i < 140; i++) {
+      const y = i * 3.8;
+      c.strokeStyle = i % 3 ? "#5c28131a" : "#ffdfad42";
+      c.lineWidth = 1 + (i % 3);
+      c.beginPath();
+      c.moveTo(0, y);
+      c.bezierCurveTo(303, y + 19 * Math.sin(i * 0.2), 567, y - 21 * Math.sin(i * 0.1), 768, y);
+      c.stroke();
+    }
+  } else if (kind === "clock") {
+    rect(0, 0, 768, 512, "#0c1120");
+    c.scale(1, 2.2);
+    text(clock.format(new Date()), 384, 181, 204, "#ffb669");
   } else if (kind === "calendar") {
     const vn = new Date(date);
     rect(0, 0, 768, 512, "#fff8e7");
@@ -81,8 +142,16 @@ export function artwork(kind: Artwork, dark: boolean, season: Decoration, date: 
       rect(14, y, 12, 12, "#6a8ed3");
       rect(38, y, 60 + ((i * 27) % 36), 9, "#657696");
       const x = 176 + (i % 5) * 18;
+      const progress = ((seconds * 2.3 + 8) % 17) - i;
+      if (progress < 0) continue;
+      c.save();
+      c.beginPath();
+      c.rect(x, y, Math.min(1, progress) * 400, 18);
+      c.clip();
       rect(x, y, 100 + ((i * 49) % 151), 12, ["#ef83ca", "#6fe5e3", "#aff583", "#a28dfb"][i % 4]);
       rect(x + 115 + ((i * 49) % 151), y, 68 + ((i * 23) % 112), 12, "#ffd487");
+      c.restore();
+      if (progress < 1) rect(x + progress * 380, y, 7, 17, "white");
     }
     rect(605, 46, 163, 466, "#17233e");
     for (let i = 0; i < 28; i++) rect(624, 74 + i * 14, (i * 41) % 114, 6, "#598bcc");
@@ -96,13 +165,21 @@ export function artwork(kind: Artwork, dark: boolean, season: Decoration, date: 
           row * 128 + 8,
           row === 3 && k === 3 ? 312 : 56,
           112,
-          (k === 0 && row === 0) || k === 11 ? "#ff8863" : "#eee6d9",
+          "hsl(" + ((192 + k * 10 + row * 8 + seconds * 52) % 360) + " 96% " + (dark ? "71%" : "79%") + ")",
         );
       }
     }
   } else if (kind === "laptop") {
     rect(0, 0, 768, 512, "#111827");
-    text(">_", 370, 322, 206, "#61ebd5");
+    const lines = ["> npm run dev", "  compiling...", "  ready", "> git status", "  clean"];
+    for (let i = 0; i < lines.length; i++) {
+      const count = ((seconds * 12 + 32) % 80) - i * 14;
+      if (count >= 0) {
+        c.font = "bold 70px monospace";
+        c.fillStyle = i % 3 ? "#b7c7ef" : "#61ebd5";
+        c.fillText(lines[i].slice(0, count) + (count < 14 ? "_" : ""), 42, 95 + i * 86);
+      }
+    }
   } else if (kind === "book") {
     rect(0, 0, 768, 512, "#e06339");
     text("CV", 394, 348, 285, "#fff6d0");
