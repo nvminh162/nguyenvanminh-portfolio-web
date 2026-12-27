@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useInView } from "motion/react";
 import { type ReactNode, useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
@@ -13,6 +13,8 @@ type SectionHeaderProps = {
 
 export function SectionHeader({ id, title, desc, className }: SectionHeaderProps) {
   const headerRef = useRef<HTMLDivElement>(null);
+  // Observe the wrapper because the initial translation can fully clip the title.
+  const inView = useInView(headerRef, { once: true });
 
   useEffect(() => {
     const header = headerRef.current;
@@ -51,12 +53,11 @@ export function SectionHeader({ id, title, desc, className }: SectionHeaderProps
   }, [id]);
 
   return (
-    <div ref={headerRef} className={cn("sticky top-[70px] mb-96", className)}>
+    <div ref={headerRef} className={cn("sticky top-[70px] mb-96", !desc && "pb-2", className)}>
       <div className="overflow-hidden">
         <motion.h2
           initial={{ opacity: 0, y: 75 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          animate={inView ? { opacity: 1, y: 0 } : undefined}
           transition={{ duration: 0.5 }}
           className="text-center text-4xl font-bold text-foreground md:text-7xl"
         >

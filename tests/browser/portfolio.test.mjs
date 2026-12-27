@@ -59,6 +59,23 @@ test("all sections remain readable without JavaScript", async t => {
     getComputedStyle(card.parentElement.parentElement).overflowX), "auto");
 });
 
+test("section titles reveal and stay pinned below the navigation while scrolling", async t => {
+  const page = await open(t, "/#summary");
+  for (const id of ["summary", "skills", "projects", "resume"]) {
+    await page.evaluate(id => { location.hash = id; }, id);
+    await page.waitForFunction(id => {
+      const title = document.querySelector(`#${id} h2`);
+      const top = title.getBoundingClientRect().top;
+      return getComputedStyle(title).opacity === "1" && top > 70 && top < innerHeight;
+    }, id);
+    await page.evaluate(() => window.scrollBy({ top: 285, behavior: "instant" }));
+    await page.waitForFunction(id => {
+      const title = document.querySelector(`#${id} h2`);
+      return getComputedStyle(title).opacity === "1" && Math.abs(title.getBoundingClientRect().top - 70) < 1;
+    }, id);
+  }
+});
+
 test("the initial anchor survives the Projects pin and keyboard navigation", async t => {
   const page = await open(t, "/?ref=test&season=default#resume");
   await page.getByRole("button", { name: "Seasonal theme: Default" }).waitFor();
