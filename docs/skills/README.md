@@ -1,12 +1,12 @@
 # Skill Universe
 
-Open [Skills](http://127.0.0.1:3000/#skills) in the local preview. Eight planets orbit the NVM mark. Each ring represents one group of technologies.
+Open [Skills](http://127.0.0.1:3000/#skills) in the local preview. Ten planets orbit the NVM mark. Each ring represents one group of technologies.
 
 | Orbit | Technologies |
 | --- | --- |
 | Languages | Java, TypeScript |
 | Frontend | React, Next.js |
-| Backend | Spring Boot |
+| Backend | Spring Boot, FastAPI, NestJS |
 | Databases | PostgreSQL, MongoDB |
 | DevOps | Docker |
 

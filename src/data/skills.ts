@@ -34,7 +34,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       {
         label: "Backend Development",
         value:
-          "Spring Boot, Spring MVC, Spring Security, Spring Data JPA, WebSocket, Hibernate",
+          "Spring Boot, FastAPI, NestJS, Spring MVC, Spring Security, Spring Data JPA, WebSocket, Hibernate",
       },
       {
         label: "Databases",

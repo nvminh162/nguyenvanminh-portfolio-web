@@ -43,7 +43,7 @@
   pointer-events: none;
 }
 
-.system { inset: 2.9rem min(13%, 3.75rem); }
+.system { inset: 2.9rem min(10%, 3.75rem); }
 .orbit {
   border: 1px solid var(--orbit);
   border-radius: 50%;

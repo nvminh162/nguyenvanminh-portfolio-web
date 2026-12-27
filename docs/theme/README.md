@@ -41,6 +41,8 @@ Move the pointer across the link to tilt the mark and shift its reflection. A hi
 
 [Skill Universe](../skills/README.md) reuses the NVM outline in the centre of its orbits. The planets appear directly over the page background. Orbit lines, labels and project details follow the active colour mode.
 
+On narrow screens the orbits use 80% of the available width to keep the ten technology labels apart. The backend ring includes Spring Boot in green, FastAPI in teal and NestJS in red.
+
 ## Warp Speed Scroll
 
 The experimental [star field](../../src/components/effects/particles.tsx) drifts gently at rest. Faster scrolling stretches the stars into blue and violet trails. Light mode uses deeper colours and wider strokes for contrast against the pale background. Dark mode uses cyan and lavender with bright tips. Scroll up or use **Scroll to top** to reverse direction. Choose **Default** in the calendar to see the stars without event artwork.
