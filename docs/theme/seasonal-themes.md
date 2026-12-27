@@ -16,7 +16,7 @@ Seasonal behaviour lives in [src/components/seasonal/](../../src/components/seas
 ### Selector behaviour
 
 - The calendar icon opens a menu with **Auto**, **Default** and one entry per enabled theme. Both national holidays share one Vietnam entry. A radio indicator marks the selection. Use the arrow keys and Enter to select or Escape to close.
-- **Auto** follows the calendar. **Default** suppresses decorations even during an event. Selecting an event changes the decorations while keeping the actual date in Vietnam.
+- **Auto** follows the calendar. **Default** suppresses seasonal decorations even during an event. The [seasonal overlays](../../src/components/seasonal/seasonal-overlays.tsx) show the `#OpenToWork` bubble only when the resolved theme is `default`. Selecting an event hides it while keeping the actual date in Vietnam.
 - The choice lives only in page memory. The menu leaves the URL and browser storage untouched. A reload returns to **Auto**. The [section scroll handler](../../src/components/section-hash-sync.tsx) preserves unrelated query parameters.
 
 ### Removing the feature
@@ -154,7 +154,7 @@ For [Christmas](../../src/components/seasonal/christmas.tsx), [lights](../../src
 | `mid-autumn` | Jade rabbit ears | A full moon, clouds, lanterns and star lanterns against the existing sky. Place a jade rabbit beside the portrait. | 🌕 🐇 🥮 ⭐ 🏮 🍵 |
 | `halloween` | Witch hat | Passing bats, pumpkins, corner cobwebs and an orange and purple cursor glow. | 🎃 👻 🦇 💀 🕷️ 🧛 |
 | `christmas` | Santa hat | Snowflakes with varied size, speed and drift, header lights, stars on the home link around the NVM logo and gifts. | 🎄 🎁 🎅 ⛄ 🦌 ❄️ |
-| `default` | Original portrait | Existing background, logo and cursor. | ❤️ 😂 😮 😢 😡 🔥 |
+| `default` | Original portrait with a compact `#OpenToWork` speech bubble and green dot | Existing background, logo and cursor. | ❤️ 😂 😮 😢 😡 🔥 |
 
 ## Preview URLs
 
@@ -176,7 +176,7 @@ Direct links with `/?season=<theme-id>` open an enabled event once. The seasonal
 | `/?season=new-year#projects` | Open Projects with New Year reactions and retain the preview when returning to the hero |
 | `/?season=christmas` | Show Christmas with snow, gifts and header lights |
 | `/?season=unknown` | Fall back to Auto |
-| `/?season=default` | Show the original portfolio even during a holiday |
+| `/?season=default` | Show the `#OpenToWork` bubble without seasonal decorations, even during a holiday |
 
 Selecting **Auto** or reloading restores calendar selection. A preview never changes the theme for other visitors.
 

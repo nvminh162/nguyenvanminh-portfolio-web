@@ -157,8 +157,10 @@ test("the preview selector covers all events and a reload restores Auto", async 
   const page = await open(t, "/?season=default", true);
   const selector = page.getByRole("button", { name: /Seasonal theme/ });
   const portrait = page.locator("#portrait-frame");
+  const availability = portrait.getByText("#OpenToWork", { exact: true });
   const wish = portrait.locator('p[aria-live="polite"]');
   await page.getByRole("button", { name: "Seasonal theme: Default" }).waitFor();
+  await availability.waitFor();
   const select = async name => {
     await selector.click();
     await page.getByRole("menuitemradio", { name, exact: true }).click();
@@ -167,6 +169,7 @@ test("the preview selector covers all events and a reload restores Auto", async 
     await select(season.name);
     const greeting = season.id === "hung-kings" ? portrait.getByText(season.name, { exact: true }) : wish;
     await greeting.waitFor();
+    assert.equal(await availability.count(), 0);
     if (season.id === "hung-kings") assert.equal(await wish.count(), 0);
     if (season.id === "christmas") {
       const home = page.getByRole("link", { name: "Nguyen Van Minh home" });
@@ -179,6 +182,7 @@ test("the preview selector covers all events and a reload restores Auto", async 
     }
     await select("Default");
     await greeting.waitFor({ state: "detached" });
+    await availability.waitFor();
   }
   await select("Birthday");
   await page.reload({ waitUntil: "domcontentloaded" });

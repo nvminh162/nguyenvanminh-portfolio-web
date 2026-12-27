@@ -1,6 +1,8 @@
 import { useMediaQuery } from "@/hooks/use-media-query";
 import type { Season } from "./config";
 import dynamic from "next/dynamic";
+import { createPortal } from "react-dom";
+import styles from "./celebration.module.css";
 import { useSeasonalTheme } from "./use-seasonal-theme";
 
 const RadialMenu = dynamic(() => import("../radial-menu"), { ssr: false });
@@ -124,9 +126,15 @@ export default function SeasonalOverlays() {
   const hasMouse = useMediaQuery("(any-pointer: fine)");
   const { active, midnight } = useSeasonalTheme();
   const theme = active === "default" ? undefined : themes[active];
+  // Wait for the Vietnam calendar before showing availability on non-event days.
+  const portrait = midnight && !theme ? document.getElementById("portrait-frame") : null;
   return (
     <>
       {hasMouse && <RadialMenu items={theme?.reactions} />}
+      {portrait && createPortal(
+        <p className={`${styles.wish} ${styles.availability}`}>#OpenToWork</p>,
+        portrait
+      )}
       {theme && <theme.Effect midnight={midnight} />}
     </>
   );
