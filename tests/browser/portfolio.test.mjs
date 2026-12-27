@@ -167,7 +167,11 @@ test("the initial anchor survives the Projects pin and keyboard navigation", asy
   await page.setViewportSize({ width: 1920, height: 1200 });
   // Let the resize handler realign Skills before scrolling away from it.
   await page.waitForFunction(() => Math.abs(document.querySelector("#skills").getBoundingClientRect().top - 72) < 2);
-  await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+  await page.evaluate(() => {
+    window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" });
+    // Reproduce a resize delivered before the pending scroll event.
+    window.dispatchEvent(new Event("resize"));
+  });
   await page.waitForURL(/\?ref=test#contact$/);
 });
 

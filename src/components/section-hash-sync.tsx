@@ -42,6 +42,11 @@ export default function SectionHashSync() {
       // On tall screens the last section can never reach its usual threshold.
       const bottom = document.documentElement.scrollHeight - window.innerHeight;
       starts[starts.length - 1] = Math.min(starts[starts.length - 1], bottom - 1);
+      // A resize can arrive before the scroll event that left the requested section.
+      if (target && window.scrollY !== alignedY) {
+        const rect = target.getBoundingClientRect();
+        if (rect.bottom <= 0 || rect.top >= window.innerHeight) target = undefined;
+      }
       if (target) alignTarget();
       else syncHash();
     }

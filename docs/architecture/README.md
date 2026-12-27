@@ -6,6 +6,8 @@ The [root layout](../../src/app/layout.tsx) shares fonts, icons, providers, navi
 
 The [header links](../../src/components/header/config.ts) and home sections use the same eight IDs. Hero maps to the root URL. [My Workspace](../workspace/README.md) sits between Summary and Skills. [SectionHashSync](../../src/components/section-hash-sync.tsx) measures section starts when the layout changes. It keeps the requested anchor in view while the Projects pin changes the page height. Once visitors scroll away, it updates the active hash without adding a history entry or dropping other query parameters.
 
+If a resize and scroll arrive together, the hash handler checks whether the visitor has already scrolled past the requested section before realigning it. This preserves the new scroll position when the browser delivers the resize first.
+
 The [project track](../../src/components/sections/projects/index.tsx) uses a single GSAP pin. Its horizontal distance depends on the track and viewport widths. Keep the pin inside the Projects section so a layout change is observable. [SectionHeader](../../src/components/sections/section-header.tsx) clips following content while the heading is sticky. Put the heading first and the cards or viewer alongside it.
 
 ## Component boundaries
