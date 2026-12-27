@@ -27,11 +27,17 @@ The choice lasts while you navigate between sections. Refreshing the page restor
 | Feature | Behaviour | Source |
 | --- | --- | --- |
 | Colour scheme | Dark is the initial setting. The header button switches between light and dark. | [Provider](../../src/components/providers.tsx) · [Toggle](../../src/components/theme/funny-theme-toggle.tsx) · [Colours](../../src/app/globals.css) |
-| Header logo | The home link shows the logo for the resolved colour mode. On narrow phones the logo crops its transparent margins to leave room for the [music controls](../music/README.md). Christmas adds stars around the linked logo and lights along the header. | [Header](../../src/components/header/header.tsx) · [Christmas styles](../../src/components/seasonal/christmas.module.css) · [Assets](../../src/data/assets.ts) |
+| Header logo | The [interactive NVM logo](#interactive-nvm-logo) adapts to the colour mode and event. On narrow phones the home link keeps a 44 px touch target beside the [music controls](../music/README.md). | [Home logo](../../src/components/header/home-logo.tsx) · [Styles](../../src/components/header/home-logo.module.css) · [Outline](../../src/data/assets.ts) |
 | Portrait | Each event has its own [local portrait](../../public/assets/avatars/). Clothing and hats are part of the photo. If an event image fails, the original black polo portrait appears. Most events add a frame, a badge and a speech bubble. The bubble sits above the portrait on mobile and towards the upper right on wide screens. | [Hero](../../src/components/sections/hero.tsx) · [Shared decorations](../../src/components/seasonal/celebration.tsx) |
 | Background | Seasonal artwork stays behind the content as visitors scroll. The independent particle canvas uses half the particle count on narrow screens, pauses in hidden tabs and renders a static frame with reduced motion. Reduced motion keeps the scene static and disables falling decorations and interactive blooms. | [Event designs](seasonal-themes.md#event-designs) · [Particles](../../src/components/effects/particles.tsx) |
 | Pointer | The elastic cursor follows a fine pointer above 768 px when motion is enabled. Valentine’s Day adds a trail of hearts and Halloween adds a warm glow. Both effects skip touch input and reduced motion. | [Cursor](../../src/components/effects/elastic-cursor.tsx) · [Heart trail](../../src/components/seasonal/valentine.tsx) · [Halloween](../../src/components/seasonal/halloween.tsx) |
 | Reactions | Hold the right mouse button over an empty homepage area, drag towards an emoji and release for confetti and a shockwave. The gesture selects the nearest emoji direction. With reduced motion the page does not shake. The six [reaction choices](seasonal-themes.md#event-designs) follow the active event. | [Radial menu](../../src/components/radial-menu/index.tsx) · [Gesture hint](../../src/components/radial-menu/right-click-hint.tsx) |
+
+## Interactive NVM logo
+
+Select the NVM mark to return to the hero section. Its metallic finish is darker on light backgrounds and brighter on dark backgrounds. The [seasonal palette](seasonal-themes.md#logo-finishes) tints the same SVG outline in both modes.
+
+Move the pointer across the link to tilt the mark and shift its reflection. A highlight follows the outline once on hover or keyboard focus. The link stays in place, and the elastic cursor ring disappears over the mark. Touch input keeps the logo level. Reduced motion keeps the finish static.
 
 ## Warp Speed Scroll
 

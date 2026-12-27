@@ -2,7 +2,7 @@ import { useMediaQuery } from "@/hooks/use-media-query";
 import { portraitPath } from "@/data/assets";
 import { config } from "@/data/config";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Season } from "./config";
 import dynamic from "next/dynamic";
 import { createPortal } from "react-dom";
@@ -113,17 +113,17 @@ const christmasReactions = [
 ];
 
 const themes = {
-  "new-year": { Effect: NewYear, reactions: newYearReactions },
-  "birthday": { Effect: Birthday, reactions: birthdayReactions },
-  "lunar-new-year": { Effect: LunarNewYear, reactions: tetReactions },
-  "valentine": { Effect: Valentine, reactions: valentineReactions },
-  "womens-day": { Effect: WomensDay, reactions: womensDayReactions },
-  "april-fools": { Effect: AprilFools, reactions: aprilFoolsReactions },
-  "hung-kings": { Effect: HungKings, reactions: undefined },
-  "vietnam": { Effect: Vietnam, reactions: vietnamReactions },
-  "mid-autumn": { Effect: MidAutumn, reactions: midAutumnReactions },
-  "halloween": { Effect: Halloween, reactions: halloweenReactions },
-  "christmas": { Effect: Christmas, reactions: christmasReactions },
+  "new-year": { Effect: NewYear, reactions: newYearReactions, logoTint: "#f5b632" },
+  "birthday": { Effect: Birthday, reactions: birthdayReactions, logoTint: "#ad76fa" },
+  "lunar-new-year": { Effect: LunarNewYear, reactions: tetReactions, logoTint: "#ff9226" },
+  "valentine": { Effect: Valentine, reactions: valentineReactions, logoTint: "#f35176" },
+  "womens-day": { Effect: WomensDay, reactions: womensDayReactions, logoTint: "#d57ddd" },
+  "april-fools": { Effect: AprilFools, reactions: aprilFoolsReactions, logoTint: "#16bfd5" },
+  "hung-kings": { Effect: HungKings, reactions: undefined, logoTint: "#be844c" },
+  "vietnam": { Effect: Vietnam, reactions: vietnamReactions, logoTint: "#f0482e" },
+  "mid-autumn": { Effect: MidAutumn, reactions: midAutumnReactions, logoTint: "#22b8a0" },
+  "halloween": { Effect: Halloween, reactions: halloweenReactions, logoTint: "#fa6929" },
+  "christmas": { Effect: Christmas, reactions: christmasReactions, logoTint: "#54cafa" },
 } satisfies Record<Season["id"], unknown>;
 
 function Portrait({ season }: { season: Season["id"] | "default" }) {
@@ -145,6 +145,13 @@ export default function SeasonalOverlays() {
   const hasMouse = useMediaQuery("(any-pointer: fine)");
   const { active, midnight } = useSeasonalTheme();
   const theme = active === "default" ? undefined : themes[active];
+  useEffect(() => {
+    if (!theme) return;
+    const logo = document.getElementById("nvm-logo");
+    logo?.style.setProperty("--logo-tint", theme.logoTint);
+    return () => { logo?.style.removeProperty("--logo-tint"); };
+  }, [theme]);
+
   // Resolve the calendar and preview before requesting a single portrait.
   const image = midnight ? document.getElementById("portrait-image") : null;
   const portrait = image?.parentElement;

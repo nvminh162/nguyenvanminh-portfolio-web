@@ -1,0 +1,93 @@
+.home {
+  --logo-tint: #89a6c7;
+  --shine: color-mix(in srgb, var(--logo-tint) 75%, #111827);
+  --face: color-mix(in srgb, var(--logo-tint) 42%, #081124);
+  --shade: #081124;
+  display: grid;
+  place-items: center;
+  width: 5rem;
+  height: 2.75rem;
+  border-radius: .5rem;
+}
+
+:global(.dark) .home {
+  --shine: white;
+  --face: color-mix(in srgb, var(--logo-tint) 48%, white);
+  --shade: color-mix(in srgb, var(--logo-tint) 80%, #536680);
+}
+
+.home svg {
+  /* Render at double size to keep the thin strokes sharp during 3D rotation. */
+  position: absolute;
+  pointer-events: none;
+  width: 5rem;
+  max-width: none;
+  transform: scale(.5);
+  overflow: visible;
+  filter: drop-shadow(0 4px 6px #03071224);
+}
+
+.edge {
+  fill: color-mix(in srgb, var(--logo-tint) 45%, #0c142c);
+  transform: translateY(4px);
+}
+
+.reflection {
+  opacity: 0;
+  fill: white;
+}
+
+.trace {
+  fill: none;
+  stroke: var(--shine);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  stroke-dasharray: 9 91;
+  opacity: 0;
+}
+
+@media (max-width: 375px) {
+  .home { width: 2.75rem; }
+}
+
+@media (min-width: 768px) {
+  .home { width: 6rem; height: 3.25rem; }
+  .home svg { width: 6rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home svg, .edge, .reflection {
+    transition: transform 180ms ease-out, filter 240ms, opacity 180ms;
+  }
+
+  .home:is(:hover, :focus-visible) .trace {
+    animation: glint 1.2s ease-in-out;
+  }
+
+  .home:active svg { transform: scale(.47); }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  /* The cursor's inversion ring would cover the entire mark. */
+  :global(body):has(.home:hover) :global(#jelly-id) { opacity: 0; }
+
+  .home:hover svg {
+    transform: perspective(150px) rotateX(calc(var(--y, 0) * -15deg)) rotateY(calc(var(--x, 0) * 21deg)) scale(.57);
+    filter: drop-shadow(0 0 10px color-mix(in srgb, var(--logo-tint) 55%, transparent));
+  }
+
+  .home:hover .edge {
+    transform: translate(calc(var(--x, 0) * -6px), calc(5px - var(--y, 0) * 4px));
+  }
+
+  .home:hover .reflection {
+    opacity: .7;
+    transform: translateX(calc(var(--x, 0) * 50%));
+  }
+}
+
+@keyframes glint {
+  0% { stroke-dashoffset: 9; opacity: 0; }
+  15%, 80% { opacity: 1; }
+  100% { stroke-dashoffset: -91; opacity: 0; }
+}

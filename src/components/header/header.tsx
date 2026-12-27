@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import Link from "next/link";
+import HomeLogo from "./home-logo";
 import styles from "./style.module.scss";
 import { opacity, background } from "./anim";
 import Nav from "./nav";
@@ -11,26 +11,20 @@ import { cn } from "@/lib/utils";
 import FunnyThemeToggle from "../theme/funny-theme-toggle";
 import { Button } from "../ui/button";
 import { config } from "@/data/config";
-import { logoAssets } from "@/data/assets";
 import { GitHubFollowersButton } from "../ui/shadcn-io/github-followers-button";
-import Image from "next/image";
-import { useTheme } from "next-themes";
 import SeasonalSelector from "../seasonal/seasonal-selector";
 import { usePathname } from "next/navigation";
 
 const Header = () => {
   const [isActive, setIsActive] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
-  const { resolvedTheme } = useTheme();
   const isHome = usePathname() === "/";
-  const HomeLink = isHome ? "a" : Link;
   const [mounted, setMounted] = useState(false);
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => setMounted(true));
     return () => window.cancelAnimationFrame(frame);
   }, []);
 
-  const logoSrc = mounted && resolvedTheme === "light" ? logoAssets.light : logoAssets.dark;
   return (
     <motion.header
       onKeyDown={(event) => {
@@ -60,16 +54,7 @@ const Header = () => {
       }}
     >
       <div className={cn(styles.bar, "gap-0.5 min-[400px]:gap-1 md:gap-2")}>
-        <HomeLink onClick={() => setIsActive(false)} href={isHome ? "#hero" : "/"} className="flex items-center justify-center">
-          <Image
-            src={logoSrc}
-            alt="Nguyen Van Minh home"
-            width={180}
-            height={180}
-            className="h-11 w-auto max-[375px]:w-11 max-[375px]:object-cover md:h-[3.25rem]"
-            loading="eager"
-          />
-        </HomeLink>
+        <HomeLogo isHome={isHome} onClick={() => setIsActive(false)} />
 
         <BackgroundMusic />
         {isHome && <SeasonalSelector />}

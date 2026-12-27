@@ -86,6 +86,19 @@ Store square 1024 × 1024 WebP portraits in [public/assets/avatars](../../public
 
 Clothing and headwear are part of each photo. Frames, badges and speech bubbles sit around the portrait and leave the face visible. On small screens the fish and rabbit sit higher along the edge of the frame to clear the badge. Themes without a cursor effect keep the existing cursor.
 
+### Logo finishes
+
+The [event registry](../../src/components/seasonal/seasonal-overlays.tsx) applies each event’s `logoTint` to the [NVM home link](../../src/components/header/home-logo.tsx) through `--logo-tint`. Auto and manual previews use the same colours. Returning to Default restores the steel finish. The [logo styles](../../src/components/header/home-logo.module.css) control the lighting and motion independently of the calendar.
+
+| Event | Finish | Event | Finish |
+| --- | --- | --- | --- |
+| New Year | Gold | Birthday | Amethyst |
+| Lunar New Year | Amber | Valentine’s Day | Rose |
+| Women’s Day | Lilac | April Fools’ Day | Turquoise |
+| Hung Kings Festival | Bronze | Vietnam | Vermilion |
+| Mid-Autumn Festival | Jade | Halloween | Copper orange |
+| Christmas | Ice blue with gold stars | Default | Steel |
+
 ### New Year
 
 A gold frame surrounds the New Year portrait of Minh in a navy suit. A speech bubble displays one of eight [English wishes](../../src/components/seasonal/new-year.tsx), chosen at random when New Year opens. The wish stays the same while scrolling, switching colour modes or counting down. Reloading the page or reactivating the event draws again and can repeat a wish.
@@ -142,7 +155,7 @@ The [Halloween](../../src/components/seasonal/halloween.tsx) portrait features a
 
 ### Christmas
 
-For [Christmas](../../src/components/seasonal/christmas.tsx), [lights](../../src/components/seasonal/lights.svg) hang below the header and [stars](../../src/components/seasonal/logo-stars.svg) surround the original logo in both colour modes. Minh wears a red Santa coat and hat. Snowflakes of different sizes drift at different speeds above evergreen trees and presents. Mobile screens show half as many flakes. Reduced motion stops snowfall and keeps the lights steady.
+For [Christmas](../../src/components/seasonal/christmas.tsx), [lights](../../src/components/seasonal/lights.svg) hang below the header and [stars](../../src/components/seasonal/logo-stars.svg) surround the ice-blue logo in both colour modes. Minh wears a red Santa coat and hat. Snowflakes of different sizes drift at different speeds above evergreen trees and presents. Mobile screens show half as many flakes. Reduced motion stops snowfall and keeps the lights steady.
 
 ### Event designs
 

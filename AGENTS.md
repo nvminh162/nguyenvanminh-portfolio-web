@@ -10,6 +10,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - Reuse the components in `src/components/` and the data in `src/data/`. Preserve existing section anchors, navigation and interactions unless the requested change affects them.
 - Keep each feature's documentation in `docs/<feature>/` with a `README.md` as its entry point. Add or update its link in [the feature index](docs/README.md) when creating, moving or renaming a guide.
 - Check UI changes on desktop and mobile in both light and dark mode. Run ESLint on changed source files and `npm run build` for application changes.
+- Develop each new feature on its own local branch and run a local preview for the owner. Keep the branch until the owner approves the feature. After approval, merge into `master`, push `master`, verify the remote commit and delete the merged feature branch.
 
 ## Required theme documentation
 

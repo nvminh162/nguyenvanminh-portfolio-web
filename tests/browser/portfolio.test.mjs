@@ -68,6 +68,24 @@ test("all sections remain readable without JavaScript", async t => {
     getComputedStyle(card.parentElement.parentElement).overflowX), "auto");
 });
 
+test("the home logo tilts without shifting its link and respects reduced motion", async t => {
+  const page = await open(t, "/?season=default");
+  const home = page.getByRole("link", { name: "Nguyen Van Minh home" });
+  await page.waitForFunction(() => document.querySelector("header").getBoundingClientRect().top === 0);
+  const bounds = await home.boundingBox();
+  const mark = home.locator("svg");
+  const transform = () => mark.evaluate(svg => getComputedStyle(svg).transform);
+  const rest = await transform();
+  await home.hover({ position: { x: 70, y: 15 } });
+  await page.waitForFunction(() => getComputedStyle(document.querySelector("#nvm-logo svg")).transform.startsWith("matrix3d"));
+  assert.deepEqual(await home.boundingBox(), bounds);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  assert.equal(await transform(), rest);
+  await page.evaluate(() => window.scrollTo({ top: 900, behavior: "instant" }));
+  await home.press("Enter");
+  await page.waitForFunction(() => window.scrollY === 0);
+});
+
 test("music is opt-in, loops and resets to 50% on reload", async t => {
   const page = await open(t, "/?season=default", true);
   await page.setViewportSize({ width: 320, height: 740 });
@@ -186,8 +204,11 @@ test("the preview selector covers all events and a reload restores Auto", async 
   const portrait = page.locator("#portrait-frame");
   const availability = portrait.getByText("#OpenToWork", { exact: true });
   const wish = portrait.locator('p[aria-live="polite"]');
+  const home = page.getByRole("link", { name: "Nguyen Van Minh home" });
+  const tint = () => home.evaluate(link => getComputedStyle(link).getPropertyValue("--logo-tint"));
   await page.getByRole("button", { name: "Seasonal theme: Default" }).waitFor();
   await availability.waitFor();
+  const defaultTint = await tint();
   const select = async name => {
     await selector.click();
     await page.getByRole("menuitemradio", { name, exact: true }).click();
@@ -197,10 +218,10 @@ test("the preview selector covers all events and a reload restores Auto", async 
     await checkPortrait(page, season.id);
     const greeting = season.id === "hung-kings" ? portrait.getByText(season.name, { exact: true }) : wish;
     await greeting.waitFor();
+    assert.notEqual(await tint(), defaultTint);
     assert.equal(await availability.count(), 0);
     if (season.id === "hung-kings") assert.equal(await wish.count(), 0);
     if (season.id === "christmas") {
-      const home = page.getByRole("link", { name: "Nguyen Van Minh home" });
       assert.notEqual(await home.evaluate(link => getComputedStyle(link, "::after").backgroundImage), "none");
     }
     assert.equal(await selector.getAttribute("title"), "Seasonal theme: " + season.name);
@@ -212,6 +233,7 @@ test("the preview selector covers all events and a reload restores Auto", async 
     await checkPortrait(page, "default");
     await greeting.waitFor({ state: "detached" });
     await availability.waitFor();
+    assert.equal(await tint(), defaultTint);
   }
   await page.route("**/assets/avatars/birthday.webp", route => route.abort());
   await select("Birthday");

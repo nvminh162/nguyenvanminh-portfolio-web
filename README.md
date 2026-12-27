@@ -51,7 +51,7 @@ To send messages, copy [.env.example](.env.example) to `.env.local`, fill in the
 
 The [feature guides](docs/README.md) describe how the site works and link to the implementation.
 
-- **Navigation.** The header links to seven homepage sections. Scrolling updates the URL hash so visitors can share a section directly.
+- **Navigation.** The header links to seven homepage sections. The [interactive NVM logo](docs/theme/README.md#interactive-nvm-logo) returns to the top. Scrolling updates the URL hash so visitors can share a section directly.
 - **Music.** Select the header speaker to play [Hello Vietnam](docs/music/README.md) and open the volume and playback controls. Music starts off with the volume set to 50%.
 - **Motion.** Lenis handles smooth scrolling and GSAP ScrollTrigger drives the horizontal project gallery. The experimental [Warp Speed Scroll](docs/theme/README.md#warp-speed-scroll) background stretches stars into trails as the page moves.
 - **Reactions.** Hold the right mouse button over an empty area, drag to an emoji and release for confetti, sound and a shockwave.
@@ -85,7 +85,7 @@ The site uses the Next.js App Router, React, TypeScript, Tailwind CSS, scoped CS
 | Skills and tools | [skills.ts](src/data/skills.ts) |
 | Project cards | [projects.ts](src/data/projects.ts) and [cover images](public/assets/projects/) |
 | Contact links | [contact.tsx](src/data/contact.tsx) |
-| Logos and CV filename | [assets.ts](src/data/assets.ts) |
+| NVM outline, portrait paths and CV filename | [assets.ts](src/data/assets.ts) |
 
 ## Project Showcase
 
