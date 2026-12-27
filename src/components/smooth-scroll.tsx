@@ -1,41 +1,20 @@
 "use client";
 
-import React, { useEffect } from "react";
-import { ReactLenis, useLenis } from "@/lib/lenis";
+import type { ReactNode } from "react";
+import { useMediaQuery } from "@/hooks/use-media-query";
+import { ReactLenis } from "lenis/react";
 
-interface LenisProps {
-  children: React.ReactNode;
-  isInsideModal?: boolean;
-}
-
-function SmoothScroll({ children, isInsideModal = false }: LenisProps) {
-  const lenis = useLenis(({ scroll }) => {
-    // called every scroll
-  });
-
-  useEffect(() => {
-    document.addEventListener("DOMContentLoaded", () => {
-      lenis?.stop();
-      lenis?.start();
-    });
-  }, []);
-
+export default function SmoothScroll({ children }: { children: ReactNode }) {
+  const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   return (
     <ReactLenis
       root
       options={{
         duration: 2,
-        prevent: (node) => {
-          if (isInsideModal) return true;
-          if (node.classList.contains("modall")) return true;
-          if (node.closest("[data-lenis-prevent]") !== null) return true;
-          return false;
-        },
+        smoothWheel: !reducedMotion,
       }}
     >
       {children}
     </ReactLenis>
   );
 }
-
-export default SmoothScroll;

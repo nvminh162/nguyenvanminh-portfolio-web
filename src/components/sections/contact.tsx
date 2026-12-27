@@ -1,4 +1,3 @@
-"use client";
 
 import React from "react";
 import { config } from "@/data/config";
@@ -25,7 +24,7 @@ const ContactBtn = ({ href, icon, label, background, textColor }: Omit<ContactLi
   >
     <Image
       src={icon}
-      alt={label}
+      alt=""
       width={16}
       height={16}
       style={{ width: "16px", height: "auto" }}

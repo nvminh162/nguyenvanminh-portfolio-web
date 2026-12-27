@@ -1,48 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { z } from "zod";
 import { renderContactEmail } from "./email-templates";
-
-// ---------------------------------------------------------------------------
-// In-memory rate limiter: max 3 submissions / IP / hour
-// ---------------------------------------------------------------------------
-const store = new Map<string, number[]>();
-const WINDOW_MS = 60 * 60 * 1000;
-const MAX_REQUESTS = 3;
-
-function isRateLimited(ip: string): boolean {
-  const now = Date.now();
-  const hits = (store.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
-  if (hits.length >= MAX_REQUESTS) return true;
-  store.set(ip, [...hits, now]);
-  return false;
-}
-
-// ---------------------------------------------------------------------------
-// Spam keyword filter
-// ---------------------------------------------------------------------------
-const SPAM_PATTERNS = [
-  /\bviagra\b/i,
-  /\bcasino\b/i,
-  /\blottery\b/i,
-  /\bfree\s+money\b/i,
-  /\bclick\s+here\b/i,
-  /\bbitcoin\b/i,
-  /\bcrypto\s+investment\b/i,
-  /https?:\/\//i,
-];
-
-function isSpam(text: string): boolean {
-  return SPAM_PATTERNS.some((re) => re.test(text));
-}
-
-const contactBody = z.object({
-  fullName: z.string().trim().default(""),
-  email: z.string().trim().default(""),
-  message: z.string().trim().default(""),
-  _hp: z.string().optional(),
-});
-
-const emailAddress = z.email();
+import { isRateLimited, validateContact } from "./request-policy";
 
 type ResendEmail = {
   from: string;
@@ -69,64 +27,18 @@ async function sendEmail(apiKey: string, email: ResendEmail) {
   }
 }
 
-// ---------------------------------------------------------------------------
-// POST /api/contact
-// ---------------------------------------------------------------------------
 export async function POST(req: NextRequest) {
-  // Rate limit
+  const result = validateContact(await req.json().catch(() => null));
+  if (result.ignore) return NextResponse.json({ success: true });
+  if (!result.data) return NextResponse.json({ error: result.error }, { status: 400 });
+  const { fullName, email, message } = result.data;
+
   const ip =
-    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   if (isRateLimited(ip)) {
     return NextResponse.json(
       { error: "Too many requests. Please try again in an hour." },
       { status: 429 },
-    );
-  }
-
-  // Parse body
-  const body = contactBody.safeParse(await req.json().catch(() => null));
-  if (!body.success) {
-    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
-  }
-
-  const { fullName, email, message, _hp } = body.data;
-
-  // Honeypot: bots fill the hidden _hp field
-  if (_hp) {
-    return NextResponse.json({ success: true }); // silent reject
-  }
-
-  // Validation
-  if (!fullName || !email || !message) {
-    return NextResponse.json(
-      { error: "All fields are required." },
-      { status: 400 },
-    );
-  }
-  if (!emailAddress.safeParse(email).success) {
-    return NextResponse.json(
-      { error: "Invalid email address." },
-      { status: 400 },
-    );
-  }
-  if (message.length < 10) {
-    return NextResponse.json(
-      { error: "Message is too short (min 10 characters)." },
-      { status: 400 },
-    );
-  }
-  if (message.length > 3000) {
-    return NextResponse.json(
-      { error: "Message is too long (max 3000 characters)." },
-      { status: 400 },
-    );
-  }
-
-  // Spam check
-  if (isSpam(`${fullName} ${message}`)) {
-    return NextResponse.json(
-      { error: "Message was flagged as spam." },
-      { status: 400 },
     );
   }
 
@@ -161,6 +73,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  // Confirmation is best effort. An inbox delivery must not be retried just because it failed.
   try {
     await sendEmail(apiKey, {
       from: `Nguyen Van Minh <${fromEmail}>`,

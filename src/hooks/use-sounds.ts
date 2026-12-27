@@ -1,193 +1,65 @@
 import { useCallback, useEffect, useRef } from "react";
 
-export const useSounds = () => {
-  const audioContextRef = useRef<AudioContext | null>(null);
-  const pressBufferRef = useRef<AudioBuffer | null>(null);
-  const releaseBufferRef = useRef<AudioBuffer | null>(null);
+export function useSounds() {
+  const context = useRef<AudioContext | null>(null);
+  const boom = useRef<Promise<AudioBuffer | null> | null>(null);
+  const charge = useRef<{ oscillator: OscillatorNode; gain: GainNode } | null>(null);
 
-  useEffect(() => {
-    const loadSound = async () => {
-      try {
-        const AudioContext = window.AudioContext || (window as any).webkitAudioContext;
-        if (!AudioContext) return;
-
-        const ctx = new AudioContext();
-        audioContextRef.current = ctx;
-
-        const loadBuffer = async (url: string): Promise<AudioBuffer | null> => {
-          try {
-            const res = await fetch(url);
-            if (!res.ok) return null;
-            const arrayBuffer = await res.arrayBuffer();
-            return await ctx.decodeAudioData(arrayBuffer);
-          } catch {
-            return null;
-          }
-        };
-
-        pressBufferRef.current = await loadBuffer('/assets/keycap-sounds/press.mp3');
-        releaseBufferRef.current = await loadBuffer('/assets/keycap-sounds/release.mp3');
-        confettiBufferRef.current = await loadBuffer('/assets/sounds/vine-boom.mp3');
-      } catch {
-        // Sound system unavailable — non-critical, fail silently
-      }
-    };
-
-    loadSound();
-
-    return () => {
-      audioContextRef.current?.close();
-    };
+  useEffect(() => () => {
+    void context.current?.close();
+    context.current = null;
+    boom.current = null;
+    charge.current = null;
   }, []);
-
-  const getContext = useCallback(() => {
-    if (audioContextRef.current?.state === 'suspended') {
-      audioContextRef.current.resume().catch(() => { });
-    }
-    return audioContextRef.current;
-  }, []);
-
-  const playTone = useCallback((startFreq: number, endFreq: number, duration: number, vol: number) => {
-    try {
-      const ctx = getContext();
-      if (!ctx) return;
-      const oscillator = ctx.createOscillator();
-      const gainNode = ctx.createGain();
-
-      oscillator.type = "sine";
-      const startTime = ctx.currentTime;
-
-      oscillator.frequency.setValueAtTime(startFreq, startTime);
-      oscillator.frequency.exponentialRampToValueAtTime(endFreq, startTime + duration);
-
-      gainNode.gain.setValueAtTime(0, startTime);
-      gainNode.gain.linearRampToValueAtTime(vol, startTime + 0.01);
-      gainNode.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
-
-      oscillator.connect(gainNode);
-      gainNode.connect(ctx.destination);
-
-      oscillator.start(startTime);
-      oscillator.stop(startTime + duration);
-    } catch (error) {
-      console.error("Failed to play notification sound", error);
-    }
-  }, [getContext]);
-
-  const playSoundBuffer = useCallback((buffer: AudioBuffer | null, baseDetune = 0) => {
-    try {
-      const ctx = getContext();
-      if (!ctx || !buffer) return;
-
-      const source = ctx.createBufferSource();
-      source.buffer = buffer;
-
-      // Add slight variation
-      source.detune.value = baseDetune + (Math.random() * 200) - 100;
-
-      const gainNode = ctx.createGain();
-      gainNode.gain.value = 0.4;
-
-      source.connect(gainNode);
-      gainNode.connect(ctx.destination);
-
-      source.start(0);
-    } catch (err) {
-      console.error(err);
-    }
-  }, [getContext]);
-
-  const playPressSound = useCallback(() => {
-    playSoundBuffer(pressBufferRef.current);
-  }, [playSoundBuffer]);
-
-  const playReleaseSound = useCallback(() => {
-    playSoundBuffer(releaseBufferRef.current);
-  }, [playSoundBuffer]);
-
-  // Send: Clear, slightly higher pitch, quick
-  const playSendSound = useCallback(() => {
-    playTone(600, 300, 0.25, 0.08);
-  }, [playTone]);
-
-  // Receive: Lower pitch, bubble-like, slightly longer
-  const playReceiveSound = useCallback(() => {
-    playTone(800, 400, 0.35, 0.1);
-  }, [playTone]);
-
-  const confettiBufferRef = useRef<AudioBuffer | null>(null);
-
-  const playConfettiSound = useCallback((intensity: number = 0.5) => {
-    try {
-      const ctx = getContext();
-      const buffer = confettiBufferRef.current;
-      if (!ctx || !buffer) return;
-
-      const source = ctx.createBufferSource();
-      source.buffer = buffer;
-      // Lower intensity = higher pitch (lighter pop), higher = deeper boom
-      source.playbackRate.value = 1.2 - intensity * 0.4;
-      source.detune.value = (Math.random() * 100) - 50;
-
-      const gainNode = ctx.createGain();
-      gainNode.gain.value = 0.15 + intensity * 0.5;
-
-      source.connect(gainNode);
-      gainNode.connect(ctx.destination);
-      source.start(0);
-    } catch (err) {
-      console.error(err);
-    }
-  }, [getContext]);
-
-  // Charge tone — continuous oscillator whose pitch tracks intensity
-  const chargeOscRef = useRef<OscillatorNode | null>(null);
-  const chargeGainRef = useRef<GainNode | null>(null);
 
   const startChargeTone = useCallback(() => {
+    if (charge.current || !window.AudioContext) return;
     try {
-      const ctx = getContext();
-      if (!ctx || chargeOscRef.current) return;
+      const ctx = context.current ??= new AudioContext();
+      if (ctx.state === "suspended") void ctx.resume().catch(() => {});
+      // Decode once, on the first gesture. The visual reaction also works offline.
+      boom.current ??= fetch("/assets/sounds/vine-boom.mp3")
+        .then(async response => response.ok ? ctx.decodeAudioData(await response.arrayBuffer()) : null)
+        .catch(() => null);
 
-      const osc = ctx.createOscillator();
-      osc.type = 'sine';
-      osc.frequency.value = 200;
-
+      const oscillator = ctx.createOscillator();
+      oscillator.frequency.value = 200;
       const gain = ctx.createGain();
       gain.gain.value = 0;
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-
-      chargeOscRef.current = osc;
-      chargeGainRef.current = gain;
-    } catch (err) {
-      console.error(err);
+      oscillator.connect(gain).connect(ctx.destination);
+      oscillator.start();
+      charge.current = { oscillator, gain };
+    } catch (error) {
+      console.error("Could not start reaction audio", error);
     }
-  }, [getContext]);
+  }, []);
 
   const updateChargeTone = useCallback((intensity: number) => {
-    const osc = chargeOscRef.current;
-    const gain = chargeGainRef.current;
-    if (!osc || !gain) return;
-    // Pitch rises from 200Hz to 800Hz
-    osc.frequency.value = 200 + intensity * 600;
-    // Volume fades in gently
+    if (!charge.current) return;
+    const { oscillator, gain } = charge.current;
+    oscillator.frequency.value = 200 + intensity * 600;
     gain.gain.value = intensity * 0.06;
   }, []);
 
   const stopChargeTone = useCallback(() => {
-    try {
-      chargeOscRef.current?.stop();
-    } catch { /* already stopped */ }
-    chargeOscRef.current = null;
-    chargeGainRef.current = null;
+    charge.current?.oscillator.stop();
+    charge.current = null;
   }, []);
 
-  return {
-    playSendSound, playReceiveSound, playPressSound, playReleaseSound,
-    playConfettiSound,
-    startChargeTone, updateChargeTone, stopChargeTone,
-  };
-};
+  const playConfettiSound = useCallback(async (intensity: number) => {
+    const ctx = context.current;
+    const buffer = await boom.current;
+    if (!ctx || !buffer || ctx !== context.current || document.hidden) return;
+
+    const source = ctx.createBufferSource();
+    source.buffer = buffer;
+    source.playbackRate.value = 1.2 - intensity * 0.4;
+    source.detune.value = Math.random() * 100 - 50;
+    const gain = ctx.createGain();
+    gain.gain.value = 0.15 + intensity * 0.5;
+    source.connect(gain).connect(ctx.destination);
+    source.start();
+  }, []);
+
+  return { playConfettiSound, startChargeTone, updateChargeTone, stopChargeTone };
+}

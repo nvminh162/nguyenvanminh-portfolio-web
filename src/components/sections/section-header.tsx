@@ -1,62 +1,73 @@
-import { cn } from "@/lib/utils";
-import { BoxReveal } from "../reveal-animations";
-import { ReactNode, useEffect, useRef } from "react";
+"use client";
 
-export const SectionHeader = ({
-  id,
-  title,
-  desc,
-  className,
-}: {
+import { motion } from "motion/react";
+import { type ReactNode, useEffect, useRef } from "react";
+import { cn } from "@/lib/utils";
+
+type SectionHeaderProps = {
   id: string;
-  title: string | ReactNode;
+  title: ReactNode;
   desc?: string;
   className?: string;
-}) => {
+};
+
+export function SectionHeader({ id, title, desc, className }: SectionHeaderProps) {
   const headerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const header = headerRef.current;
     if (!header || !["summary", "skills", "resume"].includes(id)) return;
 
-    // Clip the scrolling cards and PDF, leaving the star field visible behind the title.
-    const content = header.parentElement!.querySelectorAll<HTMLElement>(":scope > div ~ div");
+    // Clip only the following content so the stars stay visible through the sticky title.
+    const content = Array.from(header.parentElement!.querySelectorAll<HTMLElement>(":scope > div ~ div"));
     const update = () => {
       const bottom = header.getBoundingClientRect().bottom;
-      content.forEach((element) => {
-        const overlap = bottom - element.getBoundingClientRect().top;
-        element.style.clipPath = overlap > 0 ? `inset(${overlap}px -1rem -1rem)` : "";
+      const overlaps = content.map(element => bottom - element.getBoundingClientRect().top);
+      content.forEach((element, index) => {
+        const clip = overlaps[index] > 0 ? `inset(${overlaps[index]}px -1rem -1rem)` : "";
+        if (element.style.clipPath !== clip) element.style.clipPath = clip;
       });
     };
 
-    update();
-    window.addEventListener("scroll", update);
-    window.addEventListener("resize", update);
-    return () => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        update();
+        window.addEventListener("scroll", update, { passive: true });
+        window.addEventListener("resize", update);
+      } else {
+        stop();
+      }
+    });
+    function stop() {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
-      content.forEach((element) => { element.style.clipPath = ""; });
+    }
+    observer.observe(header);
+    return () => {
+      observer.disconnect();
+      stop();
+      content.forEach(element => { element.style.clipPath = ""; });
     };
   }, [id]);
 
   return (
-    <div
-      ref={headerRef}
-      className={cn("sticky top-[70px] mb-96", className)}
-    >
-      <BoxReveal width="100%">
-        <h2
-          className={cn(
-            "text-4xl text-center md:text-7xl font-bold",
-            "text-foreground"
-          )}
+    <div ref={headerRef} className={cn("sticky top-[70px] mb-96", className)}>
+      <div className="overflow-hidden">
+        <motion.h2
+          initial={{ opacity: 0, y: 75 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="text-center text-4xl font-bold text-foreground md:text-7xl"
         >
           {title}
-        </h2>
-      </BoxReveal>
-      <p className="mx-auto pt-2 line-clamp-4 max-w-3xl font-normal text-base text-center text-muted-foreground">
-        {desc}
-      </p>
+        </motion.h2>
+      </div>
+      {desc && (
+        <p className="mx-auto line-clamp-4 max-w-3xl pt-2 text-center text-base font-normal text-muted-foreground">
+          {desc}
+        </p>
+      )}
     </div>
   );
-};
+}

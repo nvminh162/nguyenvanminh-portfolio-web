@@ -1,7 +1,9 @@
+import { useMediaQuery } from "@/hooks/use-media-query";
+import type { Season } from "./config";
 import dynamic from "next/dynamic";
-import RadialMenu from "../radial-menu";
 import { useSeasonalTheme } from "./use-seasonal-theme";
 
+const RadialMenu = dynamic(() => import("../radial-menu"), { ssr: false });
 const NewYear = dynamic(() => import("./new-year"), { ssr: false });
 const Birthday = dynamic(() => import("./birthday"), { ssr: false });
 const LunarNewYear = dynamic(() => import("./lunar-new-year"), { ssr: false });
@@ -104,26 +106,27 @@ const christmasReactions = [
   { id: "reindeer", emoji: "🦌", label: "Reindeer", color: "#a16207" },
 ];
 
-const themes = [
-  { id: "new-year", Effect: NewYear, reactions: newYearReactions },
-  { id: "birthday", Effect: Birthday, reactions: birthdayReactions },
-  { id: "lunar-new-year", Effect: LunarNewYear, reactions: tetReactions },
-  { id: "valentine", Effect: Valentine, reactions: valentineReactions },
-  { id: "womens-day", Effect: WomensDay, reactions: womensDayReactions },
-  { id: "april-fools", Effect: AprilFools, reactions: aprilFoolsReactions },
-  { id: "hung-kings", Effect: HungKings, reactions: undefined },
-  { id: "vietnam", Effect: Vietnam, reactions: vietnamReactions },
-  { id: "mid-autumn", Effect: MidAutumn, reactions: midAutumnReactions },
-  { id: "halloween", Effect: Halloween, reactions: halloweenReactions },
-  { id: "christmas", Effect: Christmas, reactions: christmasReactions },
-];
+const themes = {
+  "new-year": { Effect: NewYear, reactions: newYearReactions },
+  "birthday": { Effect: Birthday, reactions: birthdayReactions },
+  "lunar-new-year": { Effect: LunarNewYear, reactions: tetReactions },
+  "valentine": { Effect: Valentine, reactions: valentineReactions },
+  "womens-day": { Effect: WomensDay, reactions: womensDayReactions },
+  "april-fools": { Effect: AprilFools, reactions: aprilFoolsReactions },
+  "hung-kings": { Effect: HungKings, reactions: undefined },
+  "vietnam": { Effect: Vietnam, reactions: vietnamReactions },
+  "mid-autumn": { Effect: MidAutumn, reactions: midAutumnReactions },
+  "halloween": { Effect: Halloween, reactions: halloweenReactions },
+  "christmas": { Effect: Christmas, reactions: christmasReactions },
+} satisfies Record<Season["id"], unknown>;
 
 export default function SeasonalOverlays() {
+  const hasMouse = useMediaQuery("(any-pointer: fine)");
   const { active, midnight } = useSeasonalTheme();
-  const theme = themes.find(({ id }) => id === active);
+  const theme = active === "default" ? undefined : themes[active];
   return (
     <>
-      <RadialMenu items={theme?.reactions} />
+      {hasMouse && <RadialMenu items={theme?.reactions} />}
       {theme && <theme.Effect midnight={midnight} />}
     </>
   );

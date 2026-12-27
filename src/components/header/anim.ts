@@ -65,14 +65,14 @@ export const translate = {
     y: '100%',
     opacity: 0
   },
-  enter: (i: any[]) => ({
+  enter: ([delay]: [number, number]) => ({
     y: 0,
     opacity: 1,
-    transition: { duration: 1, ease: EASE_CURVE, delay: i[0] }
+    transition: { duration: 1, ease: EASE_CURVE, delay }
   }),
-  exit: (i: any[]) => ({
+  exit: ([, delay]: [number, number]) => ({
     y: '100%',
     opacity: 0,
-    transition: { duration: 0.7, ease: EASE_CURVE, delay: i[1] }
+    transition: { duration: 0.7, ease: EASE_CURVE, delay }
   })
 };

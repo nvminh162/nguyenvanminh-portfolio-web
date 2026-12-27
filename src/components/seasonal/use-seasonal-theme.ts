@@ -42,6 +42,7 @@ const nextMidnight = () => {
   return now + untilVietnamMidnight(now);
 };
 
+/** Re-evaluate Auto at Vietnam midnight and when a background tab becomes visible. */
 export function useSeasonalTheme() {
   const choice = useSeasonChoice();
   useEffect(() => {
@@ -53,7 +54,7 @@ export function useSeasonalTheme() {
     window.history.replaceState(null, "", url);
   }, []);
   const midnight = useSyncExternalStore(subscribe, nextMidnight, () => 0);
-  if (!midnight) return { active: "default", midnight };
+  if (!midnight) return { active: "default", midnight } as const;
   // The final millisecond of today is stable until the next Vietnam midnight.
   const active = choice === "auto" ? calendarSeason(midnight - 1, availableSeasons) : choice;
   return { active, midnight };

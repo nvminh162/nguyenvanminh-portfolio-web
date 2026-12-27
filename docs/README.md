@@ -4,6 +4,10 @@ Each feature has its own directory. Start with its guide for visitor-facing beha
 
 | Feature | Guide | Design specification |
 | --- | --- | --- |
+| Architecture | [Page structure and navigation](architecture/README.md) | |
+| Contact | [Form, validation and email delivery](contact/README.md) | |
+| Performance | [Loading behavior and browser tests](performance/README.md) | |
+| SEO | [Search, structured data and sharing](seo/README.md) | |
 | Themes | [Colour modes, portrait, particles, cursor and reactions](theme/README.md) | [Seasonal calendar, effects and preview URLs](theme/seasonal-themes.md) |
 
 For installation and local development, see [Getting started](../README.md#getting-started).

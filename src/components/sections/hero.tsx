@@ -17,12 +17,13 @@ const HeroSection = () => (
         <div id="portrait-frame" className="relative aspect-square w-[clamp(9rem,42vw,13rem)] rounded-full border border-slate-300/70 bg-white/70 p-1.5 shadow-[0_16px_48px_-16px_rgba(15,23,42,0.35)] md:col-start-2 md:row-start-1 md:w-[clamp(13rem,26vw,21rem)] md:p-2.5 dark:border-white/15 dark:bg-white/10 dark:shadow-[0_0_72px_-20px_rgba(96,165,250,0.35)]">
           <div className="relative size-full overflow-hidden rounded-full">
             <Image
-              src="https://avatars.githubusercontent.com/u/121565657?v=4"
-              alt="Nguyen Van Minh portrait"
+              src={config.portrait}
+              alt={config.fullName + " portrait"}
               fill
               sizes="(min-width: 1280px) 21rem, (min-width: 768px) 26vw, (min-width: 500px) 13rem, 42vw"
               className="object-cover"
-              preload
+              fetchPriority="high"
+              loading="eager"
             />
           </div>
         </div>
@@ -38,7 +39,7 @@ const HeroSection = () => (
               </h1>
             </TooltipTrigger>
             <TooltipContent side="top" className="dark:bg-white dark:text-black">
-              theres something waiting for you in devtools
+              There’s something waiting for you in DevTools.
             </TooltipContent>
           </Tooltip>
           <p className="mt-3 font-sans text-base text-slate-600 sm:text-lg dark:text-slate-300">

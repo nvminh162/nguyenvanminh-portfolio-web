@@ -1,30 +1,50 @@
-.introduction {
-  height: 100dvh;
-  width: 100dvw;
-  display: flex;
-  align-items: flex-end;
-  justify-content: flex-end;
-  padding-inline: 20px;
-  padding-bottom: 10px;
-  position: fixed;
-  z-index: 99;
-  // TODO: Add a better color instead of just the background to make it pop more
-  background-color: hsl(var(--background));
-  svg {
-    position: absolute;
-    top: 0;
-    width: 100%;
-    height: calc(100% + 300px);
-    path {
-      fill: hsl(var(--background));
+@property --intro-progress {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .introduction {
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    pointer-events: none;
+    background: hsl(var(--background));
+    animation: slide-up 550ms 450ms cubic-bezier(.76, 0, .24, 1) forwards;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 99% 0 auto;
+      height: 18vh;
+      border-radius: 0 0 50% 50% / 0 0 100% 100%;
+      background: inherit;
+      transform-origin: top;
+      animation: flatten 550ms 450ms ease-in forwards;
+    }
+
+    &::after {
+      position: absolute;
+      bottom: 0;
+      right: 20px;
+      color: hsl(var(--foreground));
+      font-size: 72px;
+      counter-reset: progress var(--intro-progress);
+      content: counter(progress) " %";
+      animation: count 450ms steps(20) forwards;
     }
   }
-  p {
-    display: flex;
-    color: hsl(var(--foreground));
-    font-size: 72px;
-    align-items: center;
-    position: absolute;
-    z-index: 1;
-  }
+}
+
+@keyframes count {
+  to { --intro-progress: 100; }
+}
+
+@keyframes flatten {
+  to { transform: scaleY(0); }
+}
+
+@keyframes slide-up {
+  to { transform: translateY(-100%); visibility: hidden; }
 }

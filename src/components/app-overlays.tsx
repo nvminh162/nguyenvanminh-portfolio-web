@@ -1,8 +1,8 @@
 "use client";
 
-import Particles from "@/components/Particles";
-import EasterEggs from "@/components/easter-eggs";
-import ElasticCursor from "@/components/ui/ElasticCursor";
+import Particles from "./effects/particles";
+import EasterEggs from "./effects/easter-eggs";
+import ElasticCursor from "./effects/elastic-cursor";
 import { usePathname } from "next/navigation";
 import SeasonalOverlays from "./seasonal/seasonal-overlays";
 import ScrollToTop from "@/components/scroll-to-top";

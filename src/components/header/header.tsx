@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import Link from "next/link";
 import styles from "./style.module.scss";
 import { opacity, background } from "./anim";
@@ -17,12 +17,9 @@ import { useTheme } from "next-themes";
 import SeasonalSelector from "../seasonal/seasonal-selector";
 import { usePathname } from "next/navigation";
 
-interface HeaderProps {
-  loader?: boolean;
-}
-
-const Header = ({ loader }: HeaderProps) => {
-  const [isActive, setIsActive] = useState<boolean>(false);
+const Header = () => {
+  const [isActive, setIsActive] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const { resolvedTheme } = useTheme();
   const isHome = usePathname() === "/";
   const HomeLink = isHome ? "a" : Link;
@@ -35,6 +32,15 @@ const Header = ({ loader }: HeaderProps) => {
   const logoSrc = mounted && resolvedTheme === "light" ? logoAssets.light : logoAssets.dark;
   return (
     <motion.header
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && isActive && !event.defaultPrevented) {
+          setIsActive(false);
+          menuButton.current?.focus();
+        }
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setIsActive(false);
+      }}
       className={cn(
         styles.header,
         "transition-colors delay-100 duration-500 ease-in z-[1000]"
@@ -49,15 +55,14 @@ const Header = ({ loader }: HeaderProps) => {
         y: 0,
       }}
       transition={{
-        delay: loader ? 3.5 : 0,
         duration: 0.8,
       }}
     >
       <div className={cn(styles.bar, "flex items-center justify-between")}>
-        <HomeLink href={isHome ? "#hero" : "/"} className="flex items-center justify-center">
+        <HomeLink onClick={() => setIsActive(false)} href={isHome ? "#hero" : "/"} className="flex items-center justify-center">
           <Image
             src={logoSrc}
-            alt="logo"
+            alt="Nguyen Van Minh home"
             width={180}
             height={180}
             className="h-11 w-auto md:h-[3.25rem]"
@@ -66,7 +71,7 @@ const Header = ({ loader }: HeaderProps) => {
         </HomeLink>
 
         {isHome && <SeasonalSelector />}
-        <FunnyThemeToggle className="w-5 h-5 mr-2 md:mr-4 flex" />
+        <FunnyThemeToggle mounted={mounted} className="w-5 h-5 mr-2 md:mr-4 flex" />
         {config.githubUsername && (
           <GitHubFollowersButton
             username={config.githubUsername}
@@ -74,6 +79,10 @@ const Header = ({ loader }: HeaderProps) => {
           />
         )}
         <Button
+          ref={menuButton}
+          aria-label={isActive ? "Close menu" : "Open menu"}
+          aria-expanded={isActive}
+          aria-controls={isActive ? "site-navigation" : undefined}
           variant={"ghost"}
           onClick={() => setIsActive(!isActive)}
           className={cn(
@@ -99,6 +108,8 @@ const Header = ({ loader }: HeaderProps) => {
         </Button>
       </div>
       <motion.div
+        aria-hidden="true"
+        onClick={() => setIsActive(false)}
         variants={background}
         initial="initial"
         animate={isActive ? "open" : "closed"}

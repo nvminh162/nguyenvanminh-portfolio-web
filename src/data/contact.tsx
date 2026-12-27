@@ -51,14 +51,14 @@ export const PRIMARY_CONTACTS: ContactGroup = [
     href: `mailto:${contact.email}`,
     icon: "/assets/contact/email.svg",
     label: contact.email,
-    background: "bg-[#EA4335]",
+    background: "bg-[#C83225]",
   },
   {
     id: "phone",
     href: `tel:${contact.phone}`,
     icon: "/assets/contact/phone.svg",
     label: contact.phoneDisplay,
-    background: "bg-[#1877F2]",
+    background: "bg-[#1266D4]",
   },
 ];
 
@@ -69,14 +69,14 @@ export const SOCIAL_ROW1: ContactGroup = [
     href: contact.social.facebook,
     icon: "/assets/contact/facebook.svg",
     label: "Facebook",
-    background: "bg-[#1877F2]",
+    background: "bg-[#1266D4]",
   },
   {
     id: "instagram",
     href: contact.social.instagram,
     icon: "/assets/contact/instagram.svg",
     label: "Instagram",
-    background: "bg-gradient-to-br from-[#f9ce34] via-[#ee2a7b] to-[#6228d7]",
+    background: "bg-gradient-to-br from-[#A34714] via-[#BB195B] to-[#6228D7]",
   },
   {
     id: "x",
@@ -91,6 +91,7 @@ export const SOCIAL_ROW1: ContactGroup = [
     icon: "/assets/contact/whatsapp-icon.svg",
     label: "WhatsApp",
     background: "bg-[#25D366]",
+    textColor: "text-black",
   },
   {
     id: "tiktok",
@@ -116,13 +117,14 @@ export const SOCIAL_ROW2: ContactGroup = [
     icon: "/assets/contact/telegram.svg",
     label: "Telegram",
     background: "bg-[#26A5E4]",
+    textColor: "text-black",
   },
   {
     id: "zalo",
     href: contact.social.zalo,
     icon: "/assets/contact/zalo.svg",
     label: "Zalo",
-    background: "bg-[#0068FF]",
+    background: "bg-[#005AE0]",
   },
   {
     id: "github",

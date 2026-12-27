@@ -11,43 +11,39 @@ import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 
 export default function FunnyThemeToggle({
   className,
+  mounted,
 }: {
   className?: string;
+  mounted: boolean;
 }) {
   const { setTheme, resolvedTheme } = useTheme();
   const [counter, setCounter] = React.useState({ dark: 0, light: 0 });
-  const [mounted, setMounted] = React.useState(false);
   const { toast } = useToast();
-  const ref = React.useRef<HTMLButtonElement>(null);
-
-  React.useEffect(() => {
-    setMounted(true);
-  }, []);
-
   const toggleTheme = async (newTheme: string, event?: React.MouseEvent) => {
-    // @ts-ignore
-    if (!document.startViewTransition || !event) {
+    if (!document.startViewTransition || !event || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setTheme(newTheme);
       return;
     }
 
-    const { top, left, width, height } = (
-      event.target as HTMLElement
-    ).getBoundingClientRect();
+    const { top, left, width, height } = event.currentTarget.getBoundingClientRect();
     const x = left + width / 2;
     const y = top + height / 2;
     const right = window.innerWidth - left;
     const bottom = window.innerHeight - top;
     const maxRadius = Math.hypot(Math.max(left, right), Math.max(top, bottom));
 
-    // @ts-ignore
     const transition = document.startViewTransition(() => {
       flushSync(() => {
         setTheme(newTheme);
       });
     });
 
-    await transition.ready;
+    try {
+      await transition.ready;
+    } catch {
+      // A newer transition can interrupt this one before animation starts.
+      return;
+    }
 
     document.documentElement.animate(
       {
@@ -81,23 +77,9 @@ export default function FunnyThemeToggle({
     toggleTheme("dark", e);
   };
 
-  if (!mounted) {
-    return (
-      <Button
-        variant="outline"
-        size="icon"
-        className={cn("border-none bg-transparent", className)}
-        aria-label="Toggle theme"
-      >
-        <Sun className="h-[1.2rem] w-[1.2rem]" />
-        <span className="sr-only">Toggle theme</span>
-      </Button>
-    );
-  }
-
   return (
     <>
-      {resolvedTheme === "light" ? (
+      {mounted && resolvedTheme === "light" ? (
         <Button
           variant="outline"
           size="icon"
@@ -122,9 +104,8 @@ export default function FunnyThemeToggle({
             </Button>
           </PopoverTrigger>
           <PopoverContent className="z-[99999] flex flex-col items-center gap-2">
-            {/* <p className="text-sm">these stunts are done by professional only</p> */}
             <p className="text-sm text-center">
-              {themeDisclaimers.light[counter.light]}
+              {themeDisclaimers.light[counter.light % themeDisclaimers.light.length]}
             </p>
             <Button onClick={goLight}>Go Light</Button>
           </PopoverContent>

@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import Link from "next/link";
 import styles from "./style.module.scss";
 import { blur, translate } from "../../anim";
@@ -61,6 +61,11 @@ export default function Body({
             key={`l_${index}`}
             href={pathname === "/" ? section : href}
             target={target}
+            aria-label={title}
+            aria-current={currentHref === href ? "location" : undefined}
+            onClick={() => setIsActive(false)}
+            onFocus={() => setSelectedLink({ isActive: true, index })}
+            onBlur={() => setSelectedLink({ isActive: false, index })}
             className="cursor-can-hover rounded-lg"
           >
             <motion.p
@@ -68,7 +73,6 @@ export default function Body({
                 "rounded-lg",
                 currentHref !== href ? "text-muted-foreground" : "underline"
               )}
-              onClick={() => setIsActive(false)}
               onMouseOver={() => setSelectedLink({ isActive: true, index })}
               onMouseLeave={() => setSelectedLink({ isActive: false, index })}
               variants={blur}

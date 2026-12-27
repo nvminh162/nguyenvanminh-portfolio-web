@@ -2,14 +2,7 @@ import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
-import React, {
-  Children,
-  cloneElement,
-  forwardRef,
-  isValidElement,
-  type ButtonHTMLAttributes,
-  type ReactNode,
-} from "react";
+import { forwardRef, type ButtonHTMLAttributes } from "react";
 
 const buttonVariants = cva(
   "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
@@ -41,24 +34,7 @@ export interface ButtonProps
   extends ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {
   asChild?: boolean;
-  children?: ReactNode;
 }
-
-const addClassNameRecursively = (
-  children: ReactNode,
-  className: string
-): ReactNode => {
-  const foo = (child: ReactNode) => {
-    if (!isValidElement(child)) return child;
-
-    const typedChild = child as React.ReactElement<{ className?: string; children?: ReactNode }>;
-    return cloneElement(typedChild, {
-      className: `${typedChild.props.className || ""} ${className}`.trim(),
-      children: addClassNameRecursively(typedChild.props.children, className),
-    });
-  };
-  return Children.map(children, foo);
-};
 
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, asChild = false, children, ...props }, ref) => {
@@ -67,13 +43,12 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       <Comp
         className={cn(
           buttonVariants({ variant, size, className }),
-          "cursor-can-hover"
+          "cursor-can-hover [&_*]:pointer-events-none"
         )}
         ref={ref}
         {...props}
       >
-        {/* add pointer-events-none to every child recursively */}
-        {addClassNameRecursively(children, "pointer-events-none")}
+        {children}
       </Comp>
     );
   }

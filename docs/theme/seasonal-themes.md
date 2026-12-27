@@ -11,13 +11,13 @@ Seasonal behaviour lives in [src/components/seasonal/](../../src/components/seas
 | Calendar and preview | The [catalogue](../../src/components/seasonal/config.ts) defines IDs, names, dates and priority in array order. Set an event's `enabled` flag to `true` with its implementation. The [hook](../../src/components/seasonal/use-seasonal-theme.ts), menu and URL validation use the same filtered list. |
 | Seasonal selector | The [header](../../src/components/header/header.tsx) shows the [selector](../../src/components/seasonal/seasonal-selector.tsx) immediately left of the light/dark button on the homepage in production and development. It uses [Button](../../src/components/ui/button.tsx) and [DropdownMenu](../../src/components/ui/dropdown-menu.tsx) with radio items. |
 | Colour mode | Leave the [light/dark toggle](../../src/components/theme/funny-theme-toggle.tsx), its preference and `next-themes` independent. Switching seasons must preserve the selected colour mode, and vice versa. |
-| Visual effects | [AppOverlays](../../src/components/app-overlays.tsx) mounts the [seasonal overlays](../../src/components/seasonal/seasonal-overlays.tsx) on the homepage. Each enabled theme ID maps to its reactions and a dynamically loaded component. The [shared celebration component](../../src/components/seasonal/celebration.tsx) uses React portals to attach the fixed background to the main element and decorations to the portrait frame. The original particle canvas and cursor remain independent. |
+| Visual effects | [AppOverlays](../../src/components/app-overlays.tsx) mounts the [seasonal overlays](../../src/components/seasonal/seasonal-overlays.tsx) on the homepage. Every catalogue ID maps to its reactions and a dynamically loaded component. The [shared celebration component](../../src/components/seasonal/celebration.tsx) uses React portals to attach the fixed background to the main element and decorations to the portrait frame. The original particle canvas and cursor remain independent. The canvas pauses while hidden, and the elastic cursor is disabled for touch-only input or reduced motion. |
 
 ### Selector behaviour
 
 - The calendar icon opens a menu with **Auto**, **Default** and one entry per enabled theme. Both national holidays share one Vietnam entry. A radio indicator marks the selection. Use the arrow keys and Enter to select or Escape to close.
 - **Auto** follows the calendar. **Default** suppresses decorations even during an event. Selecting an event changes the decorations while keeping the actual date in Vietnam.
-- The choice lives only in page memory. The menu leaves the URL and browser storage untouched. A reload returns to **Auto**. The [section scroll handler](../../src/components/animated-background.tsx) preserves unrelated query parameters.
+- The choice lives only in page memory. The menu leaves the URL and browser storage untouched. A reload returns to **Auto**. The [section scroll handler](../../src/components/section-hash-sync.tsx) preserves unrelated query parameters.
 
 ### Removing the feature
 
@@ -76,6 +76,8 @@ The [calendar](../../src/components/seasonal/calendar.ts) runs in the browser an
 These examples use the [2027 Vietnamese lunar calendar](https://tao.inti.foundation/ngay-le-am-lich). Run `node --test tests/seasonal.test.mjs` with Node.js 22.18+ to check the calendar boundaries, event priority and preview choices.
 
 ## Visual design
+
+The reaction menu loads only when a fine pointer is available. The [reaction gesture](../../src/components/radial-menu/gesture.ts) uses the nearest of six directions with the first emoji at the top. Losing focus cancels a pending gesture. Reduced motion suppresses page shake.
 
 The design preserves the existing typography, content and layout. Accessories scale with the portrait frame and leave the face visible. On small screens the fish and rabbit sit higher along the edge of the frame to clear the badge. Smaller lanterns and a shorter witch hat leave space for the speech bubble. The original GitHub image stays unchanged. Themes without a cursor effect keep the existing cursor.
 

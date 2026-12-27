@@ -20,8 +20,8 @@ function cameraShake(intensity: number) {
     { x: 0, y: 0 },
   ];
   const interval = 90;
-  steps.forEach(({ x, y }, i) => {
-    setTimeout(() => {
+  const timers = steps.map(({ x, y }, i) => {
+    return window.setTimeout(() => {
       el.style.marginLeft = `${x}px`;
       el.style.marginTop = `${y}px`;
       if (i === steps.length - 1) {
@@ -30,15 +30,18 @@ function cameraShake(intensity: number) {
       }
     }, i * interval);
   });
+  return () => {
+    timers.forEach(timer => window.clearTimeout(timer));
+    el.style.marginLeft = "";
+    el.style.marginTop = "";
+  };
 }
 
 export function Shockwave({ data }: { data: ShockwaveData }) {
   const int = data.intensity;
   const s = 0.4 + int * 0.8; // size scale: 0.4x–1.2x
 
-  useEffect(() => {
-    cameraShake(int);
-  }, []);
+  useEffect(() => cameraShake(int), [int]);
 
   return (
     <div

@@ -77,15 +77,12 @@
   opacity: 0;
 }
 
-.petal {
-  position: absolute;
-  top: -2rem;
+.scene .petal {
   width: 1em;
   height: 1.3em;
-  font-size: clamp(.7rem, 1.3vw, 1rem);
   border-radius: 70% 30% 80% 20%;
   background: linear-gradient(135deg, #fff1de, #ff9ea8 48%, #cb467c);
-  animation: flutter linear infinite;
+  animation-name: flutter;
 }
 
 .petal:nth-child(3n) {
@@ -93,17 +90,11 @@
   background: linear-gradient(145deg, #ffe2fa, #cf8cea 55%, #9653b6);
 }
 
-.petal:nth-child(4n + 1),
-.petal:nth-child(4n + 2) {
-  font-size: clamp(.45rem, .8vw, .65rem);
-}
-
 @media (max-width: 47.99rem) {
   .scene::before,
   .scene::after {
     width: 29vw;
   }
-  .petal:nth-child(n + 13) { display: none; }
 }
 
 @keyframes flutter {

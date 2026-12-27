@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Flower2 } from "lucide-react";
 import { useMediaQuery } from "@/hooks/use-media-query";
+import Drift from "./drift";
 import Celebration from "./celebration";
 import styles from "./womens-day.module.css";
 
@@ -39,31 +40,13 @@ function Bloom() {
   return <div ref={ref} className={styles.bloom} />;
 }
 
-function Petals() {
-  return Array.from({ length: 24 }, (_, i) => {
-    const offset = 1 + (i * 7) % 15;
-    const duration = 9 + i % 7;
-    return (
-      <div
-        key={i}
-        className={styles.petal}
-        style={{
-          left: `${i % 2 ? 97 - offset : offset}%`,
-          animationDuration: `${duration}s`,
-          animationDelay: `-${duration * ((i * 7) % 24) / 24}s`,
-        }}
-      />
-    );
-  });
-}
-
 export default function WomensDay() {
   const [wish] = useState(() => wishes[Math.floor(Math.random() * wishes.length)]);
   const motion = useMediaQuery("(prefers-reduced-motion: no-preference)");
   return (
     <Celebration
       className={styles.scene}
-      scene={motion && <><Petals /><Bloom /></>}
+      scene={motion && <><Drift className={styles.petal} /><Bloom /></>}
       fireworks={false}
       wish={wish}
       greeting={<><Flower2 size={16} aria-hidden="true" />Happy Women’s Day</>}

@@ -202,3 +202,18 @@ body > canvas {
     pointer-events: auto;
   }
 }
+
+/* Keep pre-rendered sections readable without motion or scripting. */
+@media (scripting: none), (prefers-reduced-motion: reduce) {
+  main h2,
+  #skills .grid > div,
+  #summary .grid > div,
+  #resume > div > div > div {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media (scripting: none) {
+  #projects .overflow-x-hidden { overflow-x: auto; }
+}

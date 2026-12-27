@@ -1,20 +1,15 @@
 "use client";
-import React, { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 const ScrollDownIcon = () => {
   const [show, setShow] = useState(true);
+  const reducedMotion = useReducedMotion();
   useEffect(() => {
-    if (typeof window === "undefined") return;
-
-    window.addEventListener("scroll", () => {
-      if (window.scrollY > 10) {
-        setShow(false);
-      } else {
-        setShow(true);
-      }
-    });
-  });
+    const onScroll = () => setShow(window.scrollY <= 10);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   return (
     <AnimatePresence>
       {show && (
@@ -27,11 +22,11 @@ const ScrollDownIcon = () => {
         >
           <motion.div
             initial={{ y: 0 }}
-            animate={{ y: [0, 25], opacity: [1, 0] }}
+            animate={reducedMotion ? { y: 0, opacity: 1 } : { y: [0, 25], opacity: [1, 0] }}
             transition={{
               duration: 1,
               ease: "easeOut",
-              repeat: Infinity,
+              repeat: reducedMotion ? 0 : Infinity,
               repeatDelay: 1,
             }}
             className="w-3 h-3 rounded-full bg-gray-500 dark:bg-white"

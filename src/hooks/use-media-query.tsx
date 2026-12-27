@@ -1,19 +1,16 @@
-import * as React from "react";
+"use client";
+
+import { useCallback, useMemo, useSyncExternalStore } from "react";
 
 export function useMediaQuery(query: string) {
-  const [value, setValue] = React.useState(false);
+  const media = useMemo(
+    () => typeof window === "undefined" ? null : window.matchMedia(query),
+    [query],
+  );
+  const subscribe = useCallback((notify: () => void) => {
+    media?.addEventListener("change", notify);
+    return () => media?.removeEventListener("change", notify);
+  }, [media]);
 
-  React.useEffect(() => {
-    function onChange(event: MediaQueryListEvent) {
-      setValue(event.matches);
-    }
-
-    const result = matchMedia(query);
-    result.addEventListener("change", onChange);
-    setValue(result.matches);
-
-    return () => result.removeEventListener("change", onChange);
-  }, [query]);
-
-  return value;
+  return useSyncExternalStore(subscribe, () => media?.matches ?? false, () => false);
 }

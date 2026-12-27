@@ -37,7 +37,8 @@ export function lunarNewYearDisplay(now: number) {
   return { year, animal: zodiac[(year - 4) % 12], firstDay: lunarDay(date) === "01-01" };
 }
 
-export function calendarSeason(now: number, events: readonly Season[]) {
+/** The first matching window wins. Ranges that wrap past December use either side of New Year. */
+export function calendarSeason(now: number, events: readonly Season[]): Season["id"] | "default" {
   if (!events.length) return "default";
 
   // Read the UTC+7 calendar date without using the visitor's local time zone.

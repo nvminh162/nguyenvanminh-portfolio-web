@@ -12,10 +12,9 @@ export const Providers = ({ children }: { children: React.ReactNode }) => {
       defaultTheme="dark"
       disableTransitionOnChange
     >
-      <Preloader>
-        <TooltipProvider>{children}</TooltipProvider>
-        <Toaster />
-      </Preloader>
+      <Preloader />
+      <TooltipProvider>{children}</TooltipProvider>
+      <Toaster />
     </ThemeProvider>
   );
 };

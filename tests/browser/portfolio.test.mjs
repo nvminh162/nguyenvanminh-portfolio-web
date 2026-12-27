@@ -1,0 +1,150 @@
+import assert from "node:assert/strict";
+import { after, before, test } from "node:test";
+import { chromium } from "playwright";
+import { availableSeasons } from "../../src/components/seasonal/config.ts";
+
+const baseURL = `http://127.0.0.1:${process.env.PORT || 3000}`;
+let browser;
+
+before(async () => {
+  browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || "chrome" });
+});
+
+after(async () => browser?.close());
+
+async function open(t, path, mobile = false) {
+  const page = await browser.newPage({
+    baseURL,
+    viewport: mobile ? { width: 390, height: 844 } : { width: 1440, height: 860 },
+    isMobile: mobile,
+    hasTouch: mobile,
+  });
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  t.after(async () => {
+    await page.close();
+    assert.deepEqual(errors, []);
+  });
+  page.setDefaultTimeout(10000);
+  await page.route("**/api/contact", route => route.abort());
+  await page.route("https://api.github.com/**", route => route.fulfill({ json: { followers: 10 } }));
+  await page.goto(path, { waitUntil: "domcontentloaded", timeout: 30000 });
+  await page.getByRole("button", { name: /Seasonal theme/ }).waitFor();
+  return page;
+}
+
+test("homepage identity is present in HTML and stays off error routes", async () => {
+  const html = await (await fetch(baseURL)).text();
+  assert.deepEqual(
+    Array.from(html.matchAll(/<section\b[^>]*\bid="([^"]+)"/g), match => match[1]),
+    ["hero", "summary", "skills", "projects", "resume", "collaborate", "contact"],
+  );
+  const json = html.match(/<script type="application\/ld\+json">(.+?)<\/script>/);
+  const profile = JSON.parse(json[1])["@graph"].find(node => node["@type"] === "ProfilePage");
+  assert.equal(profile.mainEntity.name, "Nguyen Van Minh");
+  const missing = await fetch(baseURL + "/not-a-portfolio-page");
+  assert.equal(missing.status, 404);
+  const errorPage = await missing.text();
+  assert.match(errorPage, /content="noindex"/);
+  assert.doesNotMatch(errorPage, /rel="canonical"|content="index, follow"/);
+});
+
+test("all sections remain readable without JavaScript", async t => {
+  const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  t.after(() => page.close());
+  await page.goto(baseURL);
+  assert.ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth &&
+    [...document.querySelectorAll("main h1, main h2")].every(el => el.checkVisibility({ opacityProperty: true }))));
+  assert.equal(await page.locator("#projects article").first().evaluate(card =>
+    getComputedStyle(card.parentElement.parentElement).overflowX), "auto");
+});
+
+test("the initial anchor survives the Projects pin and keyboard navigation", async t => {
+  const page = await open(t, "/?ref=test&season=default#resume");
+  await page.getByRole("button", { name: "Seasonal theme: Default" }).waitFor();
+  await page.waitForFunction(() => Math.abs(document.querySelector("#resume").getBoundingClientRect().top - 72) < 2);
+  assert.equal(page.url(), baseURL + "/?ref=test#resume");
+  const menu = page.getByRole("button", { name: "Open menu" });
+  await menu.click();
+  const skills = page.locator('header a[href="#skills"]');
+  await skills.press("Enter");
+  await skills.waitFor({ state: "hidden" });
+  await page.waitForURL(/#skills$/);
+  await menu.click();
+  await skills.waitFor();
+  await page.keyboard.press("Escape");
+  await skills.waitFor({ state: "hidden" });
+  assert.ok(await menu.evaluate(button => button === document.activeElement));
+  await page.setViewportSize({ width: 1920, height: 1200 });
+  // Let the resize handler realign Skills before scrolling away from it.
+  await page.waitForFunction(() => Math.abs(document.querySelector("#skills").getBoundingClientRect().top - 72) < 2);
+  await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+  await page.waitForURL(/\?ref=test#contact$/);
+});
+
+test("the preview selector covers all events and a reload restores Auto", async t => {
+  const page = await open(t, "/?season=default", true);
+  const selector = page.getByRole("button", { name: /Seasonal theme/ });
+  const portrait = page.locator("#portrait-frame");
+  const wish = portrait.locator('p[aria-live="polite"]');
+  await page.getByRole("button", { name: "Seasonal theme: Default" }).waitFor();
+  const select = async name => {
+    await selector.click();
+    await page.getByRole("menuitemradio", { name, exact: true }).click();
+  };
+  for (const season of availableSeasons) {
+    await select(season.name);
+    const greeting = season.id === "hung-kings" ? portrait.getByText(season.name, { exact: true }) : wish;
+    await greeting.waitFor();
+    if (season.id === "hung-kings") assert.equal(await wish.count(), 0);
+    assert.equal(await selector.getAttribute("title"), "Seasonal theme: " + season.name);
+    if (season.id === "birthday") {
+      await page.getByRole("button", { name: "Blow out the candles" }).tap();
+      await page.getByRole("button", { name: "Relight the candles" }).tap();
+    }
+    await select("Default");
+    await greeting.waitFor({ state: "detached" });
+  }
+  await select("Birthday");
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.getByRole("button", { name: "Seasonal theme: Auto" }).waitFor();
+});
+
+test("a slow contact submission preserves retries and allows another draft", { timeout: 45000 }, async t => {
+  const page = await open(t, "/#collaborate");
+  const name = page.getByLabel("Full name");
+  const message = page.getByLabel("Your Message");
+  const submit = page.locator('form button[type="submit"]');
+  await name.pressSequentially("nn");
+  assert.equal(await page.locator('img[alt="Nyan Cat"]').count(), 0);
+  await page.getByLabel("Email Address").fill("test@example.invalid");
+  await message.fill("A local test message");
+  await page.route("**/api/contact", route => route.fulfill({ status: 503, body: "Offline" }), { times: 1 });
+  await submit.click();
+  await page.getByText("Error", { exact: true }).first().waitFor();
+  assert.equal(await message.inputValue(), "A local test message");
+
+  const { promise, resolve } = Promise.withResolvers();
+  await page.route("**/api/contact", route => resolve(route), { times: 1 });
+  await submit.click();
+  const request = await promise;
+  assert.equal(await message.isEditable(), false);
+  await request.fulfill({ json: { success: true } });
+  await page.getByText("Sent!", { exact: true }).waitFor();
+  assert.equal(await message.inputValue(), "");
+  await name.fill("New draft");
+  assert.ok(await submit.isEnabled());
+});
+
+test("CV requests wait until needed and a failed download stops loading", async t => {
+  const page = await open(t, "/?season=default", true);
+  await page.getByRole("button", { name: "Seasonal theme: Default" }).waitFor();
+  assert.equal(await page.evaluate(() => performance.getEntriesByType("resource")
+    .filter(r => /\.pdf$|pdf\.worker/.test(r.name)).length), 0);
+  await page.route("**/*.pdf", route => route.abort());
+  await page.locator('#hero a[href="#resume"]').click();
+  await page.getByText("Preview unavailable").waitFor();
+  assert.equal(new URL(page.url()).hash, "#resume");
+  assert.equal(await page.locator("#resume .animate-spin").count(), 0);
+  assert.ok(await page.getByRole("link", { name: "Download CV" }).isVisible());
+});
