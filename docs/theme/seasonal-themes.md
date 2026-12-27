@@ -22,9 +22,9 @@ Seasonal behaviour lives in [src/components/seasonal/](../../src/components/seas
 
 ### Removing the feature
 
-**Remove only the selector.** Remove its import and render site from the header. The hook and calendar have no dependency on the selector.
+**Remove only the selector.** Remove its import and render site from the header and the calendar action in [My Workspace](../workspace/README.md). The hook and calendar have no dependency on the selector.
 
-**Remove all seasonal behaviour.** Disconnect the selector and replace the seasonal boundary in `AppOverlays` with the original homepage `<RadialMenu />`. Render the default image directly in the hero by removing its `noscript` wrapper. Keep the default path in [assets](../../src/data/assets.ts) and remove the seasonal type import, portrait IDs, event images, seasonal module and seasonal tests. The original portrait, particle background, cursor, six reactions and colour toggle work without seasonal settings or a seasonal provider.
+**Remove all seasonal behaviour.** Disconnect the selector and replace the seasonal boundary in `AppOverlays` with the original homepage `<RadialMenu />`. Use the default room artwork and a local date in the workspace, removing its seasonal hook and type import. Render the default image directly in the hero by removing its `noscript` wrapper. Keep the default path in [assets](../../src/data/assets.ts) and remove the seasonal type import, portrait IDs, event images, seasonal module and seasonal tests. The original portrait, particle background, cursor, six reactions and colour toggle work without seasonal settings or a seasonal provider.
 
 Keep this specification and the [theme guide](README.md) in sync with any change to these boundaries. Document the actual integration points when they exist.
 
@@ -85,6 +85,10 @@ The reaction menu loads only when a fine pointer is available. The [reaction ges
 Store square 1024 × 1024 WebP portraits in [public/assets/avatars](../../public/assets/avatars/). The [path helper](../../src/data/assets.ts) uses the catalogue ID as the filename, for example `lunar-new-year.webp`. Both Vietnam windows use `vietnam.webp`. If an event portrait fails to load, `default.webp` replaces it while the event stays active. Selecting another event requests its own image.
 
 Clothing and headwear are part of each photo. Frames, badges and speech bubbles sit around the portrait and leave the face visible. On small screens the fish and rabbit sit higher along the edge of the frame to clear the badge. Themes without a cursor effect keep the existing cursor.
+
+### Workspace decorations
+
+The [workspace](../workspace/README.md) follows the same resolved season as the portrait. The wall print and calendar accent change for every event. The printed date stays on the current day in Vietnam, including during previews. The sideboard holds a Christmas tree, a birthday cake, yellow blossoms for Lunar New Year or pink flowers for Valentine’s Day and Women’s Day. Other events keep the potted plant. Preview the room with [Christmas](https://nvminh162.id.vn/?season=christmas#workspace) or [Lunar New Year](https://nvminh162.id.vn/?season=lunar-new-year#workspace).
 
 ### Logo finishes
 

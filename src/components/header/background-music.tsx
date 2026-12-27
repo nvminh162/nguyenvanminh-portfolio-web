@@ -1,13 +1,14 @@
 "use client";
 
 import { Volume2, VolumeX } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { Button } from "../ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { toast } from "../ui/use-toast";
 
 const track = "/assets/sounds/hello-vietnam.mp3";
 const defaultVolume = 50;
+export const toggleMusicEvent = "portfolio:toggle-music";
 
 export default function BackgroundMusic() {
   const audio = useRef<HTMLAudioElement>(null);
@@ -17,11 +18,15 @@ export default function BackgroundMusic() {
   const [volume, setVolume] = useState(defaultVolume);
   const action = playing ? "Music volume" : "Play Hello Vietnam";
   const Speaker = playing && volume > 0 ? Volume2 : VolumeX;
+  const onToggle = useEffectEvent(() => { void togglePlayback(); });
 
   useEffect(() => {
     const player = audio.current!;
     player.volume = defaultVolume / 100;
+    const toggle = () => onToggle();
+    window.addEventListener(toggleMusicEvent, toggle);
     return () => {
+      window.removeEventListener(toggleMusicEvent, toggle);
       player.pause();
       void mixer.current?.context.close();
     };
@@ -67,6 +72,7 @@ export default function BackgroundMusic() {
       }}
     >
       <audio
+        id="background-music"
         ref={audio}
         loop
         preload="none"

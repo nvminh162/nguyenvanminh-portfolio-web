@@ -16,6 +16,8 @@ The [portfolio](https://nvminh162.id.vn/) supports light and dark mode. The head
 
 ## Choosing a season
 
+The wall calendar and **Season** button in [My Workspace](../workspace/README.md) open the same selector as the header. The desk lamp switches light and dark mode directly. The room follows both settings, including the city view, lighting and [seasonal decorations](seasonal-themes.md#workspace-decorations). Hovering over an interactive object hides the elastic cursor ring and shows the action label.
+
 Open the calendar between the speaker and the light/dark button in the header. All three controls have equal touch targets. Choose **Default** to turn off seasonal effects from any section. **Auto** follows the date in Vietnam. Choose an event by name to preview it. The [selector](../../src/components/seasonal/seasonal-selector.tsx) lists each event enabled in the [catalogue](../../src/components/seasonal/config.ts).
 
 [Default](https://nvminh162.id.vn/?season=default) shows a `#OpenToWork` speech bubble with a small green dot beside the portrait. Auto shows the same bubble outside event dates. Selecting an event hides the availability message.

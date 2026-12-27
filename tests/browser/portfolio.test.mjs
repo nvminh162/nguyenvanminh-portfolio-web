@@ -46,7 +46,7 @@ test("homepage identity is present in HTML and stays off error routes", async ()
   assert.match(html, /<h1\b[^>]*>Van Minh<\/h1>/);
   assert.deepEqual(
     Array.from(html.matchAll(/<section\b[^>]*\bid="([^"]+)"/g), match => match[1]),
-    ["hero", "summary", "skills", "projects", "resume", "collaborate", "contact"],
+    ["hero", "summary", "workspace", "skills", "projects", "resume", "collaborate", "contact"],
   );
   const json = html.match(/<script type="application\/ld\+json">(.+?)<\/script>/);
   const profile = JSON.parse(json[1])["@graph"].find(node => node["@type"] === "ProfilePage");
@@ -187,6 +187,33 @@ test("scroll to top reverses wheel momentum and reduced motion freezes the stars
   await page.mouse.wheel(0, 480);
   await page.waitForFunction(() => window.scrollY > 0);
   assert.ok(still === await snapshot());
+});
+
+test("workspace objects share navigation, music, colour mode and season with the page", async t => {
+  const page = await open(t, "/?season=default#workspace", true);
+  await page.setViewportSize({ width: 320, height: 740 });
+  const desk = page.locator("#workspace");
+  const object = id => desk.locator(`[data-object="${id}"]`);
+  await desk.locator("[data-ready]").waitFor();
+  for (const [id, href] of Object.entries({
+    monitor: "#projects", laptop: "https://github.com/nvminh162", phone: "#contact", book: "#resume",
+  })) {
+    assert.equal(await object(id).locator("..").getAttribute("href"), href);
+  }
+  await object("cup").tap();
+  await desk.getByText(/418/).waitFor();
+  const wasDark = await page.locator("html").evaluate(el => el.classList.contains("dark"));
+  await object("lamp").tap();
+  await page.waitForFunction(previous => document.documentElement.classList.contains("dark") !== previous, wasDark);
+  await object("speaker").tap();
+  await page.locator("header").getByRole("button", { name: "Music volume" }).waitFor();
+  await object("calendar").tap();
+  await page.getByRole("menuitemradio", { name: "Christmas" }).tap();
+  await page.getByRole("button", { name: "Seasonal theme: Christmas" }).waitFor();
+  await desk.getByRole("button", { name: "Pause music" }).press("Enter");
+  await page.waitForFunction(() => document.querySelector("header audio").paused);
+  await object("phone").tap();
+  await page.waitForURL(/#contact$/);
 });
 
 test("Skill Universe rotates, opens matching projects and restores keyboard focus", async t => {

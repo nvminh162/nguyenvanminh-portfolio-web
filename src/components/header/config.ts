@@ -12,6 +12,11 @@ const links: Link[] = [
     thumbnail: '/assets/nav-link-previews/summary.png'
   },
   {
+    title: 'Workspace',
+    href: '/#workspace',
+    thumbnail: '/assets/nav-link-previews/workspace.webp'
+  },
+  {
     title: 'Skills',
     href: '/#skills',
     thumbnail: '/assets/nav-link-previews/skill.png'

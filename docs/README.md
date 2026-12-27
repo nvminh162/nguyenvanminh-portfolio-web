@@ -11,5 +11,6 @@ Each feature has its own directory. Start with its guide for visitor-facing beha
 | SEO | [Search, structured data and sharing](seo/README.md) | |
 | Skills | [Skill Universe, project links and keyboard controls](skills/README.md) | |
 | Themes | [Colour modes, portrait, particles, cursor and reactions](theme/README.md) | [Seasonal calendar, effects and preview URLs](theme/seasonal-themes.md) |
+| Workspace | [Interactive desk, shortcuts and rendering](workspace/README.md) | |
 
 For installation and local development, see [Getting started](../README.md#getting-started).
