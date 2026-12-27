@@ -82,6 +82,17 @@ test("the initial anchor survives the Projects pin and keyboard navigation", asy
   await page.waitForURL(/\?ref=test#contact$/);
 });
 
+test("project tilt loads near the track and respects reduced motion", async t => {
+  const page = await open(t, "/?season=default");
+  const glare = page.locator("#projects .js-tilt-glare");
+  await page.getByRole("button", { name: "Seasonal theme: Default" }).waitFor();
+  assert.equal(await glare.count(), 0);
+  await page.evaluate(() => { location.hash = "projects"; });
+  await glare.first().waitFor({ state: "attached" });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await glare.first().waitFor({ state: "detached" });
+});
+
 test("the preview selector covers all events and a reload restores Auto", async t => {
   const page = await open(t, "/?season=default", true);
   const selector = page.getByRole("button", { name: /Seasonal theme/ });
@@ -97,6 +108,10 @@ test("the preview selector covers all events and a reload restores Auto", async 
     const greeting = season.id === "hung-kings" ? portrait.getByText(season.name, { exact: true }) : wish;
     await greeting.waitFor();
     if (season.id === "hung-kings") assert.equal(await wish.count(), 0);
+    if (season.id === "christmas") {
+      const home = page.getByRole("link", { name: "Nguyen Van Minh home" });
+      assert.notEqual(await home.evaluate(link => getComputedStyle(link, "::after").backgroundImage), "none");
+    }
     assert.equal(await selector.getAttribute("title"), "Seasonal theme: " + season.name);
     if (season.id === "birthday") {
       await page.getByRole("button", { name: "Blow out the candles" }).tap();

@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
+import { useInView } from "motion/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import { useMediaQuery } from "@/hooks/use-media-query";
@@ -9,9 +10,10 @@ import { SectionHeader } from "../section-header";
 import { ProjectCard } from "./project-card";
 
 export default function ProjectsSection() {
-  const tiltEnabled = useMediaQuery("(pointer: fine) and (prefers-reduced-motion: no-preference)");
+  const canTilt = useMediaQuery("(pointer: fine) and (prefers-reduced-motion: no-preference)");
   const sectionRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const nearProjects = useInView(sectionRef, { once: true, margin: "600px 0px" });
 
   useLayoutEffect(() => {
     const section = sectionRef.current;
@@ -63,7 +65,7 @@ export default function ProjectsSection() {
             <ProjectCard
               key={project.id}
               project={project}
-              tiltEnabled={tiltEnabled}
+              tiltEnabled={canTilt && nearProjects}
             />
           ))}
         </div>

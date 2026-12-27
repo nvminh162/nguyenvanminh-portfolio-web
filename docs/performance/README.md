@@ -2,6 +2,8 @@
 
 The initial HTML includes the portfolio sections. The [entrance animation](../../src/components/preloader/style.module.scss) uses CSS, ignores pointer input and finishes without waiting for hydration. It is skipped when scripting is disabled or the visitor prefers reduced motion.
 
+The [project track](../../src/components/sections/projects/index.tsx) measures its scroll distance at startup to keep anchor positions stable. It waits until the cards approach the viewport to load tilt effects for fine pointers with motion enabled.
+
 The [Resume section](../../src/components/sections/resume/index.tsx) reserves the viewer height before loading. It requests the viewer near the viewport. A direct Resume link therefore loads it immediately, while a visitor staying at the top does not need the worker or PDF. The download link is independent of the viewer.
 
 The [footer](../../src/components/footer/footer.tsx) loads the Blog animation on demand. The [particle canvas](../../src/components/effects/particles.tsx) cancels its frame when hidden, uses a static frame with reduced motion and caps its pixel ratio at 2. It draws at up to 30 frames per second with 50 particles below 768 px and 100 on wider screens. The [seasonal guide](../theme/README.md) describes the separate event effects.

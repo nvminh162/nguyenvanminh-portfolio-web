@@ -153,7 +153,7 @@ For [Christmas](../../src/components/seasonal/christmas.tsx), [lights](../../src
 | `vietnam` | Nón lá | Vietnamese flag, drifting gold stars and red and gold fireworks. | 🇻🇳 ⭐ ❤️ 🪷 🕊️ 🌾 |
 | `mid-autumn` | Jade rabbit ears | A full moon, clouds, lanterns and star lanterns against the existing sky. Place a jade rabbit beside the portrait. | 🌕 🐇 🥮 ⭐ 🏮 🍵 |
 | `halloween` | Witch hat | Passing bats, pumpkins, corner cobwebs and an orange and purple cursor glow. | 🎃 👻 🦇 💀 🕷️ 🧛 |
-| `christmas` | Santa hat | Snowflakes with varied size, speed and drift. Add header lights, snow on the NVM logo, stars and gifts. | 🎄 🎁 🎅 ⛄ 🦌 ❄️ |
+| `christmas` | Santa hat | Snowflakes with varied size, speed and drift, header lights, stars on the home link around the NVM logo and gifts. | 🎄 🎁 🎅 ⛄ 🦌 ❄️ |
 | `default` | Original portrait | Existing background, logo and cursor. | ❤️ 😂 😮 😢 😡 🔥 |
 
 ## Preview URLs
