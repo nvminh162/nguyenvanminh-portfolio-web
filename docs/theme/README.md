@@ -39,6 +39,8 @@ Select the NVM mark to return to the hero section. Its metallic finish is darker
 
 Move the pointer across the link to tilt the mark and shift its reflection. A highlight follows the outline once on hover or keyboard focus. The link stays in place, and the elastic cursor ring disappears over the mark. Touch input keeps the logo level. Reduced motion keeps the finish static.
 
+[Skill Universe](../skills/README.md) reuses the NVM outline in the centre of its orbits. Its star field stays dark in both colour modes to preserve the contrast of the planet labels.
+
 ## Warp Speed Scroll
 
 The experimental [star field](../../src/components/effects/particles.tsx) drifts gently at rest. Faster scrolling stretches the stars into blue and violet trails. Light mode uses deeper colours and wider strokes for contrast against the pale background. Dark mode uses cyan and lavender with bright tips. Scroll up or use **Scroll to top** to reverse direction. Choose **Default** in the calendar to see the stars without event artwork.

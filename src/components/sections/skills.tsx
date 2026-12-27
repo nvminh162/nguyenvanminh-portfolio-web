@@ -2,12 +2,14 @@ import { SKILL_GROUPS } from "@/data/skills";
 import SectionWrapper from "../ui/section-wrapper";
 import SectionCard from "./section-card";
 import { SectionHeader } from "./section-header";
+import SkillUniverse from "./skill-universe";
 
 export default function SkillsSection() {
   return (
     <SectionWrapper id="skills" className="flex min-h-dvh flex-col items-center justify-center py-20">
       <div className="mx-auto w-full max-w-4xl px-4 md:px-8">
-        <SectionHeader id="skills" title="Skills" className="mb-12 md:mb-16" />
+        <SectionHeader id="skills" title="Skills" className="mb-6 md:mb-8" />
+        <SkillUniverse />
         <div className="grid gap-8">
           {SKILL_GROUPS.map((group, index) => (
             <SectionCard

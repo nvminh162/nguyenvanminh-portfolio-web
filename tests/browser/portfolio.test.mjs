@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
 import { chromium } from "playwright";
 import { availableSeasons } from "../../src/components/seasonal/config.ts";
+import { PROJECTS } from "../../src/data/projects.ts";
+import { planets } from "../../src/components/sections/skill-universe/planets.ts";
 
 const baseURL = `http://127.0.0.1:${process.env.PORT || 3000}`;
 let browser;
@@ -185,6 +187,33 @@ test("scroll to top reverses wheel momentum and reduced motion freezes the stars
   await page.mouse.wheel(0, 480);
   await page.waitForFunction(() => window.scrollY > 0);
   assert.ok(still === await snapshot());
+});
+
+test("Skill Universe rotates, opens matching projects and restores keyboard focus", async t => {
+  const page = await open(t, "/?season=default#skills");
+  const panel = page.getByRole("region", { name: "Skill Universe" });
+  await panel.getByRole("button", { name: "Pause orbits" }).click();
+  const java = panel.getByRole("button", { name: "Java", exact: true });
+  const start = await java.boundingBox();
+  await page.mouse.move(start.x + 22, start.y + 22);
+  await page.mouse.down();
+  await page.mouse.move(start.x + 110, start.y + 22, { steps: 5 });
+  await page.mouse.up();
+  assert.notEqual((await java.boundingBox()).y, start.y);
+  await panel.getByRole("button", { name: "Reset orbits" }).click();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await panel.getByRole("button", { name: "Play orbits" }).waitFor({ state: "detached" });
+  for (const planet of planets) {
+    const button = panel.getByRole("button", { name: planet.name, exact: true });
+    await button.press("Enter");
+    await panel.getByRole("heading", { name: planet.name, exact: true }).waitFor();
+    const expected = PROJECTS.filter(project => project.techIds.includes(planet.id));
+    assert.ok(expected.length > 0);
+    assert.deepEqual(await panel.getByRole("link").evaluateAll(links => links.map(link => link.getAttribute("href"))),
+      expected.map(project => project.url));
+    await page.keyboard.press("Escape");
+    await button.and(page.locator(":focus")).waitFor();
+  }
 });
 
 test("project tilt loads near the track and respects reduced motion", async t => {

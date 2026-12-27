@@ -10,7 +10,7 @@ The [project track](../../src/components/sections/projects/index.tsx) uses a sin
 
 ## Component boundaries
 
-- [Summary](../../src/components/sections/summary.tsx) and [Skills](../../src/components/sections/skills.tsx) provide different content to [SectionCard](../../src/components/sections/section-card.tsx). The shared shell owns the title, tag and entrance animation.
+- [Summary](../../src/components/sections/summary.tsx) and [Skills](../../src/components/sections/skills.tsx) provide different content to [SectionCard](../../src/components/sections/section-card.tsx). The shared shell owns the title, tag and entrance animation. [Skill Universe](../skills/README.md) sits above the two skills cards and reads technology IDs from the project catalogue.
 - [Resume](../../src/components/sections/resume/index.tsx) owns the scale, page count and error display. The [viewer](../../src/components/sections/resume/resume-pdf-viewer.tsx) measures its container and loads the local PDF worker. The [CV path](../../src/data/assets.ts) goes through a [rewrite](../../next.config.ts). Update both the filename and the upstream path when the PDF location changes.
 - The [contact form](../contact/README.md) sends a request to the App Router. Email configuration and templates stay on the server.
 - [Seasonal overlays](../theme/seasonal-themes.md) attach to the main element and the portrait by ID. Keep those elements stable when moving sections.
