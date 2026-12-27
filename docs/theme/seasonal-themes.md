@@ -184,6 +184,6 @@ Selecting **Auto** or reloading restores calendar selection. A preview never cha
 
 - Keep decorations clear of text, navigation, sticky headings, project cards and PDF controls. Decorative layers must pass pointer events through to the page.
 - Keep the existing right-drag gesture. A theme changes the six reaction choices without changing how visitors select one.
-- Offer a way to turn off seasonal effects independently of the light and dark toggle. Respect `prefers-reduced-motion` and avoid autoplay audio.
+- Offer a way to turn off seasonal effects independently of the light and dark toggle. Respect `prefers-reduced-motion`. Selecting an event never starts, stops or changes the volume of the [background music](../music/README.md).
 - Reduce particle density on mobile. Load artwork only for the selected theme and stop inactive animations.
 - Reuse the existing 2D canvas for falling particles and `canvas-confetti` for bursts where practical. SVG or transparent WebP accessories can sit outside the circular crop. GSAP, Motion and Lottie are available for more complex movement.

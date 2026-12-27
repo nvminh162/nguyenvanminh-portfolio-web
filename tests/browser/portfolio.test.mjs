@@ -59,6 +59,43 @@ test("all sections remain readable without JavaScript", async t => {
     getComputedStyle(card.parentElement.parentElement).overflowX), "auto");
 });
 
+test("music is opt-in, loops and resets to 50% on reload", async t => {
+  const page = await open(t, "/?season=default", true);
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.getByRole("button", { name: "Seasonal theme: Default" }).waitFor();
+  const player = page.locator("header audio");
+  const play = page.getByRole("button", { name: "Play Hello Vietnam" });
+  const logo = await page.getByRole("link", { name: "Nguyen Van Minh home" }).boundingBox();
+  assert.ok(logo.x + logo.width <= (await play.boundingBox()).x);
+  const panel = page.getByRole("button", { name: "Music volume" });
+  const slider = page.getByRole("slider", { name: "Music volume" });
+  await panel.tap();
+  assert.equal(await slider.inputValue(), "50");
+  await slider.press("ArrowLeft");
+  await page.keyboard.press("Escape");
+  assert.equal(await player.evaluate(audio => audio.paused && !audio.src && audio.loop), true);
+  assert.equal(await page.evaluate(() => performance.getEntriesByType("resource")
+    .some(entry => entry.name.endsWith("hello-vietnam.mp3"))), false);
+
+  await play.tap();
+  await page.waitForFunction(() => document.querySelector("header audio").currentTime > 0);
+  assert.equal(await player.evaluate(audio => audio.volume), 0.49);
+  await panel.tap();
+  await slider.press("End");
+  assert.equal(await player.evaluate(audio => audio.volume), 1);
+  await slider.press("Home");
+  assert.equal(await player.evaluate(audio => audio.volume), 0);
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Pause Hello Vietnam" }).tap();
+  assert.ok(await player.evaluate(audio => audio.paused && audio.currentTime > 0));
+
+  await page.reload();
+  await play.waitFor();
+  await panel.tap();
+  assert.equal(await slider.inputValue(), "50");
+  assert.ok(await player.evaluate(audio => audio.paused && !audio.src));
+});
+
 test("section titles reveal and stay pinned below the navigation while scrolling", async t => {
   const page = await open(t, "/#summary");
   for (const id of ["summary", "skills", "projects", "resume"]) {

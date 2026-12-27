@@ -6,6 +6,7 @@ import Link from "next/link";
 import styles from "./style.module.scss";
 import { opacity, background } from "./anim";
 import Nav from "./nav";
+import BackgroundMusic from "./background-music";
 import { cn } from "@/lib/utils";
 import FunnyThemeToggle from "../theme/funny-theme-toggle";
 import { Button } from "../ui/button";
@@ -65,17 +66,18 @@ const Header = () => {
             alt="Nguyen Van Minh home"
             width={180}
             height={180}
-            className="h-11 w-auto md:h-[3.25rem]"
+            className="h-11 w-auto max-[375px]:w-11 max-[375px]:object-cover md:h-[3.25rem]"
             loading="eager"
           />
         </HomeLink>
 
+        <BackgroundMusic />
         {isHome && <SeasonalSelector />}
         <FunnyThemeToggle mounted={mounted} className="w-5 h-5 mr-2 md:mr-4 flex" />
         {config.githubUsername && (
           <GitHubFollowersButton
             username={config.githubUsername}
-            className="mr-2 md:mr-4"
+            className="mr-2 md:mr-4 max-[360px]:[&>div]:gap-1 max-[360px]:[&>div]:px-1.5"
           />
         )}
         <Button

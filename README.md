@@ -52,6 +52,7 @@ To send messages, copy [.env.example](.env.example) to `.env.local`, fill in the
 The [feature guides](docs/README.md) describe how the site works and link to the implementation.
 
 - **Navigation.** The header links to seven homepage sections. Scrolling updates the URL hash so visitors can share a section directly.
+- **Music.** Play or pause [Hello Vietnam](docs/music/README.md) from the header. Music starts off with the volume set to 50%.
 - **Motion.** Lenis handles smooth scrolling and GSAP ScrollTrigger drives the horizontal project gallery. Motion, CSS and canvas animate cards, the portrait decorations and the particle background.
 - **Reactions.** Hold the right mouse button over an empty area, drag to an emoji and release for confetti, sound and a shockwave.
 - **Themes.** The [colour toggle](docs/theme/README.md) and [seasonal calendar](docs/theme/README.md#choosing-a-season) work independently. Auto follows Vietnam time. Visitors can [preview an event](docs/theme/seasonal-themes.md#preview-urls) or turn off decorations until the page reloads.
