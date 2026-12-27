@@ -28,18 +28,7 @@
   background: radial-gradient(#ff882354, #a340e42b 37%, transparent 70%);
 }
 
-.witch {
-  position: absolute;
-  pointer-events: none;
-  width: 46%;
-  top: -8%;
-  left: 27%;
-  aspect-ratio: 1.4;
-  background: url("./witch-hat.svg") center / contain no-repeat;
-  rotate: -6deg;
-}
-
-:global(#portrait-frame):has(> .witch) {
+:global(main):has(> .scene) :global(#portrait-frame) {
   --halo-filter: hue-rotate(-18deg);
   --accent-edge: #ffa449;
   --badge: #341450;
@@ -73,7 +62,6 @@
 .bat + .bat + .bat { top: 48%; left: 90%; scale: .8; }
 
 @media (max-width: 47.99rem) {
-  .witch { top: -1%; width: 37%; left: 31.5%; }
   .bat { left: 1%; top: 12%; }
   .bat + .bat { display: none; }
   .bat + .bat + .bat { display: block; left: 87%; }

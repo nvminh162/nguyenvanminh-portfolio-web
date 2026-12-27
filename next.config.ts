@@ -15,12 +15,6 @@ const nextConfig: NextConfig = {
       { pathname: "**", search: "" },
       { pathname: "/assets/projects/*", search: "?v=2" },
     ],
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "avatars.githubusercontent.com",
-      },
-    ],
   },
 };
 

@@ -3,6 +3,8 @@
 // Contact info (email, phone, socials) lives in src/data/contact.tsx.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { portraitPath } from "./assets";
+
 const config = {
   // ── SEO ───────────────────────────────────────────────────────────────────
   fullName: "Nguyen Van Minh",
@@ -26,7 +28,9 @@ const config = {
   /** Canonical site URL */
   site: "https://nvminh162.id.vn",
 
-  portrait: "https://avatars.githubusercontent.com/u/121565657?v=4",
+  get portrait() {
+    return this.site + portraitPath("default");
+  },
   get ogImg() {
     return this.site + "/assets/seo/og-image.png";
   },

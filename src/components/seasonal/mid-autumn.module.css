@@ -50,22 +50,10 @@
   background-image: url("./lantern.svg");
 }
 
-.ears,
 .rabbit {
   position: absolute;
   pointer-events: none;
   filter: drop-shadow(0 2px 3px #164c4b44);
-}
-
-.ears {
-  width: 28%;
-  left: 36%;
-  top: -2%;
-  aspect-ratio: 1.45;
-  background: url("./jade-ears.svg") center / contain no-repeat;
-}
-
-.rabbit {
   width: 26%;
   bottom: 8%;
   right: -8%;
@@ -73,7 +61,7 @@
   background: url("./jade-rabbit.svg") center / contain no-repeat;
 }
 
-:global(#portrait-frame):has(> .ears) {
+:global(main):has(> .scene) :global(#portrait-frame) {
   --badge: #173765;
   --badge-text: #ffedbf;
   box-shadow: 0 0 0 7px #354b83, 0 0 48px #ffa53266;

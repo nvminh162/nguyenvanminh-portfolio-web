@@ -25,7 +25,7 @@
   filter: hue-rotate(-45deg);
 }
 
-:global(#portrait-frame):has(> .crown) {
+:global(main):has(> .scene) :global(#portrait-frame) {
   --halo-filter: hue-rotate(-115deg);
   --accent-edge: #c79aed;
   --badge: linear-gradient(115deg, #4c226f, #7c366f);
@@ -33,45 +33,10 @@
   box-shadow: 0 0 0 6px #b78cd7, 0 0 56px #bf7dff65;
 }
 
-.crown {
-  position: absolute;
-  pointer-events: none;
-  top: 5%;
-  left: 29%;
-  width: 42%;
-  aspect-ratio: 2.5;
-  background:
-    url("./rose.svg") center 5% / 28% no-repeat,
-    url("./flower-crown.svg") center / contain no-repeat;
-  filter: drop-shadow(0 1px 1px #501d4e52);
-}
-
-.crown::before,
-.crown::after,
 .bloom {
   position: absolute;
   aspect-ratio: 1;
   background: url("./rose.svg") center / contain no-repeat;
-}
-
-.crown::before,
-.crown::after {
-  content: "";
-  top: 34%;
-  width: 22%;
-}
-
-.crown::before {
-  left: 17%;
-  filter: hue-rotate(-53deg);
-}
-
-.crown::after {
-  right: 17%;
-  filter: hue-rotate(24deg);
-}
-
-.bloom {
   width: 4rem;
   translate: -50% -50%;
   opacity: 0;

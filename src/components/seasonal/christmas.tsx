@@ -26,8 +26,6 @@ export default function Christmas() {
       fireworks={false}
       wish={wish}
       greeting={<><Snowflake size={16} aria-hidden="true" />Merry Christmas</>}
-    >
-      <div aria-hidden="true" className={styles.santa} />
-    </Celebration>
+    />
   );
 }

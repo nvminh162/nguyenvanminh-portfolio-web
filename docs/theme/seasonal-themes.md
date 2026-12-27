@@ -11,6 +11,7 @@ Seasonal behaviour lives in [src/components/seasonal/](../../src/components/seas
 | Calendar and preview | The [catalogue](../../src/components/seasonal/config.ts) defines IDs, names, dates and priority in array order. Set an event's `enabled` flag to `true` with its implementation. The [hook](../../src/components/seasonal/use-seasonal-theme.ts), menu and URL validation use the same filtered list. |
 | Seasonal selector | The homepage [header](../../src/components/header/header.tsx) places the [selector](../../src/components/seasonal/seasonal-selector.tsx) between the speaker and colour toggle in production and development. The header controls spacing for all three icons. The selector uses [Button](../../src/components/ui/button.tsx) and [DropdownMenu](../../src/components/ui/dropdown-menu.tsx) with radio items. |
 | Colour mode | Leave the [light/dark toggle](../../src/components/theme/funny-theme-toggle.tsx), its preference and `next-themes` independent. Switching seasons must preserve the selected colour mode, and vice versa. |
+| Portrait | The [hero](../../src/components/sections/hero.tsx) reserves a circular crop inside `#portrait-frame`. Once the calendar or preview resolves, the overlays mount the active image in `#portrait-image`. Without JavaScript, the hero displays the default image. |
 | Visual effects | [AppOverlays](../../src/components/app-overlays.tsx) mounts the [seasonal overlays](../../src/components/seasonal/seasonal-overlays.tsx) on the homepage. Every catalogue ID maps to its reactions and a dynamically loaded component. The [shared celebration component](../../src/components/seasonal/celebration.tsx) uses React portals to attach the fixed background to the main element and decorations to the portrait frame. The original particle canvas and cursor remain independent. The canvas pauses while hidden, and the elastic cursor is disabled for touch-only input or reduced motion. |
 
 ### Selector behaviour
@@ -23,7 +24,7 @@ Seasonal behaviour lives in [src/components/seasonal/](../../src/components/seas
 
 **Remove only the selector.** Remove its import and render site from the header. The hook and calendar have no dependency on the selector.
 
-**Remove all seasonal behaviour.** Disconnect the selector and replace the seasonal boundary in `AppOverlays` with the original homepage `<RadialMenu />`. Remove the portrait frame ID, seasonal module and seasonal tests. The original portrait, particle background, cursor, six reactions and colour toggle work without seasonal settings or a seasonal provider.
+**Remove all seasonal behaviour.** Disconnect the selector and replace the seasonal boundary in `AppOverlays` with the original homepage `<RadialMenu />`. Render the default image directly in the hero by removing its `noscript` wrapper. Keep the default path in [assets](../../src/data/assets.ts) and remove the seasonal type import, portrait IDs, event images, seasonal module and seasonal tests. The original portrait, particle background, cursor, six reactions and colour toggle work without seasonal settings or a seasonal provider.
 
 Keep this specification and the [theme guide](README.md) in sync with any change to these boundaries. Document the actual integration points when they exist.
 
@@ -79,11 +80,13 @@ These examples use the [2027 Vietnamese lunar calendar](https://tao.inti.foundat
 
 The reaction menu loads only when a fine pointer is available. The [reaction gesture](../../src/components/radial-menu/gesture.ts) uses the nearest of six directions with the first emoji at the top. Losing focus cancels a pending gesture. Reduced motion suppresses page shake.
 
-The design preserves the existing typography, content and layout. Accessories scale with the portrait frame and leave the face visible. On small screens the fish and rabbit sit higher along the edge of the frame to clear the badge. Smaller lanterns and a shorter witch hat leave space for the speech bubble. The original GitHub image stays unchanged. Themes without a cursor effect keep the existing cursor.
+Store square 1024 × 1024 WebP portraits in [public/assets/avatars](../../public/assets/avatars/). The [path helper](../../src/data/assets.ts) uses the catalogue ID as the filename, for example `lunar-new-year.webp`. Both Vietnam windows use `vietnam.webp`. If an event portrait fails to load, `default.webp` replaces it while the event stays active. Selecting another event requests its own image.
+
+Clothing and headwear are part of each photo. Frames, badges and speech bubbles sit around the portrait and leave the face visible. On small screens the fish and rabbit sit higher along the edge of the frame to clear the badge. Themes without a cursor effect keep the existing cursor.
 
 ### New Year
 
-New Year frames the original portrait in gold. A speech bubble displays one of eight [English wishes](../../src/components/seasonal/new-year.tsx), chosen at random when New Year opens. The wish stays the same while scrolling, switching colour modes or counting down. Reloading the page or reactivating the event draws again and can repeat a wish.
+A gold frame surrounds the New Year portrait of Minh in a navy suit. A speech bubble displays one of eight [English wishes](../../src/components/seasonal/new-year.tsx), chosen at random when New Year opens. The wish stays the same while scrolling, switching colour modes or counting down. Reloading the page or reactivating the event draws again and can repeat a wish.
 
 The separate badge below the portrait uses the year of the date in Vietnam, including in a preview. For example, a preview on 26 December 2026 reads “Welcome 2026”. On 31 December the badge counts down to 2027. At midnight it switches to “Happy New Year 2027” through 3 January. The badge is informational. To restore the original portrait, background and reactions, choose **Default** in the header calendar menu.
 
@@ -97,7 +100,7 @@ The [Birthday theme](../../src/components/seasonal/birthday.tsx) runs for one da
 
 ### Lunar New Year
 
-The original portrait wears a red and gold [khăn đóng](../../src/components/seasonal/khan-dong.svg). The badge pairs the year in Vietnam with its Vietnamese zodiac animal, including the Buffalo and Cat. The entire event window falls in the Gregorian year of the incoming Tết. A preview on 26 December 2026 reads “Tết 2026 · Year of the Horse”. From 30 January through 15 February 2027 the badge reads “Tết 2027 · Year of the Goat”, including the days before lunar midnight.
+The Tết portrait shows Minh in a red áo dài and khăn đóng. The badge pairs the year in Vietnam with its Vietnamese zodiac animal, including the Buffalo and Cat. The entire event window falls in the Gregorian year of the incoming Tết. A preview on 26 December 2026 reads “Tết 2026 · Year of the Horse”. From 30 January through 15 February 2027 the badge reads “Tết 2027 · Year of the Goat”, including the days before lunar midnight.
 
 The speech bubble draws one of eight English wishes when the theme opens. At midnight in Vietnam on the first day of the first lunar month, fireworks appear and the bubble switches to a Lunar New Year greeting. On the second day the regular wish returns. Previews use the actual date in Vietnam.
 
@@ -105,15 +108,15 @@ The [Tết scene](../../src/components/seasonal/lunar-new-year.module.css) frame
 
 ### Valentine’s Day
 
-A rose frame surrounds the original portrait and leaves the face unobstructed. A heart beside “Happy Valentine’s Day” sits in the badge below the portrait. The speech bubble picks one of eight [English wishes](../../src/components/seasonal/valentine.tsx) when the theme opens and keeps it while scrolling or switching colour modes.
+A rose frame matches the rose on Minh’s lapel. A heart beside “Happy Valentine’s Day” sits in the badge below the portrait. The speech bubble picks one of eight [English wishes](../../src/components/seasonal/valentine.tsx) when the theme opens and keeps it while scrolling or switching colour modes.
 
 A soft pink glow and [ribbon hearts](../../src/components/seasonal/heart-ribbon.svg) frame all homepage sections. Hearts float up the sides at half density on mobile. With a fine pointer, mouse movement leaves a short trail of hearts that fade in under half a second. The trail ignores touch input. Reduced motion keeps the background hearts still and disables the trail.
 
 ### International Women’s Day
 
-A [flower crown](../../src/components/seasonal/flower-crown.svg) rests on the hair above the forehead. The lilac frame carries a “Happy Women’s Day” badge. The speech bubble picks one of eight [English wishes](../../src/components/seasonal/womens-day.tsx) when the theme opens.
+Minh wears a grey suit with a pink tulip on the lapel. The lilac frame carries a “Happy Women’s Day” badge. The speech bubble picks one of eight [English wishes](../../src/components/seasonal/womens-day.tsx) when the theme opens.
 
-[Tulips](../../src/components/seasonal/tulips.svg) frame the lower corners as pink and lilac petals fall along the sides of every homepage section. Small screens show half as many petals. Clicking or tapping an open area makes a [rose](../../src/components/seasonal/rose.svg) open, rise and fade behind the content. A new click restarts the bloom. Reduced motion keeps the crown and tulips, stops the petals and disables the bloom.
+[Tulips](../../src/components/seasonal/tulips.svg) frame the lower corners as pink and lilac petals fall along the sides of every homepage section. Small screens show half as many petals. Clicking or tapping an open area makes a [rose](../../src/components/seasonal/rose.svg) open, rise and fade behind the content. A new click restarts the bloom. Reduced motion keeps the tulips, stops the petals and disables the bloom.
 
 ### April Fools’ Day
 
@@ -121,39 +124,39 @@ On [April Fools’ Day](../../src/components/seasonal/april-fools.tsx), clownfis
 
 ### Hung Kings Festival
 
-The [Hung Kings Festival](../../src/components/seasonal/hung-kings.tsx) places a deep red “Hung Kings Festival” badge with a bronze border below the original portrait. The portrait has no headwear or speech bubble. Two Đông Sơn drum motifs sit at opposite corners and [Chim Lạc birds](../../src/components/seasonal/lac-bird.svg) glide slowly along the margins. Reduced motion keeps the birds still. The cursor and reactions remain unchanged.
+The [Hung Kings Festival](../../src/components/seasonal/hung-kings.tsx) places a deep red “Hung Kings Festival” badge with a bronze border below the portrait of Minh in a dark blue áo dài. The portrait has no headwear or speech bubble. Two Đông Sơn drum motifs sit at opposite corners and [Chim Lạc birds](../../src/components/seasonal/lac-bird.svg) glide slowly along the margins. Reduced motion keeps the birds still. The cursor and reactions remain unchanged.
 
 ### Vietnam
 
-The [Vietnam](../../src/components/seasonal/vietnam.tsx) theme places a [nón lá](../../src/components/seasonal/non-la.svg) above the forehead and the [national flag](../../src/components/seasonal/vietnam-flag.svg) near the top left. Gold stars drift along the edges, red and gold fireworks bloom on opposite sides and red silk frames the bottom. Both holiday windows share one preview and one reaction palette.
+The [Vietnam](../../src/components/seasonal/vietnam.tsx) portrait shows Minh in a nón lá and a red shirt with a yellow star. The [national flag](../../src/components/seasonal/vietnam-flag.svg) appears near the top left. Gold stars drift along the edges, red and gold fireworks bloom on opposite sides and red silk frames the bottom. Both holiday windows share one preview and one reaction palette.
 
 ### Mid-Autumn Festival
 
-The [Mid-Autumn Festival](../../src/components/seasonal/mid-autumn.tsx) adds rabbit ears above the hairline and a [jade rabbit](../../src/components/seasonal/jade-rabbit.svg) beside the portrait. A full moon, soft clouds, a red lantern and a [star lantern](../../src/components/seasonal/star-lantern.svg) frame the page. The lanterns and rabbit stay still with reduced motion.
+The [Mid-Autumn Festival](../../src/components/seasonal/mid-autumn.tsx) places a [jade rabbit](../../src/components/seasonal/jade-rabbit.svg) beside the portrait. A full moon, soft clouds, a red lantern and a [star lantern](../../src/components/seasonal/star-lantern.svg) frame the page. The lanterns and rabbit stay still with reduced motion.
 
 ### Halloween
 
-A [witch hat](../../src/components/seasonal/witch-hat.svg) sits above the eyes for [Halloween](../../src/components/seasonal/halloween.tsx). Bats cross the corners above carved pumpkins. An orange and purple glow follows mouse movement behind the content on devices with a fine pointer. Touch input skips the glow. Reduced motion keeps the bats still and disables the glow.
+The [Halloween](../../src/components/seasonal/halloween.tsx) portrait features a bat pin on a black jacket. Bats cross the corners above carved pumpkins. An orange and purple glow follows mouse movement behind the content on devices with a fine pointer. Touch input skips the glow. Reduced motion keeps the bats still and disables the glow.
 
 ### Christmas
 
-For [Christmas](../../src/components/seasonal/christmas.tsx), [lights](../../src/components/seasonal/lights.svg) hang below the header and [stars](../../src/components/seasonal/logo-stars.svg) surround the original logo in both colour modes. A [Santa hat](../../src/components/seasonal/santa-hat.svg) sits on the portrait. Snowflakes of different sizes drift at different speeds above evergreen trees and presents. Mobile screens show half as many flakes. Reduced motion stops snowfall and keeps the lights steady.
+For [Christmas](../../src/components/seasonal/christmas.tsx), [lights](../../src/components/seasonal/lights.svg) hang below the header and [stars](../../src/components/seasonal/logo-stars.svg) surround the original logo in both colour modes. Minh wears a red Santa coat and hat. Snowflakes of different sizes drift at different speeds above evergreen trees and presents. Mobile screens show half as many flakes. Reduced motion stops snowfall and keeps the lights steady.
 
 ### Event designs
 
 | Theme | Portrait | Scene and interaction | Reaction palette |
 | --- | --- | --- | --- |
 | `new-year` | Shimmering gold frame and a speech bubble with a random wish | Gold ribbons, confetti and fireworks across all sections. Count down to midnight on 31 December, then show the new year. | 🎆 🎇 🎉 🥂 🍾 ✨ |
-| `birthday` | [Party hat](../../src/components/seasonal/birthday-hat.svg), birthday badge and an interactive cake beside the portrait | Balloons, confetti and a message when visitors blow out the candles. | 🎂 🥳 🎈 🎁 🎉 🌟 |
+| `birthday` | Party hat, birthday badge and an interactive cake beside the portrait | Balloons, confetti and a message when visitors blow out the candles. | 🎂 🥳 🎈 🎁 🎉 🌟 |
 | `lunar-new-year` | Traditional khăn đóng | Falling yellow apricot and peach blossoms, red lanterns and lucky envelopes. Show the Vietnamese zodiac animal for the incoming lunar year, with fireworks and a greeting at midnight. | 🧧 🌸 🍊 🏮 💰 🐉 |
 | `valentine` | Rose frame and a random wish | Floating hearts, ribbon hearts, a soft pink glow and a short mouse trail. | ❤️ 💘 🌹 💌 🧸 💝 |
-| `womens-day` | Flower crown, lilac frame and a random wish | Falling rose and tulip petals, corner tulips and a rose that blooms on click or tap. | 🌹 🌷 🌸 💐 🌻 💖 |
-| `april-fools` | A fish peeking over the frame | Occasional fish and bubbles. Select the fish for another joke. Avoid fake errors or disruptive controls. | 🐟 🤡 😂 🐠 🤣 🙃 |
-| `hung-kings` | Original portrait with a festival badge below it | Subtle Đông Sơn drum patterns and slow Chim Lạc motifs in bronze, antique gold and deep red. | Default |
+| `womens-day` | Tulip lapel pin, lilac frame and a random wish | Falling rose and tulip petals, corner tulips and a rose that blooms on click or tap. | 🌹 🌷 🌸 💐 🌻 💖 |
+| `april-fools` | Blue shirt with a fish motif and a clickable fish on the frame | Occasional fish and bubbles. Select the fish for another joke. Avoid fake errors or disruptive controls. | 🐟 🤡 😂 🐠 🤣 🙃 |
+| `hung-kings` | Dark blue áo dài with a drum motif and a festival badge below the portrait | Subtle Đông Sơn drum patterns and slow Chim Lạc motifs in bronze, antique gold and deep red. | Default |
 | `vietnam` | Nón lá | Vietnamese flag, drifting gold stars and red and gold fireworks. | 🇻🇳 ⭐ ❤️ 🪷 🕊️ 🌾 |
-| `mid-autumn` | Jade rabbit ears | A full moon, clouds, lanterns and star lanterns against the existing sky. Place a jade rabbit beside the portrait. | 🌕 🐇 🥮 ⭐ 🏮 🍵 |
-| `halloween` | Witch hat | Passing bats, pumpkins, corner cobwebs and an orange and purple cursor glow. | 🎃 👻 🦇 💀 🕷️ 🧛 |
-| `christmas` | Santa hat | Snowflakes with varied size, speed and drift, header lights, stars on the home link around the NVM logo and gifts. | 🎄 🎁 🎅 ⛄ 🦌 ❄️ |
+| `mid-autumn` | Teal áo dài with a star lantern | A full moon, clouds, lanterns and star lanterns against the existing sky. Place a jade rabbit beside the portrait. | 🌕 🐇 🥮 ⭐ 🏮 🍵 |
+| `halloween` | Black jacket with a bat pin | Passing bats, pumpkins, corner cobwebs and an orange and purple cursor glow. | 🎃 👻 🦇 💀 🕷️ 🍬 |
+| `christmas` | Santa coat and hat | Snowflakes with varied size, speed and drift, header lights, stars on the home link around the NVM logo and gifts. | 🎄 🎅 ❄️ 🎁 ⛄ 🦌 |
 | `default` | Original portrait with a compact `#OpenToWork` speech bubble and green dot | Existing background, logo and cursor. | ❤️ 😂 😮 😢 😡 🔥 |
 
 ## Preview URLs
@@ -167,7 +170,7 @@ Direct links with `/?season=<theme-id>` open an enabled event once. The seasonal
 | `/?season=birthday` | Celebrate Minh’s birthday and try blowing out the candles |
 | `/?season=lunar-new-year` | Show Tết with the zodiac for the current year in Vietnam |
 | `/?season=valentine` | Show Valentine’s Day even during Tết |
-| `/?season=womens-day` | Show Women’s Day with a flower crown and tulips |
+| `/?season=womens-day` | Show Women’s Day with a tulip lapel pin and corner tulips |
 | `/?season=april-fools` | Show the fish and its jokes |
 | `/?season=hung-kings` | Show the festival badge below the portrait, bronze drums and Chim Lạc birds |
 | `/?season=vietnam` | Preview either Vietnamese national holiday window |
@@ -186,4 +189,4 @@ Selecting **Auto** or reloading restores calendar selection. A preview never cha
 - Keep the existing right-drag gesture. A theme changes the six reaction choices without changing how visitors select one.
 - Offer a way to turn off seasonal effects independently of the light and dark toggle. Respect `prefers-reduced-motion`. Selecting an event never starts, stops or changes the volume of the [background music](../music/README.md).
 - Reduce particle density on mobile. Load artwork only for the selected theme and stop inactive animations.
-- Reuse the existing 2D canvas for falling particles and `canvas-confetti` for bursts where practical. SVG or transparent WebP accessories can sit outside the circular crop. GSAP, Motion and Lottie are available for more complex movement.
+- Reuse the existing 2D canvas for falling particles and `canvas-confetti` for bursts where practical. Keep interactive elements at the edge of the circular crop. GSAP, Motion and Lottie are available for more complex movement.

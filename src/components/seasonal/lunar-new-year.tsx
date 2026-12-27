@@ -47,8 +47,6 @@ export default function LunarNewYear({ midnight }: { midnight: number }) {
       fireworks={firstDay}
       wish={firstDay ? "Happy Lunar New Year! May your home be filled with joy." : wish}
       greeting={`Tết ${year} · Year of the ${animal}`}
-    >
-      <div aria-hidden="true" className={styles.headdress} />
-    </Celebration>
+    />
   );
 }

@@ -44,18 +44,7 @@
   right: 4%;
 }
 
-.headdress {
-  position: absolute;
-  width: 34%;
-  left: 33%;
-  top: 7%;
-  aspect-ratio: 240 / 128;
-  pointer-events: none;
-  background: url("./khan-dong.svg") center / contain no-repeat;
-  filter: drop-shadow(0 2px 2px #55101544);
-}
-
-:global(#portrait-frame):has(> .headdress) {
+:global(main):has(> .scene) :global(#portrait-frame) {
   --badge: linear-gradient(110deg, #8d0a22, #bf1624, #87071e);
   box-shadow: 0 0 0 9px #b51220, 0 0 0 10px #ffcf70, 0 0 60px #ff3a2855;
 }

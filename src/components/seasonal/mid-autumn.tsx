@@ -30,7 +30,6 @@ export default function MidAutumn() {
       wish={wish}
       greeting={<><Moon size={16} aria-hidden="true" />Happy Mid-Autumn Festival</>}
     >
-      <div aria-hidden="true" className={styles.ears} />
       <div aria-hidden="true" className={styles.rabbit} />
     </Celebration>
   );

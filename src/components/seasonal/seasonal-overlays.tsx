@@ -1,4 +1,8 @@
 import { useMediaQuery } from "@/hooks/use-media-query";
+import { portraitPath } from "@/data/assets";
+import { config } from "@/data/config";
+import Image from "next/image";
+import { useState } from "react";
 import type { Season } from "./config";
 import dynamic from "next/dynamic";
 import { createPortal } from "react-dom";
@@ -122,16 +126,33 @@ const themes = {
   "christmas": { Effect: Christmas, reactions: christmasReactions },
 } satisfies Record<Season["id"], unknown>;
 
+function Portrait({ season }: { season: Season["id"] | "default" }) {
+  const [failed, setFailed] = useState(false);
+  return (
+    <Image
+      src={portraitPath(failed ? "default" : season)}
+      alt={config.fullName + " portrait"}
+      fill
+      unoptimized
+      fetchPriority="high"
+      loading="eager"
+      onError={() => setFailed(true)}
+    />
+  );
+}
+
 export default function SeasonalOverlays() {
   const hasMouse = useMediaQuery("(any-pointer: fine)");
   const { active, midnight } = useSeasonalTheme();
   const theme = active === "default" ? undefined : themes[active];
-  // Wait for the Vietnam calendar before showing availability on non-event days.
-  const portrait = midnight && !theme ? document.getElementById("portrait-frame") : null;
+  // Resolve the calendar and preview before requesting a single portrait.
+  const image = midnight ? document.getElementById("portrait-image") : null;
+  const portrait = image?.parentElement;
   return (
     <>
       {hasMouse && <RadialMenu items={theme?.reactions} />}
-      {portrait && createPortal(
+      {image && createPortal(<Portrait key={active} season={active} />, image)}
+      {portrait && !theme && createPortal(
         <p className={`${styles.wish} ${styles.availability}`}>#OpenToWork</p>,
         portrait
       )}

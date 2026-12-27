@@ -33,6 +33,12 @@ async function open(t, path, mobile = false) {
   return page;
 }
 
+async function checkPortrait(page, id) {
+  const image = page.locator(`#portrait-frame img[src$="/assets/avatars/${id}.webp"]`);
+  await image.evaluate(img => img.decode());
+  assert.equal(await page.locator("#portrait-frame img").count(), 1);
+}
+
 test("homepage identity is present in HTML and stays off error routes", async () => {
   const html = await (await fetch(baseURL)).text();
   assert.deepEqual(
@@ -42,6 +48,7 @@ test("homepage identity is present in HTML and stays off error routes", async ()
   const json = html.match(/<script type="application\/ld\+json">(.+?)<\/script>/);
   const profile = JSON.parse(json[1])["@graph"].find(node => node["@type"] === "ProfilePage");
   assert.equal(profile.mainEntity.name, "Nguyen Van Minh");
+  assert.equal(new URL(profile.mainEntity.image).pathname, "/assets/avatars/default.webp");
   const missing = await fetch(baseURL + "/not-a-portfolio-page");
   assert.equal(missing.status, 404);
   const errorPage = await missing.text();
@@ -53,6 +60,7 @@ test("all sections remain readable without JavaScript", async t => {
   const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   t.after(() => page.close());
   await page.goto(baseURL);
+  await checkPortrait(page, "default");
   assert.ok(await page.evaluate(() => document.body.scrollWidth <= innerWidth &&
     [...document.querySelectorAll("main h1, main h2")].every(el => el.checkVisibility({ opacityProperty: true }))));
   assert.equal(await page.locator("#projects article").first().evaluate(card =>
@@ -167,6 +175,7 @@ test("the preview selector covers all events and a reload restores Auto", async 
   };
   for (const season of availableSeasons) {
     await select(season.name);
+    await checkPortrait(page, season.id);
     const greeting = season.id === "hung-kings" ? portrait.getByText(season.name, { exact: true }) : wish;
     await greeting.waitFor();
     assert.equal(await availability.count(), 0);
@@ -181,10 +190,17 @@ test("the preview selector covers all events and a reload restores Auto", async 
       await page.getByRole("button", { name: "Relight the candles" }).tap();
     }
     await select("Default");
+    await checkPortrait(page, "default");
     await greeting.waitFor({ state: "detached" });
     await availability.waitFor();
   }
+  await page.route("**/assets/avatars/birthday.webp", route => route.abort());
   await select("Birthday");
+  await page.getByRole("button", { name: "Blow out the candles" }).waitFor();
+  await checkPortrait(page, "default");
+  await page.unroute("**/assets/avatars/birthday.webp");
+  await select("Christmas");
+  await checkPortrait(page, "christmas");
   await page.reload({ waitUntil: "domcontentloaded" });
   await page.getByRole("button", { name: "Seasonal theme: Auto" }).waitFor();
 });

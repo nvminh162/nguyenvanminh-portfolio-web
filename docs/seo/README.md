@@ -1,6 +1,6 @@
 # Search and sharing
 
-[Site configuration](../../src/data/config.ts) owns the public URL, name, role, descriptions and portrait. The [homepage](../../src/app/page.tsx) renders the canonical URL, Open Graph and Twitter cards, and a JSON-LD graph with WebSite and ProfilePage. The profile identifies a single person and references the GitHub and LinkedIn URLs in [contact data](../../src/data/contact.tsx).
+[Site configuration](../../src/data/config.ts) owns the public URL, name, role, descriptions and portrait URL. The profile always uses the [default portrait](../../public/assets/avatars/default.webp), including during seasonal previews. The [homepage](../../src/app/page.tsx) renders the canonical URL, Open Graph and Twitter cards, and a JSON-LD graph with WebSite and ProfilePage. The profile identifies a single person and references the GitHub and LinkedIn URLs in [contact data](../../src/data/contact.tsx).
 
 The canonical URL is the homepage for every seasonal preview. Hash links identify sections within that document. Keep only indexable pages in the [sitemap](../../public/sitemap.xml) referenced by [robots.txt](../../public/robots.txt). The shared layout does not assign the homepage canonical or an index directive to errors.
 

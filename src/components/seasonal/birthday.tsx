@@ -61,7 +61,6 @@ export default function Birthday() {
       wish={lit ? "It’s my birthday! Tap the cake to make a wish with me." : wish}
       greeting={<><CakeSlice size={16} aria-hidden="true" />Happy Birthday 16/02/2004</>}
     >
-      <div aria-hidden="true" className={styles.hat} />
       <button type="button" className={styles.cake} aria-label={action} title={action} onClick={toggleCandles}>
         {lit && <span className={styles.flames} aria-hidden="true"><span /></span>}
       </button>

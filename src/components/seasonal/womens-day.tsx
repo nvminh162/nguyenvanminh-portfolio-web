@@ -50,8 +50,6 @@ export default function WomensDay() {
       fireworks={false}
       wish={wish}
       greeting={<><Flower2 size={16} aria-hidden="true" />Happy Women’s Day</>}
-    >
-      <div aria-hidden="true" className={styles.crown} />
-    </Celebration>
+    />
   );
 }

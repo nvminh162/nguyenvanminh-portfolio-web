@@ -57,8 +57,6 @@ export default function Halloween() {
       fireworks={false}
       wish={wish}
       greeting={<><Ghost size={16} aria-hidden="true" />Happy Halloween</>}
-    >
-      <div aria-hidden="true" className={styles.witch} />
-    </Celebration>
+    />
   );
 }

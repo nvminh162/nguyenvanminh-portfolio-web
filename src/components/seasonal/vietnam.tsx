@@ -24,8 +24,6 @@ export default function Vietnam() {
       fireworks={true}
       wish={wish}
       greeting={<><Star size={16} aria-hidden="true" />Proudly Vietnamese</>}
-    >
-      <div aria-hidden="true" className={styles.hat} />
-    </Celebration>
+    />
   );
 }

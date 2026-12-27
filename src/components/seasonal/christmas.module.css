@@ -37,18 +37,7 @@
   box-shadow: none;
 }
 
-.santa {
-  position: absolute;
-  pointer-events: none;
-  top: -4%;
-  left: 31%;
-  width: 45%;
-  aspect-ratio: 1.44;
-  background: url("./santa-hat.svg") center / contain no-repeat;
-  filter: drop-shadow(0 2px 2px #12244953);
-}
-
-:global(#portrait-frame):has(> .santa) {
+:global(main):has(> .scene) :global(#portrait-frame) {
   --badge: #0b533f;
   --badge-text: #fff6cc;
   --accent-edge: #ffcb76;

@@ -46,19 +46,6 @@
   box-shadow: 0 0 0 8px #7866e4, 0 0 32px #894bff7a, 0 0 80px #36b4ff60;
 }
 
-.hat {
-  position: absolute;
-  pointer-events: none;
-  width: 29%;
-  left: 35.5%;
-  top: -7%;
-  aspect-ratio: 140 / 156;
-  transform-origin: bottom;
-  rotate: -14deg;
-  background: url("./birthday-hat.svg") center / contain no-repeat;
-  filter: drop-shadow(0 2px 2px #301a583d);
-}
-
 .cake {
   position: absolute;
   pointer-events: auto;

@@ -6,6 +6,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { config } from "@/data/config";
+import { portraitPath } from "@/data/assets";
 import { buttonVariants } from "../ui/button";
 import ScrollDownIcon from "../scroll-down-icon";
 import SectionWrapper from "../ui/section-wrapper";
@@ -15,16 +16,10 @@ const HeroSection = () => (
     <div className="flex min-h-svh flex-col gap-7 px-5 pt-24 pb-6 sm:px-8 md:gap-10 md:pt-28 md:pb-8">
       <div className="mx-auto grid w-full max-w-5xl flex-1 content-center items-center justify-items-center gap-7 md:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] md:gap-10">
         <div id="portrait-frame" className="relative aspect-square w-[clamp(9rem,42vw,13rem)] rounded-full border border-slate-300/70 bg-white/70 p-1.5 shadow-[0_16px_48px_-16px_rgba(15,23,42,0.35)] md:col-start-2 md:row-start-1 md:w-[clamp(13rem,26vw,21rem)] md:p-2.5 dark:border-white/15 dark:bg-white/10 dark:shadow-[0_0_72px_-20px_rgba(96,165,250,0.35)]">
-          <div className="relative size-full overflow-hidden rounded-full">
-            <Image
-              src={config.portrait}
-              alt={config.fullName + " portrait"}
-              fill
-              sizes="(min-width: 1280px) 21rem, (min-width: 768px) 26vw, (min-width: 500px) 13rem, 42vw"
-              className="object-cover"
-              fetchPriority="high"
-              loading="eager"
-            />
+          <div id="portrait-image" className="relative size-full overflow-hidden rounded-full">
+            <noscript>
+              <Image src={portraitPath("default")} alt={config.fullName + " portrait"} fill unoptimized />
+            </noscript>
           </div>
         </div>
 
