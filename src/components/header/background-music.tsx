@@ -7,6 +7,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { toast } from "../ui/use-toast";
 
 const track = "/assets/sounds/hello-vietnam.mp3";
+export const trackTitle = "Hello Vietnam";
 const defaultVolume = 50;
 export const toggleMusicEvent = "portfolio:toggle-music";
 
@@ -33,7 +34,7 @@ export default function BackgroundMusic() {
   const [open, setOpen] = useState(false);
   const [playing, setPlaying] = useState(false);
   const { volume, setVolume } = useMusicVolume();
-  const action = playing ? "Music volume" : "Play Hello Vietnam";
+  const action = playing ? "Music volume" : `Play ${trackTitle}`;
   const Speaker = playing && volume > 0 ? Volume2 : VolumeX;
   const onToggle = useEffectEvent(() => { void togglePlayback(); });
 
@@ -78,7 +79,7 @@ export default function BackgroundMusic() {
       if (error instanceof DOMException && error.name === "AbortError") return;
       player.pause();
       setPlaying(false);
-      toast({ title: "Could not play Hello Vietnam. Please try again.", variant: "destructive" });
+      toast({ title: `Could not play ${trackTitle}. Please try again.`, variant: "destructive" });
     }
   }
 
@@ -111,13 +112,13 @@ export default function BackgroundMusic() {
         </Button>
       </PopoverTrigger>
       <PopoverContent
-        aria-label="Hello Vietnam"
+        aria-label={trackTitle}
         className="z-[1001] w-60 space-y-1 rounded-xl px-4 py-3 font-sans text-sm"
         collisionPadding={12}
         sideOffset={8}
       >
         <div className="flex items-center justify-between">
-          <span className="font-semibold">Hello Vietnam</span>
+          <span className="font-semibold">{trackTitle}</span>
           <Button variant="secondary" size="sm" onClick={togglePlayback}>
             {playing ? "Pause" : "Play"}
           </Button>

@@ -142,7 +142,7 @@ export default function Workspace() {
     { id: "monitor", icon: Monitor, label: "Open MinhOS", run: () => openDevice("monitor") },
     { id: "laptop", icon: Laptop, label: "GitHub", href: contact.social.github },
     { id: "book", icon: BookOpen, label: "Resume", href: "#resume" },
-    { id: "phone", icon: Smartphone, label: "Open phone", run: () => openDevice("phone") },
+    { id: "phone", icon: Smartphone, label: "Open iPhone", run: () => openDevice("phone") },
     {
       id: "speaker",
       icon: playing ? Volume2 : VolumeX,
@@ -179,7 +179,7 @@ export default function Workspace() {
       >
         <div className={styles.heading}>
           <h2 id="workspace-title">My Workspace</h2>
-          <p>Open the monitor to try MinhOS or pick up my phone.</p>
+          <p>Open the monitor to try MinhOS or pick up my iPhone.</p>
         </div>
         <div className={styles.stage}>
           <div
@@ -291,13 +291,13 @@ export default function Workspace() {
             }}
           >
             <header>
-              <DialogTitle>{device === "phone" ? "Minh’s phone" : device ? "MinhOS" : "Inside my workspace"}</DialogTitle>
+              <DialogTitle>{device === "phone" ? "Minh’s iPhone" : device ? "MinhOS" : "Inside my workspace"}</DialogTitle>
               <DialogDescription>
                 {device ? "Esc to leave" : "Drag to look · WASD to move · E to interact"}
               </DialogDescription>
             </header>
             <div className={styles.screen}>
-              {device === "monitor" ? <Desktop onExit={exit} /> : device === "phone" ? <Phone onExit={exit} /> : (
+              {device === "monitor" ? <Desktop onExit={exit} /> : device === "phone" ? <Phone onExit={exit} playing={playing} /> : (
                 <div ref={setWalkHost} className={styles.walk} data-sitting={sitting}>
                   <div data-scene="" />
                   {actions.map(({ id, label, icon: Icon, run, href }) => {

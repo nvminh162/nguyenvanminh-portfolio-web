@@ -57,7 +57,7 @@ function furnish(dark: boolean, season: Decoration, date: number) {
       at,
       kind === "wood"
         ? new THREE.MeshLambertMaterial({ map })
-        : new THREE.MeshBasicMaterial({ map, transparent: kind === "logo" }),
+        : new THREE.MeshBasicMaterial({ map, transparent: kind === "logo" || kind === "apple" }),
     );
     panel.rotation.y = yaw;
     return panel;
@@ -254,17 +254,20 @@ function furnish(dark: boolean, season: Decoration, date: number) {
   ]);
   place(new THREE.TubeGeometry(cable, 18, 0.029, 6, false), [0, 0, 0], ink);
 
-  function keyboard(x: number, y: number, z: number, scale: number) {
-    box([x, y, z], [1.67 * scale, 0.075, 0.6 * scale], charcoal, 0.035);
-    picture("keyboard", [x, y + 0.04, z], 1.61 * scale, 0.55 * scale).rotation.x = -Math.PI / 2;
-  }
-  keyboard(0.1, 2, -0.76, 1);
+  box([0.1, 2, -0.76], [1.67, 0.075, 0.6], charcoal, 0.035);
+  picture("keyboard", [0.1, 2.04, -0.76], 1.61, 0.55).rotation.x = -Math.PI / 2;
   oval([1.39, 2.05, -0.75], [0.16, 0.12, 0.28], cream);
-  box([-2.12, 1.983, -1.04], [1.64, 0.11, 1.16], "#aab9d2", 0.055);
-  keyboard(-2.12, 2.055, -1.2, 0.86);
-  box([-2.12, 2.048, -0.68], [0.59, 0.02, 0.31], "#8597b7");
-  box([-2.12, 2.57, -1.6], [1.66, 1.13, 0.08], charcoal, 0.04).rotation.x = -0.13;
-  picture("laptop", [-2.12, 2.57, -1.55], 1.55, 1).rotation.x = -0.13;
+
+  // MacBook with a recessed keyboard, trackpad and aluminium lid.
+  const silver = "#d5d7de";
+  box([-2.12, 1.967, -1.04], [1.7, 0.08, 1.16], silver, 0.04);
+  picture("keycaps", [-2.12, 2.01, -1.25], 1.46, 0.49).rotation.x = -Math.PI / 2;
+  box([-2.12, 2.008, -0.74], [0.74, 0.01, 0.39], "#aab0ba", 0.005);
+  box([-2.12, 2.014, -0.74], [0.72, 0.008, 0.37], "#cacdd5");
+  box([-2.12, 2.55, -1.64], [1.7, 1.13, 0.06], silver, 0.03).rotation.x = -0.13;
+  box([-2.12, 2.55, -1.61], [1.68, 1.11, 0.012], "#090a0d").rotation.x = -0.13;
+  picture("laptop", [-2.12, 2.55, -1.6], 1.6, 1.01).rotation.x = -0.13;
+  picture("apple", [-2.12, 2.55, -1.675], 0.33, 0.33).rotation.set(-0.13, Math.PI, 0);
   action("laptop", [-2.12, 2.43, -1.3], 1.63, 1.28);
 
   // Angled task light, hi-fi speaker, phone stand and espresso cup.
@@ -289,9 +292,10 @@ function furnish(dark: boolean, season: Decoration, date: number) {
   }
   action("speaker", [1.96, 2.45, -1.36], 0.69, 0.88);
   box([3.32, 2, -0.63], [0.78, 0.13, 0.55], ink, 0.05);
-  box([3.32, 2.51, -0.69], [0.59, 1.07, 0.105], ink, 0.06).rotation.x = -0.23;
+  box([3.32, 2.51, -0.69], [0.56, 1.02, 0.105], "#92939d", 0.06).rotation.x = -0.23;
+  box([3.32, 2.52, -0.64], [0.54, 0.99, 0.02], "#070709", 0.01).rotation.x = -0.23;
   picture("phone", [3.32, 2.52, -0.627], 0.5, 0.95).rotation.x = -0.23;
-  box([3.32, 2.96, -0.72], [0.2, 0.045, 0.03], ink);
+  box([3.32, 2.94, -0.72], [0.17, 0.044, 0.03], "#070709", 0.015).rotation.x = -0.23;
   action("phone", [3.34, 2.51, -0.63], 0.65, 1.04);
   cylinder([-1.03, 2.19, -0.47], 0.227, 0.45, "#f58a43", 0.19);
   cylinder([-1.03, 2.42, -0.47], 0.19, 0.017, "#462421");
@@ -375,40 +379,20 @@ function furnish(dark: boolean, season: Decoration, date: number) {
       }
     }
   }
-  // The two intake fans sit behind a tinted panel on the case.
-  shade([3.26, 0.064, 1.66], 1.97, 2.72);
-  box([3.28, 1.12, 1.54], [1.29, 2, 1.85], ink, 0.11);
-  box([3.92, 1.13, 1.53], [0.034, 1.68, 1.53], "#101525");
-  box([3.96, 1.56, 1.46], [0.05, 0.38, 1.04], charcoal, 0.02);
-  for (const y of [0.63, 1.47]) box([3.99, y, 1.58], [0.036, 0.057, 1.12], neon);
-  box(
-    [4.012, 1.13, 1.53],
-    [0.024, 1.76, 1.59],
-    new THREE.MeshBasicMaterial({ color: "#476594", transparent: true, opacity: 0.32 }),
-  );
-  box([3.28, 2.122, 1.56], [1.02, 0.03, 1.48], charcoal);
-  for (let i = 0; i < 9; i++) box([2.91 + i * 0.09, 2.14, 1.55], [0.037, 0.012, 1.12], ink);
-  const fans = [0.69, 1.55].map((y, i) => {
-    const color = i ? "#47eaff" : "#c27bff";
-    cylinder([3.28, y, 2.467], 0.394, 0.04, "#0d0e21").rotation.x = Math.PI / 2;
-    const rim = new THREE.MeshBasicMaterial({ color });
-    place(new THREE.TorusGeometry(0.37, 0.036, 8, 40), [3.28, y, 2.5], rim);
-    const rotor = new THREE.Group();
-    rotor.position.set(3.28, y, 2.51);
-    parent = rotor;
-    for (let j = 0; j < 7; j++) {
-      const a = (j * 2 * Math.PI) / 7;
-      oval([Math.cos(a) * 0.213, Math.sin(a) * 0.213, 0], [0.135, 0.056, 0.026], i ? "#56aadc" : "#8766da").rotation.z =
-        a + 0.48;
-    }
-    oval([0, 0, 0.015], [0.102, 0.102, 0.05], ink);
-    parent = scene;
-    scene.add(rotor);
-    halo([3.28, y, 2.58], 1.54, 1.48, color, dark ? 0.52 : 0.3);
-    return rotor;
-  });
-  if (dark) glow("#6356ff", [3.28, 0.4, 2.72], 1.22, 1.94);
-  // A sleeping ginger kitten shuttles between the warm PC and the desk.
+  // The Mac Studio sits on a low oak stand beside the desk.
+  shade([3.19, 0.064, 1.56], 2.1, 2.2);
+  for (const x of [2.55, 3.83]) {
+    for (const z of [0.92, 2.2]) box([x, 0.77, z], [0.1, 1.42, 0.1], charcoal, 0.02);
+  }
+  for (const y of [0.32, 1.47]) box([3.19, y, 1.56], [1.56, 0.13, 1.56], oak, 0.05);
+  cylinder([3.19, 1.57, 1.56], 0.57, 0.07, "#30333b");
+  box([3.19, 1.875, 1.56], [1.38, 0.55, 1.38], silver, 0.115);
+  picture("apple", [3.19, 2.153, 1.61], 0.37, 0.37).rotation.x = -Math.PI / 2;
+  for (const x of [2.81, 2.97]) box([x, 1.86, 2.25], [0.1, 0.043, 0.02], ink, 0.01);
+  box([3.42, 1.86, 2.25], [0.23, 0.025, 0.02], ink);
+  oval([3.67, 1.86, 2.25], [0.021, 0.021, 0.016], gold);
+
+  // The kitten jumps between the Mac Studio and the desk.
   const kitten = new THREE.Group();
   parent = kitten;
   const fur = "#ff9d42";
@@ -436,7 +420,7 @@ function furnish(dark: boolean, season: Decoration, date: number) {
   parent = scene;
   // Bake stationary parts into one draw call per rigid assembly.
   const solid = new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 14, specular: "#15161d" });
-  for (const group of [scene, seat, kitten, interior, ...fans]) {
+  for (const group of [scene, seat, kitten, interior]) {
     const pieces: THREE.BufferGeometry[] = [];
     for (const mesh of [...group.children]) {
       if (!(mesh instanceof THREE.Mesh) || !mesh.material.isMeshPhongMaterial || leaves.includes(mesh)) continue;
@@ -458,11 +442,10 @@ function furnish(dark: boolean, season: Decoration, date: number) {
     minute = -1;
   function animate(t: number, chair: number, key?: string) {
     const jump = THREE.MathUtils.smoothstep(Math.abs(t % 26 - 13), 6, 6.85);
-    kitten.position.set(2.43 + .85 * jump, 1.93 + .22 * jump + 3 * jump * (1 - jump), -.52 + 2.05 * jump);
+    kitten.position.set(2.43 + .76 * jump, 1.93 + .22 * jump + 3 * jump * (1 - jump), -.52 + 1.72 * jump);
     kitten.scale.y = 1 + .044 * Math.sin(t * 3) + .4 * jump * (1 - jump);
     pivot.rotation.y = chair;
     leaves.forEach((leaf, i) => (leaf.rotation.x = 0.19 + (i % 9) * 0.106 + 0.055 * Math.sin(t * 1.5 + i * 0.78)));
-    fans.forEach((fan) => (fan.rotation.z = -t * 3.2));
     neon.color.setHSL(0.54 + 0.12 * Math.sin(t * 0.86), 0.96, dark ? 0.7 : 0.52);
     steam.forEach((p, i) => {
       const u = (t * 0.5 + i / steam.length) % 1;

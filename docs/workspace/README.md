@@ -8,11 +8,11 @@ The framed photo between the NVM logo and calendar matches the [active seasonal 
 
 Drag to turn the room or focus the canvas and use the arrow keys. Use the magnifiers to zoom. **Explore** brings the desk closer and enables wheel zoom over the scene. Vertical swipes normally scroll the page. In Explore, dragging vertically changes the viewing angle. Use **Done**, **Reset view**, Escape or a double-click on the background to restore the starting view and normal scrolling.
 
-The camera follows the mouse slightly. Hover near the chair to turn it. The screens type, keyboard colours cycle, steam rises from the coffee, plants sway and the PC fans spin. A ginger kitten naps on the tower and hops onto the desk. The wall clock and phone display Vietnam time. Clouds move across the window, with stars and rain in dark mode. Reduced motion keeps manual controls available and skips the camera approach, boot delay and ambient animation.
+The camera follows the mouse slightly. Hover near the chair to turn it. The monitor and MacBook display animated code, the desk keyboard cycles through colours, steam rises from the coffee and plants sway. A ginger kitten naps on the Mac Studio on the low oak stand and hops onto the desk. The wall clock and iPhone display Vietnam time. Clouds move across the window, with stars and rain in dark mode. Reduced motion keeps manual controls available and skips the camera approach, boot delay and ambient animation.
 
 ## Walk
 
-Choose **Walk** for a first-person view. Drag to look around or use the arrow keys. Move with WASD or hold the directional buttons. The desk, chair, tower and sideboard bound the walking area. Choose **Sit down** to face the monitor or **Stand up** to return to the aisle. Select a marker or press E to activate the highlighted object. Escape or Close returns to the main page.
+Choose **Walk** for a first-person view. Drag to look around or use the arrow keys. Move with WASD or hold the directional buttons. The desk, chair, Mac Studio stand and sideboard bound the walking area. Choose **Sit down** to face the monitor or **Stand up** to return to the aisle. Select a marker or press E to activate the highlighted object. Escape or Close returns to the main page.
 
 ## MinhOS
 
@@ -33,16 +33,18 @@ The red button closes the app and clears its local state. Yellow minimizes it. O
 
 ## Phone
 
-Select **Open phone**. Swipe up or activate **Unlock phone**. Contacts offers email, telephone and a shortcut to Contact. Social lists public profile links. Photos opens the active portrait and lets you browse all twelve outfits independently of the site theme. The music widget shares the desktop and header player. Use **Back to home** to return to the apps or **Lock** to see the clock.
+Select **Open iPhone**. Swipe up or activate **Unlock iPhone**. The lock screen also has shortcuts to Contacts and Photos. Tap the bottom bar or **Back to home** to leave an app. Choose **Lock** to see the clock.
+
+The simulated iPhone uses the site's [profile](../../src/data/config.ts) and [contact links](../../src/data/contact.tsx). Contacts offers email, telephone and a shortcut to Contact. Social lists the same public links as Contact. Photos starts with the active portrait and lets you browse all twelve outfits independently of the site theme. The music widget shares playback, position and volume with MinhOS and the header. Tap the Dynamic Island during playback to pause music from any screen.
 
 ## Shortcuts
 
 | Object | Action |
 | --- | --- |
 | Monitor | Start MinhOS |
-| Laptop | Open Minh’s GitHub profile in a new tab |
+| MacBook | Open Minh’s GitHub profile in a new tab |
 | Book | View the Resume section |
-| Phone | Open the lock screen |
+| iPhone | Open the lock screen |
 | Speaker | Play or pause the [header player](../music/README.md) |
 | Lamp | Switch between day and night across the site |
 | Calendar | Choose a [season](../theme/seasonal-themes.md#workspace-decorations) |

@@ -155,9 +155,28 @@
   box-shadow: 0 25px 100px #01082080, 0 0 0 1px #a4b9da3b;
 }
 .console[data-mode="phone"] {
-  --view-height: min(82dvh, 790px);
-  width: min(94vw, 390px);
-  border-radius: 22px 22px 36px 36px;
+  --view-height: min(100dvh - 50px, 790px, 185vw);
+  width: min(90vw, clamp(300px, 45dvh, 382px));
+  border-radius: 46px;
+  box-shadow: 0 0 0 7px #060609, 0 0 0 9px #95959c, 0 0 0 11px #403f44, 0 24px 75px #0009;
+}
+.console[data-mode="phone"]::before, .console[data-mode="phone"]::after {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 8%;
+  top: 25%;
+  left: -14px;
+  background: linear-gradient(90deg, #41414b, #bfbfc9);
+  border-radius: 3px;
+  box-shadow: 0 10dvh #707078;
+}
+.console[data-mode="phone"]::after {
+  left: auto;
+  right: -14px;
+  height: 13%;
+  top: 30%;
+  box-shadow: none;
 }
 .console > header {
   display: flex;
@@ -171,10 +190,15 @@
 .console > header p { color: #b6c6de; font-size: .78rem; }
 .console > button { top: min(8px, calc(7dvh - 18px)); right: 8px; border-radius: 50%; padding: 10px; background: #ffffff1f; }
 .screen { position: relative; overflow: hidden; height: var(--view-height); border-radius: 0 0 19px 19px; }
-.console[data-mode="monitor"] > header { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; }
+.console:not([data-mode="walk"]) > header { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; }
 .console[data-mode="monitor"] .screen { border-radius: 16px; box-shadow: 0 0 0 7px #08080b, 0 0 0 8px #9fa2af; }
 .console[data-mode="monitor"] > button { top: 2px; right: 4px; padding: 8px; background: transparent; }
-.console[data-mode="phone"] .screen { border-radius: 34px; }
+.console[data-mode="phone"] .screen { border-radius: inherit; }
+.console[data-mode="phone"] > button { right: -62px; top: 0; background: #12131bdb; opacity: 1; }
+@media (max-width: 520px) {
+  .console[data-mode="phone"] { --view-height: min(100dvh - 120px, 185vw, 790px); }
+  .console[data-mode="phone"] > button { right: 0; top: -54px; }
+}
 .walk, .walk [data-scene], .walk canvas { width: 100%; height: 100%; touch-action: none; user-select: none; }
 .walk canvas { cursor: grab; }
 .walk canvas:active { cursor: grabbing; }

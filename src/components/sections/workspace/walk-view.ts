@@ -35,8 +35,8 @@ export function walkView(root: HTMLElement, renderer: WebGLRenderer, model: Mode
     const { position } = camera;
     if (!seated && (dx || dz)) {
       point.set(dx, 0, dz).setLength(dt * 1.72).applyQuaternion(camera.quaternion);
-      // Bound the aisle between the desk, sideboard and tower. Slide along the chair.
-      const x = MathUtils.clamp(position.x + point.x, -2.13, 2.31);
+      // Bound the aisle between the desk, sideboard and Mac Studio stand. Slide along the chair.
+      const x = MathUtils.clamp(position.x + point.x, -2.13, 2.15);
       const z = MathUtils.clamp(position.z + point.z, .27, 2.9);
       if (Math.abs(x - .61) > 1 || Math.abs(position.z - 1.42) > 1) position.x = x;
       if (Math.abs(position.x - .61) > 1 || Math.abs(z - 1.42) > 1) position.z = z;

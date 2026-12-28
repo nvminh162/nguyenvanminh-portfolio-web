@@ -3,9 +3,10 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowUpRight, BatteryFull, ChevronLeft, ChevronsUp, ContactRound, Disc3, Globe2,
-  Images, LockKeyhole, Pause, Play, Signal, Volume2, Wifi,
+  ArrowUpRight, AudioLines, BatteryFull, ChevronLeft, ContactRound, Disc3, Globe2,
+  Images, Lock, Music, Pause, Phone as Handset, Play, Signal, Volume2, Wifi,
 } from "lucide-react";
+import { toggleMusicEvent, trackTitle } from "@/components/header/background-music";
 import { availableSeasons } from "@/components/seasonal/config";
 import { useSeasonalTheme } from "@/components/seasonal/use-seasonal-theme";
 import { Button } from "@/components/ui/button";
@@ -19,10 +20,10 @@ const album = [{ id: "default", name: "Default" } as const, ...availableSeasons]
 type PortraitId = (typeof album)[number]["id"];
 
 const dock = [
-  { name: "Contacts", icon: ContactRound, color: "#138255" },
-  { name: "Social", icon: Globe2, color: "#306bd2" },
-  { name: "Photos", icon: Images, color: "#c14665" },
-  { name: "Lock", icon: LockKeyhole, color: "#52536d" },
+  { name: "Contacts", icon: Handset, color: "#04bf42" },
+  { name: "Social", icon: Globe2, color: "#0375f7" },
+  { name: "Photos", icon: Images, color: "#ffffff" },
+  { name: "Lock", icon: Lock, color: "#393b48" },
 ] as const;
 type Screen = "Home" | (typeof dock)[number]["name"];
 
@@ -62,7 +63,7 @@ function Player() {
     <div className={styles.player}>
       <Disc3 size={38} data-playing={playing} aria-hidden />
       <div>
-        <strong>Hello Vietnam</strong>
+        <strong>{trackTitle}</strong>
         <span>{error ? "Playback unavailable" : playing ? "Now playing" : "Portfolio music"}</span>
       </div>
       <Button variant="ghost" size="icon" onClick={toggle} aria-label={playing ? "Pause music" : "Play music"}>
@@ -82,7 +83,7 @@ function Player() {
   );
 }
 
-export default function Phone({ onExit }: { onExit: () => void }) {
+export default function Phone({ onExit, playing }: { onExit: () => void; playing: boolean }) {
   const [screen, setScreen] = useState<Screen>("Lock");
   const now = useMinute();
   const { active } = useSeasonalTheme();
@@ -105,29 +106,40 @@ export default function Phone({ onExit }: { onExit: () => void }) {
   return (
     <div className={styles.phone} data-lenis-prevent>
       <div className={styles.status}>
-        {screen === "Lock" ? "Vietnam" : clock.format(now)}
+        {screen === "Lock" ? "iPhone" : clock.format(now)}
+        {playing ? (
+          <button className={styles.island} aria-label={`Pause ${trackTitle}`}
+            onClick={() => window.dispatchEvent(new Event(toggleMusicEvent))}>
+            <Music size={16} /><AudioLines size={18} />
+          </button>
+        ) : <div className={styles.island} />}
         <span aria-hidden><Signal size={15} /><Wifi size={15} /><BatteryFull size={20} /></span>
       </div>
       <div key={screen} className={styles.panel} ref={panel}>
         {screen === "Lock" ? (
-          <button
-            className={styles.lock}
-            aria-label="Unlock phone"
-            onClick={() => setScreen("Home")}
-            onPointerDown={event => {
-              swipeStart.current = event.clientY;
-              event.currentTarget.setPointerCapture(event.pointerId);
-            }}
-            onPointerUp={event => {
-              if (swipeStart.current - event.clientY > 36) setScreen("Home");
-            }}
-          >
-            <LockKeyhole size={19} aria-hidden />
-            <span>{date.format(now)}</span>
-            <time>{clock.format(now)}</time>
-            <ChevronsUp aria-hidden />
-            Swipe up or tap to unlock
-          </button>
+          <>
+            <button
+              className={styles.lock}
+              aria-label="Unlock iPhone"
+              onClick={() => setScreen("Home")}
+              onPointerDown={event => {
+                swipeStart.current = event.clientY;
+                event.currentTarget.setPointerCapture(event.pointerId);
+              }}
+              onPointerUp={event => {
+                if (swipeStart.current - event.clientY > 36) setScreen("Home");
+              }}
+            >
+              <Lock size={20} fill="currentColor" aria-hidden />
+              <span>{date.format(now)}</span>
+              <time>{clock.format(now)}</time>
+              <small>Swipe up or tap to open</small>
+            </button>
+            <div className={styles.shortcuts}>
+              <button aria-label="Open Contacts" onClick={() => setScreen("Contacts")}><ContactRound /></button>
+              <button aria-label="Open Photos" onClick={() => setScreen("Photos")}><Images /></button>
+            </div>
+          </>
         ) : screen === "Home" ? (
           <div className={styles.home}>
             {profile}
@@ -135,7 +147,14 @@ export default function Phone({ onExit }: { onExit: () => void }) {
             <div className={styles.dock}>
               {dock.map(({ name, icon: Icon, color }) => (
                 <button key={name} onClick={() => setScreen(name)}>
-                  <span style={{ backgroundColor: color }}><Icon size={25} aria-hidden /></span>
+                  <span style={{ backgroundColor: color }}>
+                    {name === "Photos" ? (
+                      <svg viewBox="0 0 48 48" aria-hidden="true">
+                        {["#ff9820", "#ffcd08", "#82cb45", "#37bfad", "#388bf6", "#9351c5", "#fc4795", "#fc4846"].map((fill, i) =>
+                          <ellipse key={fill} cx="24" cy="13" rx="6" ry="11" fill={fill} opacity=".82" transform={`rotate(${i * 45} 24 24)`} />)}
+                      </svg>
+                    ) : <Icon fill={name === "Social" ? "none" : "currentColor"} aria-hidden />}
+                  </span>
                   {name}
                 </button>
               ))}
@@ -166,6 +185,9 @@ export default function Phone({ onExit }: { onExit: () => void }) {
           </div>
         )}
       </div>
+      {screen === "Home" || screen === "Lock" ? <div className={styles.indicator} /> : (
+        <button className={styles.indicator} aria-label="Home" onClick={() => setScreen("Home")} />
+      )}
     </div>
   );
 }

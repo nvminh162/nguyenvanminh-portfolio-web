@@ -10,6 +10,7 @@ import {
   SquareTerminal, Sun, Volume2, VolumeX, type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { trackTitle } from "@/components/header/background-music";
 import { availableSeasons } from "@/components/seasonal/config";
 import { selectSeason, useSeasonChoice } from "@/components/seasonal/use-seasonal-theme";
 import { cvAssets } from "@/data/assets";
@@ -199,14 +200,14 @@ function MusicPlayer() {
       </div>
       <div>
         <p className="text-xs uppercase tracking-[.16em] text-teal-200">{playing ? "Now playing" : "On repeat"}</p>
-        <h3 className="mt-1 text-2xl font-bold">Hello Vietnam</h3>
+        <h3 className="mt-1 text-2xl font-bold">{trackTitle}</h3>
         <input aria-label="Track position" type="range" max={duration} step="0.1" value={position}
           disabled={!duration} onChange={e => seek(e.target.valueAsNumber)} />
         <div className="flex justify-between text-xs tabular-nums text-slate-300">
           <span>{timestamp(position)}</span><span>{duration ? timestamp(duration) : "–:––"}</span>
         </div>
         <div className="mt-4 flex items-center gap-4">
-          <Button size="icon" aria-label={playing ? "Pause Hello Vietnam" : "Play Hello Vietnam"} onClick={toggle}
+          <Button size="icon" aria-label={`${playing ? "Pause" : "Play"} ${trackTitle}`} onClick={toggle}
             className="size-12 shrink-0 rounded-full bg-teal-200 text-slate-950"><Action size={20} fill="currentColor" /></Button>
           <div className="flex min-w-0 flex-1 items-center gap-2">
             <Speaker size={18} className="shrink-0" />

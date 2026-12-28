@@ -1,5 +1,6 @@
-import { logoPath } from "@/data/assets";
+import { appleLogoPath, logoPath } from "@/data/assets";
 import type { Season } from "@/components/seasonal/config";
+import { clock } from "./use-minute";
 
 export type Decoration = Season["id"] | "default";
 
@@ -24,13 +25,14 @@ export type Artwork =
   | "art"
   | "monitor"
   | "laptop"
+  | "keycaps"
+  | "apple"
   | "book"
   | "logo"
   | "phone"
   | "keyboard"
   | "clock"
   | "wood";
-const clock = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Ho_Chi_Minh", hour: "2-digit", minute: "2-digit" });
 
 export function artwork(
   kind: Artwork,
@@ -176,8 +178,8 @@ export function artwork(
     }
     rect(605, 46, 163, 466, "#17233e");
     for (let i = 0; i < 28; i++) rect(624, 74 + i * 14, (i * 41) % 114, 6, "#598bcc");
-  } else if (kind === "keyboard") {
-    rect(0, 0, 768, 512, "#38435b");
+  } else if (kind === "keyboard" || kind === "keycaps") {
+    rect(0, 0, 768, 512, kind === "keycaps" ? "#737880" : "#38435b");
     for (let row = 0; row < 4; row++) {
       for (let k = 0; k < 12; k++) {
         if (row === 3 && k > 3 && k < 8) continue;
@@ -186,22 +188,38 @@ export function artwork(
           row * 128 + 8,
           row === 3 && k === 3 ? 312 : 56,
           112,
-          key && ["qwertyuiop", "asdfghjkl", "zxcvbnm", ""][row][k] === key ? "#fff" :
+          kind === "keycaps" ? "#14151a" :
+            key && ["qwertyuiop", "asdfghjkl", "zxcvbnm", ""][row][k] === key ? "#fff" :
             "hsl(" + ((192 + k * 10 + row * 8 + seconds * 52) % 360) + " 96% " + (dark ? "71%" : "79%") + ")",
         );
       }
     }
   } else if (kind === "laptop") {
     rect(0, 0, 768, 512, "#111827");
+    rect(0, 0, 768, 46, "#485068");
+    rect(321, 0, 126, 37, "#08080b");
+    c.save();
+    c.translate(18, 5);
+    c.scale(1.4, 1.4);
+    c.fillStyle = "white";
+    c.fill(new Path2D(appleLogoPath));
+    c.restore();
+    text("Terminal", 145, 34, 31, "white");
     const lines = ["> npm run dev", "  compiling...", "  ready", "> git status", "  clean"];
     for (let i = 0; i < lines.length; i++) {
       const count = ((seconds * 12 + 32) % 80) - i * 14;
       if (count >= 0) {
-        c.font = "bold 70px monospace";
+        c.font = "bold 65px monospace";
+        c.textAlign = "left";
         c.fillStyle = i % 3 ? "#b7c7ef" : "#61ebd5";
-        c.fillText(lines[i].slice(0, count) + (count < 14 ? "_" : ""), 42, 95 + i * 86);
+        c.fillText(lines[i].slice(0, count) + (count < 14 ? "_" : ""), 42, 128 + i * 82);
       }
     }
+  } else if (kind === "apple") {
+    c.clearRect(0, 0, 768, 512);
+    c.scale(32, 512 / 24);
+    c.fillStyle = "#141418";
+    c.fill(new Path2D(appleLogoPath));
   } else if (kind === "book") {
     rect(0, 0, 768, 512, "#e06339");
     text("CV", 394, 348, 285, "#fff6d0");
