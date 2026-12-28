@@ -69,7 +69,7 @@ The site uses the Next.js App Router, React, TypeScript, Tailwind CSS, scoped CS
 | --- | --- |
 | [src/app/layout.tsx](src/app/layout.tsx) | Metadata, providers and shared page layout |
 | [src/app/page.tsx](src/app/page.tsx) | Homepage composition, canonical link and [structured data](docs/seo/README.md) |
-| [src/components/sections/](src/components/sections/) | Hero, Summary, Skills, Projects, Resume, Collaborate and Contact |
+| [src/components/sections/](src/components/sections/) | Hero, Summary, Skills, Projects, Resume, Collaborate, Contact and My Workspace |
 | [src/components/section-hash-sync.tsx](src/components/section-hash-sync.tsx) | Keep the current section and URL hash in sync |
 | [src/components/app-overlays.tsx](src/components/app-overlays.tsx) | Particle background, pointer and homepage overlays |
 | [src/components/seasonal/](src/components/seasonal/) | Event catalogue, Vietnam calendar, selector and artwork |

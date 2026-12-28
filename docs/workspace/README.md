@@ -1,6 +1,6 @@
 # My Workspace
 
-Open [Workspace](http://127.0.0.1:3000/#workspace) from the menu or scroll past Summary. Hover over an object to reveal its action or use the labelled shortcuts beside the room. Each shortcut and its object share one focus target. Tab through the shortcuts and press Enter to activate one.
+Open [Workspace](http://127.0.0.1:3000/#workspace) from the menu or scroll past Contact to the last section. Hover over an object to reveal its action or use the labelled shortcuts beside the room. Each shortcut and its object share one focus target. Tab through the shortcuts and press Enter to activate one.
 
 ## Camera
 

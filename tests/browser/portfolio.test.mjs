@@ -46,7 +46,7 @@ test("homepage identity is present in HTML and stays off error routes", async ()
   assert.match(html, /<h1\b[^>]*>Van Minh<\/h1>/);
   assert.deepEqual(
     Array.from(html.matchAll(/<section\b[^>]*\bid="([^"]+)"/g), match => match[1]),
-    ["hero", "summary", "workspace", "skills", "projects", "resume", "collaborate", "contact"],
+    ["hero", "summary", "skills", "projects", "resume", "collaborate", "contact", "workspace"],
   );
   const json = html.match(/<script type="application\/ld\+json">(.+?)<\/script>/);
   const profile = JSON.parse(json[1])["@graph"].find(node => node["@type"] === "ProfilePage");
@@ -156,6 +156,8 @@ test("the initial anchor survives the Projects pin and keyboard navigation", asy
   const menu = page.getByRole("button", { name: "Open menu" });
   await menu.click();
   const skills = page.locator('header a[href="#skills"]');
+  await skills.waitFor();
+  assert.equal(await page.locator('header a[href^="#"]').last().getAttribute("href"), "#workspace");
   await skills.press("Enter");
   await skills.waitFor({ state: "hidden" });
   await page.waitForURL(/#skills$/);
@@ -172,7 +174,7 @@ test("the initial anchor survives the Projects pin and keyboard navigation", asy
     // Reproduce a resize delivered before the pending scroll event.
     window.dispatchEvent(new Event("resize"));
   });
-  await page.waitForURL(/\?ref=test#contact$/);
+  await page.waitForURL(/\?ref=test#workspace$/);
 });
 
 test("scroll to top reverses wheel momentum and reduced motion freezes the stars", async t => {
@@ -245,8 +247,8 @@ test("dragging workspace links rotates the room and wheel zoom requires Explore"
   assert.equal(await page.evaluate(() => scrollY), scroll);
   await page.keyboard.press("Escape");
   await desk.getByRole("button", { name: "Explore", exact: true }).waitFor();
-  await page.mouse.wheel(0, 100);
-  await page.waitForFunction(y => scrollY > y, scroll);
+  await page.mouse.wheel(0, -100);
+  await page.waitForFunction(y => scrollY < y, scroll);
 });
 
 test("Skill Universe rotates, opens matching projects and restores keyboard focus", async t => {
