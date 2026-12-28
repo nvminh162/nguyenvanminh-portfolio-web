@@ -30,6 +30,12 @@ Choose **Walk** for a first-person view. Drag to look around or use the arrow ke
 
 Choose **Focus** for a 25-minute session or **Break** for a five-minute rest. Start, pause, resume or reset the [timer](../../src/components/sections/workspace/focus.tsx). Closing the panel leaves the countdown on the shortcut, so you can use a device while it runs. A session ends silently and waits for you to choose what comes next. Reloading clears the timer.
 
+## Badges
+
+Open **Badges** to view the [collection](../../src/components/sections/workspace/achievements.tsx). Earn one badge each for petting the kitten, taking a coffee break, opening MinhOS, opening the MacBook, opening the iPhone and finishing a 25-minute focus session. Repeating an action never adds a duplicate. A five-minute break does not count as a focus session.
+
+The browser stores only earned badge IDs under `portfolio:workspace-badges` in local storage. If storage is blocked, the collection lasts until reload. Badges work with the labelled shortcuts even without WebGL.
+
 ## Shared controls
 
 Use **Settings** in MinhOS or on the iPhone, or the sliders icon in the MacBook menu bar, to change all three devices. Choose Wave, Dusk, Ocean, Forest or Bay. The [wallpaper](../../src/components/sections/workspace/wallpaper.tsx) stays selected when switching devices. The light and dark controls and [seasonal selector](../theme/README.md) also update the rest of the site.

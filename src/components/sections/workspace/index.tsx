@@ -42,6 +42,7 @@ import type { createRoom } from "./room";
 import type { Device } from "./orbit-view";
 import type { Wallpaper } from "./wallpaper";
 import Focus from "./focus";
+import { useAchievements } from "./achievements";
 import { useWeather, WeatherLabel } from "./weather";
 import styles from "./workspace.module.css";
 
@@ -62,6 +63,7 @@ export default function Workspace() {
   const viewport = useRef<HTMLDivElement>(null);
   const [walkHost, setWalkHost] = useState<HTMLDivElement | null>(null);
   const [device, setDevice] = useState<Device>();
+  const { unlock, achievements } = useAchievements();
   const [wallpaper, setWallpaper] = useState<Wallpaper>("wave");
   const appearance = { wallpaper, setWallpaper };
   const [approaching, setApproaching] = useState<Device>();
@@ -133,15 +135,18 @@ export default function Workspace() {
     if (!approaching) return;
     const timer = window.setTimeout(() => {
       setDevice(approaching);
+      unlock(approaching);
       setApproaching(undefined);
     }, 540);
     return () => clearTimeout(timer);
-  }, [approaching]);
+  }, [approaching, unlock]);
 
   function openDevice(id: Device) {
     if (!walking && document.activeElement instanceof HTMLElement) setOpener(document.activeElement);
-    if (!room || reduced || walking) setDevice(id);
-    else {
+    if (!room || reduced || walking) {
+      setDevice(id);
+      unlock(id);
+    } else {
       room.approachDevice(id);
       setApproaching(id);
     }
@@ -181,10 +186,12 @@ export default function Workspace() {
     { id: "cup", icon: Coffee, label: "Coffee break", run: () => {
       const next = (coffee + 1) % breaks.length;
       setCoffee(next);
+      unlock("cup");
       setMessage(breaks[next]);
     } },
     { id: "cat", icon: PawPrint, label: "Pet kitten", run: () => {
       room?.pet();
+      unlock("cat");
       setPets(pets + 1);
       setMessage(message.startsWith("Mrrp") ? "Purr… one more, please." : "Mrrp! You found my favourite spot.");
     } },
@@ -312,7 +319,8 @@ export default function Workspace() {
               {touring ? "Stop tour" : "Room tour"}
             </Button>
           )}
-          <Focus />
+          <Focus onComplete={() => unlock("focus")} />
+          {achievements}
           <a href="#projects"><ArrowUpRight size={18} /> Projects</a>
           <a href="#contact"><ArrowUpRight size={18} /> Contact</a>
           <noscript><a href={contact.social.github} target="_blank" rel="noreferrer">GitHub</a></noscript>
