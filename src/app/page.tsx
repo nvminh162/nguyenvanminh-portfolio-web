@@ -3,11 +3,11 @@ import type { Metadata } from "next";
 import SmoothScroll from "@/components/smooth-scroll";
 import SectionHashSync from "@/components/section-hash-sync";
 import SummarySection from "@/components/sections/summary";
-import Workspace from "@/components/sections/workspace";
 import SkillsSection from "@/components/sections/skills";
 import ProjectsSection from "@/components/sections/projects";
 import CollaborateSection from "@/components/sections/collaborate";
 import ContactInfoSection from "@/components/sections/contact";
+import Workspace from "@/components/sections/workspace";
 import HeroSection from "@/components/sections/hero";
 import ResumeSection from "@/components/sections/resume";
 import { contact } from "@/data/contact";
@@ -86,12 +86,12 @@ export default function MainPage() {
       <main className="canvas-overlay-mode">
         <HeroSection />
         <SummarySection />
-        <Workspace />
         <SkillsSection />
         <ProjectsSection />
         <ResumeSection />
         <CollaborateSection />
         <ContactInfoSection />
+        <Workspace />
       </main>
     </SmoothScroll>
   );
