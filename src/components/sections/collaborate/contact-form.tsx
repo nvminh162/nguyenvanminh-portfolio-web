@@ -34,6 +34,7 @@ const ContactForm = () => {
 
       form.reset();
       setSent(true);
+      window.dispatchEvent(new Event("portfolio:contact-sent"));
       toast({
         title: "Message sent!",
         description: "I'll get back to you within 24–48 hours.",

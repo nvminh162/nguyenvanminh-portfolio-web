@@ -6,6 +6,7 @@ Each feature has its own directory. Start with its guide for visitor-facing beha
 | --- | --- | --- |
 | Architecture | [Page structure and navigation](architecture/README.md) | |
 | Contact | [Form, validation and email delivery](contact/README.md) | |
+| Earth | [Interactive globe and Vietnam time](earth/README.md) | |
 | Music | [Background music and volume controls](music/README.md) | |
 | Performance | [Loading behavior and browser tests](performance/README.md) | |
 | SEO | [Search, structured data and sharing](seo/README.md) | |

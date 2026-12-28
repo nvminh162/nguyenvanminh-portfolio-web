@@ -52,6 +52,7 @@ To send messages, copy [.env.example](.env.example) to `.env.local`, fill in the
 The [feature guides](docs/README.md) describe how the site works and link to the implementation.
 
 - **Navigation.** The header links to eight homepage sections. The [interactive NVM logo](docs/theme/README.md#interactive-nvm-logo) returns to the top. Scrolling updates the URL hash so visitors can share a section directly.
+- **[Interactive Earth](docs/earth/README.md).** Rotate the globe in Contact to explore the world and check the time in Vietnam. A paper plane flies to Vietnam after a successful message.
 - **[My Workspace](docs/workspace/README.md).** Rotate and zoom into an animated 3D desk. Select objects to open projects and profile links, switch themes or control the music.
 - **Skills.** Drag the [Skill Universe](docs/skills/README.md) to rotate ten planets around the NVM logo. Select a technology to see the projects that use it. The full skills list follows the map.
 - **Music.** Select the header speaker to play [Hello Vietnam](docs/music/README.md) and open the volume and playback controls. Music starts off with the volume set to 50%.
