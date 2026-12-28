@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { portraitPath } from "@/data/assets";
 import { artwork, type Artwork, type Decoration } from "./art";
 import { orbitView } from "./orbit-view";
 import { walkView } from "./walk-view";
@@ -198,8 +199,23 @@ function furnish(dark: boolean, season: Decoration, date: number) {
   picture("calendar", [2.96, 4.44, -2.77], 1.15, 1.3);
   for (const dx of [-0.33, 0.33]) box([2.96 + dx, 5.1, -2.74], [0.08, 0.24, 0.08], ink, 0.04);
   action("calendar", [2.96, 4.45, -2.75], 1.1, 1.13);
-  box([1.75, 4.48, -2.82], [0.9, 0.94, 0.11], oak, 0.03);
-  picture("art", [1.75, 4.48, -2.75], 0.77, 0.81);
+  box([1.71, 4.74, -2.82], [1.08, 1.08, 0.11], oak, 0.035);
+  box([1.71, 4.74, -2.765], [0.99, 0.99, 0.02], gold);
+  // Keep the seasonal print visible until the portrait is ready.
+  const framePanel = picture("art", [1.71, 4.74, -2.75], 0.95, 0.95);
+  const portrait = new Image();
+  portrait.onload = () => {
+    const map = new THREE.Texture(portrait);
+    map.colorSpace = THREE.SRGBColorSpace;
+    map.anisotropy = 2;
+    map.needsUpdate = true;
+    framePanel.material.map = map;
+  };
+  if (season !== "default") portrait.onerror = () => {
+    portrait.onerror = null;
+    portrait.src = portraitPath("default");
+  };
+  portrait.src = portraitPath(season);
 
   // Desk, drawers and backlighting.
   box([0.35, 1.82, -1.42], [7, 0.2, 2.58], oak, 0.075);
@@ -470,7 +486,7 @@ function furnish(dark: boolean, season: Decoration, date: number) {
     frame = next;
     minute = now;
   }
-  return { scene, targets, animate, interior };
+  return { scene, targets, animate, interior, portrait };
 }
 
 function disposeScene(scene: THREE.Scene) {

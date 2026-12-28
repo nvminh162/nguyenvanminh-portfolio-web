@@ -107,6 +107,7 @@
   margin-bottom: 6px;
 }
 .settings button[aria-pressed="true"] [data-swatch] { outline: 2px solid #4690f1; outline-offset: 2px; }
+.settings [data-swatch="wave"] { background: url("/assets/workspace/wave.svg") center / cover; }
 .settings [data-swatch="dusk"] { background: linear-gradient(155deg, #584bb4, #fa9186 60%, #383169 61%); }
 .settings [data-swatch="ocean"] { background: linear-gradient(155deg, #206eb8, #65dad9 60%, #19578d 61%); }
 .settings [data-swatch="forest"] { background: linear-gradient(155deg, #1d8e8f, #aed49f 60%, #115053 61%); }

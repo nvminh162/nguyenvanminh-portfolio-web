@@ -32,6 +32,11 @@ test("the 3D monitor boots MinhOS and keeps minimized apps and portfolio setting
   await desk.locator('[data-object="monitor"]').click();
   await button("Power on MinhOS").click();
   await button("Open Terminal").click();
+  await button("Window").click();
+  await page.getByRole("menuitem", { name: "Show desktop" }).click();
+  await dialog.getByLabel("Terminal command").waitFor({ state: "hidden" });
+  await button("Go").click();
+  await page.getByRole("menuitem", { name: "Terminal" }).click();
   const command = dialog.getByLabel("Terminal command");
   await command.fill("whoami");
   await command.press("Enter");
@@ -51,10 +56,12 @@ test("the 3D monitor boots MinhOS and keeps minimized apps and portfolio setting
   assert.equal(await editor.inputValue(), sample);
   await button("Restore Code").click();
   await button("Open Settings").click();
+  assert.equal(await button("Wave").getAttribute("aria-pressed"), "true");
   await button("Forest").click();
   assert.equal(await button("Forest").getAttribute("aria-pressed"), "true");
   await dialog.getByLabel("Seasonal theme").selectOption("birthday");
-  await button("Shut down MinhOS").click();
+  await button("Apple menu").click();
+  await page.getByRole("menuitem", { name: "Shut down MinhOS" }).click();
   await page.getByRole("button", { name: "Seasonal theme: Birthday" }).waitFor();
   await desk.locator("canvas").waitFor();
 });

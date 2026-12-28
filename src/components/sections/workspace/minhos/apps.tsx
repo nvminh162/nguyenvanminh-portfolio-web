@@ -25,18 +25,19 @@ import styles from "./apps.module.css";
 const PdfViewer = dynamic(() => import("../../resume/resume-pdf-viewer"), { ssr: false });
 
 export const apps = [
-  { id: "files", name: "Files", icon: FolderOpen, color: "#e58b20" },
-  { id: "terminal", name: "Terminal", icon: SquareTerminal, color: "#477c79" },
+  { id: "files", name: "Files", icon: FolderOpen, color: "#259eff" },
+  { id: "terminal", name: "Terminal", icon: SquareTerminal, color: "#191b20" },
   { id: "code", name: "Code", icon: CodeXml, color: "#1375da" },
-  { id: "browser", name: "Browser", icon: Globe, color: "#008986" },
-  { id: "music", name: "Music", icon: Music, color: "#dc3064" },
+  { id: "browser", name: "Browser", icon: Globe, color: "#ffffff" },
+  { id: "music", name: "Music", icon: Music, color: "#fa2147" },
   { id: "resume", name: "Resume", icon: FileText, color: "#de5241" },
-  { id: "mail", name: "Mail", icon: Mail, color: "#575bea" },
+  { id: "mail", name: "Mail", icon: Mail, color: "#189dfe" },
   { id: "settings", name: "Settings", icon: Settings, color: "#67778c" },
 ] as const satisfies readonly { id: string; name: string; icon: LucideIcon; color: string }[];
 
 export type AppId = (typeof apps)[number]["id"];
-type Wallpaper = "dusk" | "ocean" | "forest";
+const wallpapers = ["wave", "dusk", "ocean", "forest"] as const;
+export type Wallpaper = (typeof wallpapers)[number];
 type Props = {
   id: AppId;
   onExit: () => void;
@@ -239,8 +240,8 @@ function Preferences({ wallpaper, setWallpaper }: Pick<Props, "wallpaper" | "set
   return (
     <div className={styles.settings}>
       <strong>Desktop wallpaper</strong>
-      <div className="mt-3 grid grid-cols-3 gap-2">
-        {(["dusk", "ocean", "forest"] as const).map(name =>
+        <div className="mt-3 grid grid-cols-4 gap-2">
+          {wallpapers.map(name =>
           <button key={name} aria-pressed={name === wallpaper} onClick={() => setWallpaper(name)}>
             <span data-swatch={name}>{name === wallpaper && <Check size={22} />}</span>
             {name[0].toUpperCase() + name.slice(1)}

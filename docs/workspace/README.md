@@ -4,6 +4,8 @@ Open [Workspace](http://127.0.0.1:3000/#workspace) from the menu or scroll past 
 
 ## Camera
 
+The framed photo between the NVM logo and calendar matches the [active seasonal portrait](../theme/seasonal-themes.md#workspace-decorations). Choose **Season** to change the outfit or **Default** for the original black polo.
+
 Drag to turn the room or focus the canvas and use the arrow keys. Use the magnifiers to zoom. **Explore** brings the desk closer and enables wheel zoom over the scene. Vertical swipes normally scroll the page. In Explore, dragging vertically changes the viewing angle. Use **Done**, **Reset view**, Escape or a double-click on the background to restore the starting view and normal scrolling.
 
 The camera follows the mouse slightly. Hover near the chair to turn it. The screens type, keyboard colours cycle, steam rises from the coffee, plants sway and the PC fans spin. A ginger kitten naps on the tower and hops onto the desk. The wall clock and phone display Vietnam time. Clouds move across the window, with stars and rain in dark mode. Reduced motion keeps manual controls available and skips the camera approach, boot delay and ambient animation.
@@ -14,7 +16,9 @@ Choose **Walk** for a first-person view. Drag to look around or use the arrow ke
 
 ## MinhOS
 
-Select the monitor or **Open MinhOS**, then **Power on MinhOS**. Use the dock to launch an app, minimize the active app or restore a window. On wider screens, drag a title bar to move a window or double-click to maximize and restore. Small screens show one app at a time. **Desktop** minimizes all windows. Closing an app clears its local state. Shutting down, pressing Escape or leaving the desktop clears open windows, unsent drafts, editor changes and wallpaper choices.
+Select the monitor or **Open MinhOS**, then **Power on MinhOS**. The macOS-inspired desktop opens with the Wave wallpaper. Use the Apple menu for **System Settings…** or **Shut down MinhOS**. Choose an app from **Go** or the Dock. A dot under a Dock icon marks an open app. Select it again to minimize or restore the window.
+
+The red button closes the app and clears its local state. Yellow minimizes it. On wider screens, green or a double-click on the title bar toggles maximization. Drag the title bar to move a window. Small screens show one app at a time. Use **Window** to switch between open apps or **Show desktop** to minimize them all. Shutting down, pressing Escape on the desktop or leaving the desktop clears open windows, unsent drafts, editor changes and wallpaper choices.
 
 | App | Interaction |
 | --- | --- |

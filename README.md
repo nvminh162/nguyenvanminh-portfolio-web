@@ -53,7 +53,7 @@ The [feature guides](docs/README.md) describe how the site works and link to the
 
 - **Navigation.** The header links to eight homepage sections. The [interactive NVM logo](docs/theme/README.md#interactive-nvm-logo) returns to the top. Scrolling updates the URL hash so visitors can share a section directly.
 - **[Interactive Earth](docs/earth/README.md).** Rotate the globe in Contact to explore the world and check the time in Vietnam. A paper plane flies to Vietnam after a successful message.
-- **[My Workspace](docs/workspace/README.md).** Walk through the 3D room, sit at the desk, start MinhOS on the monitor or unlock the phone. Eight desktop apps share portfolio data, music and appearance settings.
+- **[My Workspace](docs/workspace/README.md).** Walk through the 3D room, see the seasonal portrait beside the calendar, start the macOS-inspired MinhOS desktop or unlock the phone. Eight desktop apps share portfolio data, music and appearance settings.
 - **Skills.** Drag the [Skill Universe](docs/skills/README.md) to rotate ten planets around the NVM logo. Select a technology to see the projects that use it. The full skills list follows the map.
 - **Music.** Select the header speaker to play [Hello Vietnam](docs/music/README.md) and open the volume and playback controls. Music starts off with the volume set to 50%.
 - **Developer mode.** Type `minh` on the homepage or tap the NVM logo five times to explore [Minh’s Island](docs/developer-mode/README.md).

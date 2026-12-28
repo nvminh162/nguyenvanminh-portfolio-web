@@ -1,23 +1,27 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
-import { Copy, Minus, Power, Square, X } from "lucide-react";
-import { logoPath } from "@/data/assets";
+import { Maximize2, Minimize2, Minus, Power, ToggleRight, Wifi, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { useMediaQuery } from "@/hooks/use-media-query";
-import { apps, type AppId, AppContent } from "./apps";
+import { apps, type AppId, AppContent, type Wallpaper as WallpaperName } from "./apps";
 import Wallpaper from "./wallpaper";
 import styles from "./shell.module.css";
 import { clock, date, useMinute } from "../use-minute";
 
-function Mark() {
-  return <svg aria-hidden="true" viewBox="0 0 216 98" fill="currentColor"><path d={logoPath} /></svg>;
+function AppleLogo() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12.1 5.6C11.8 3.2 14.1.3 16.9 0c.3 2.6-2.2 5.7-4.8 5.6ZM20.9 8.2c-4 2.3-3.8 8 .7 9.7-1 2.5-3.2 6-5.3 6-1.6 0-2.4-1-4.3-1-1.7 0-2.8 1-4.1 1C5.1 23.9 2 17.5 2 13c0-4 2.5-7 6-7 1.5 0 3.1 1.1 4.1 1.1s2.9-1.3 4.8-1.2c1.5 0 3 .8 4 2.3Z" />
+    </svg>
+  );
 }
 
 function Clock({ compact, now }: { compact: boolean; now: Date }) {
   return (
     <time className={compact ? styles.time : styles.clock} title="Vietnam time">
-      {compact ? "Vietnam · " : <span>{date.format(now)}</span>}
+      <span>{date.format(now)}</span>
       {clock.format(now)}
     </time>
   );
@@ -45,7 +49,7 @@ type Props = { onExit: () => void };
 
 function Desktop({ onExit }: Props) {
   const now = useMinute();
-  const [wallpaper, setWallpaper] = useState<"dusk" | "ocean" | "forest">("dusk");
+  const [wallpaper, setWallpaper] = useState<WallpaperName>("wave");
   const [windows, setWindows] = useState<Panel[]>([]);
   const active = windows.findLast(panel => !panel.minimized)?.id;
   const drag = useRef<{ x: number; y: number } | null>(null);
@@ -87,22 +91,44 @@ function Desktop({ onExit }: Props) {
 
   return (
     <div className={styles.desktop} data-wallpaper={wallpaper} data-active={!!active}>
-      <Wallpaper />
+      {wallpaper !== "wave" && <Wallpaper />}
       <div className={styles.bar}>
-        <Mark />
-        <button type="button" aria-label="Show desktop" disabled={!active}
-          onClick={() => setWindows(stack => stack.map(panel => ({ ...panel, minimized: true })))}>
-          Desktop
-        </button>
+        <DropdownMenu>
+          <DropdownMenuTrigger aria-label="Apple menu"><AppleLogo /></DropdownMenuTrigger>
+          <DropdownMenuContent align="start" className={styles.menu}>
+            <DropdownMenuItem onSelect={() => openApp("settings")}>System Settings…</DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onSelect={onExit}>Shut down MinhOS</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+        <strong>{apps.find(app => app.id === active)?.name ?? "Finder"}</strong>
+        <DropdownMenu>
+          <DropdownMenuTrigger>Go</DropdownMenuTrigger>
+          <DropdownMenuContent align="start" className={styles.menu}>
+            {apps.map(({ id, name, icon: Icon }) => (
+              <DropdownMenuItem key={id} onSelect={() => openApp(id)}><Icon size={15} />{name}</DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
+        <DropdownMenu>
+          <DropdownMenuTrigger>Window</DropdownMenuTrigger>
+          <DropdownMenuContent align="start" className={styles.menu}>
+            <DropdownMenuItem disabled={!active} onSelect={() => setWindows(stack => stack.map(panel => ({ ...panel, minimized: true })))}>
+              Show desktop
+            </DropdownMenuItem>
+            {windows.map(({ id }) => (
+              <DropdownMenuItem key={id} onSelect={() => openApp(id)}>{apps.find(app => app.id === id)?.name}</DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
+        <Wifi size={16} aria-hidden="true" />
+        <button type="button" aria-label="System Settings" onClick={() => openApp("settings")}><ToggleRight size={18} /></button>
         <Clock now={now} compact />
-        <button type="button" aria-label="Shut down MinhOS" title="Shut down MinhOS" onClick={onExit}>
-          <Power size={16} />
-        </button>
       </div>
       <div className={styles.area}>
         {!active && <Clock now={now} compact={false} />}
         {windows.map(({ id, minimized, maximized, offset }, index) => {
-          const { name, icon: Icon, color } = apps.find(app => app.id === id)!;
+          const { name } = apps.find(app => app.id === id)!;
           return (
             <div
               key={id}
@@ -124,13 +150,12 @@ function Desktop({ onExit }: Props) {
                 onPointerDown={maximized ? undefined : startDrag}
                 onPointerMove={move}
               >
-                <Icon color={id === "terminal" ? "currentColor" : color} size={17} aria-hidden="true" />
-                <strong>{name}</strong>
-                <button type="button" aria-label={`Minimize ${name}`} onClick={() => dismiss(id)}><Minus size={15} /></button>
+                <button type="button" aria-label={`Close ${name}`} onClick={() => dismiss(id, true)}><X /></button>
+                <button type="button" aria-label={`Minimize ${name}`} onClick={() => dismiss(id)}><Minus /></button>
                 <button type="button" aria-label={`${maximized ? "Restore" : "Maximize"} ${name}`} onClick={() => maximize(id)}>
-                  {maximized ? <Copy size={14} /> : <Square size={13} />}
+                  {maximized ? <Minimize2 /> : <Maximize2 />}
                 </button>
-                <button type="button" aria-label={`Close ${name}`} onClick={() => dismiss(id, true)}><X size={16} /></button>
+                <strong>{name}</strong>
               </div>
               <div className={styles.content}>
                 <AppContent id={id} onExit={onExit} openApp={openApp} wallpaper={wallpaper} setWallpaper={setWallpaper} />
@@ -145,10 +170,22 @@ function Desktop({ onExit }: Props) {
           <button type="button" key={id} data-app={id}
             data-open={windows.some(panel => panel.id === id)}
             aria-pressed={id === active}
-            title={name}
             aria-label={`Open ${name}`}
             onClick={() => id === active ? dismiss(id) : openApp(id)}>
-            <span style={{ backgroundColor: color }}><Icon size={24} aria-hidden="true" /></span>
+            <span style={{ backgroundColor: color }}>
+              {id === "files" ? (
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                  <path fill="#e2f4ff" d="M26 0h22v48H24q-3-9-2-20h-7Q18 10 26 0" />
+                  <path d="M11 13v5m23-5v5M8 31q16 12 32 0" fill="none" stroke="#102340" strokeWidth="2.4" strokeLinecap="round" />
+                </svg>
+              ) : id === "browser" ? (
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                  <circle cx="24" cy="24" r="21" fill="#079fee" stroke="white" strokeWidth="3" />
+                  <circle cx="24" cy="24" r="17" fill="none" stroke="white" strokeWidth="3" strokeDasharray="1 2.56" />
+                  <path fill="white" d="M9 39l12-18 6 6z" /><path fill="#ff302c" d="M39 9L21 21l6 6z" />
+                </svg>
+              ) : <Icon aria-hidden="true" />}
+            </span>
             <small>{name}</small>
           </button>
         ))}
@@ -170,7 +207,7 @@ export default function MinhOS({ onExit }: Props) {
   if (power === "on") return <Desktop onExit={onExit} />;
   return (
     <div className={styles.boot}>
-      <Mark />
+      <AppleLogo />
       {power === "boot" ? (
         <div role="status" className={styles.progress}><span className="sr-only">Starting MinhOS</span></div>
       ) : (

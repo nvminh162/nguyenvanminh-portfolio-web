@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960">
+  <defs>
+    <linearGradient id="sky" x2=".82" y2=".52">
+      <stop stop-color="#2d0b85"/><stop offset=".52" stop-color="#5a39e6"/><stop offset="1" stop-color="#fc4fb3"/>
+    </linearGradient>
+    <radialGradient id="peach" cx=".85" cy=".37" r=".8">
+      <stop stop-color="#ffedac"/><stop offset=".38" stop-color="#ff9741"/><stop offset=".74" stop-color="#ff3959"/><stop offset="1" stop-color="#ba125f"/>
+    </radialGradient>
+    <linearGradient id="rose" x2=".14" y2="1">
+      <stop stop-color="#ffb5d9"/><stop offset=".38" stop-color="#ff4265"/><stop offset=".68" stop-color="#ff2043"/><stop offset="1" stop-color="#63006a"/>
+    </linearGradient>
+    <linearGradient id="ice" x1="0" y1=".7" x2="1" y2=".27">
+      <stop stop-color="#44d7ff"/><stop offset=".4" stop-color="#cbf7ff"/><stop offset=".67" stop-color="#ffeed6"/><stop offset="1" stop-color="#ff8cb2"/>
+    </linearGradient>
+    <radialGradient id="blue" cx=".08" cy=".1" r="1">
+      <stop stop-color="#10dafa"/><stop offset=".43" stop-color="#087dfa"/><stop offset=".77" stop-color="#2535df"/><stop offset="1" stop-color="#351497"/>
+    </radialGradient>
+    <linearGradient id="deep" x2=".83" y2=".55">
+      <stop stop-color="#4f0d9e"/><stop offset=".56" stop-color="#001a97"/><stop offset="1" stop-color="#0d58ef"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1600v960H0z"/>
+  <path fill="url(#peach)" d="M0 96C510 76 745 732 1200 219Q1370 23 1600 0V960H0Z"/>
+  <path fill="url(#rose)" d="M0 0C475 75 684 698 1074 440S1394 182 1600 188V960H0Z"/>
+  <path fill="url(#ice)" d="M0 205C466 237 665 882 1192 474Q1410 300 1600 336V960H0Z"/>
+  <path fill="url(#blue)" d="M0 226C467 330 735 958 1185 563Q1450 337 1600 366V960H0Z"/>
+  <path fill="url(#deep)" d="M0 456C492 515 680 1052 1250 711Q1450 589 1600 604V960H0Z"/>
+</svg>

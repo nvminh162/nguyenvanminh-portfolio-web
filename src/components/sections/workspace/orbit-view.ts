@@ -2,6 +2,7 @@ import { MathUtils, OrthographicCamera, Vector3, type Scene, type WebGLRenderer 
 
 export type Model = {
   scene: Scene;
+  portrait: HTMLImageElement;
   targets: Map<string, { center: [number, number, number]; width: number; height: number }>;
   animate: (time: number, chair: number, key?: string) => void;
 };
@@ -186,6 +187,7 @@ export function orbitView(canvas: HTMLCanvasElement) {
     root.addEventListener("pointercancel", up, options);
     root.addEventListener("wheel", wheel, { ...options, passive: false });
     document.addEventListener("visibilitychange", tick, options);
+    model.portrait.addEventListener("load", tick, options);
     let clock: number;
     function nextMinute() {
       clock = window.setTimeout(

@@ -171,6 +171,9 @@
 .console > header p { color: #b6c6de; font-size: .78rem; }
 .console > button { top: min(8px, calc(7dvh - 18px)); right: 8px; border-radius: 50%; padding: 10px; background: #ffffff1f; }
 .screen { position: relative; overflow: hidden; height: var(--view-height); border-radius: 0 0 19px 19px; }
+.console[data-mode="monitor"] > header { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; }
+.console[data-mode="monitor"] .screen { border-radius: 16px; box-shadow: 0 0 0 7px #08080b, 0 0 0 8px #9fa2af; }
+.console[data-mode="monitor"] > button { top: 2px; right: 4px; padding: 8px; background: transparent; }
 .console[data-mode="phone"] .screen { border-radius: 34px; }
 .walk, .walk [data-scene], .walk canvas { width: 100%; height: 100%; touch-action: none; user-select: none; }
 .walk canvas { cursor: grab; }
