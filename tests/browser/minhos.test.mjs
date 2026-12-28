@@ -77,8 +77,9 @@ test("Walk reuses the desk, allows movement, sitting and keyboard interaction", 
   await button("Power on MinhOS").waitFor();
   await page.keyboard.press("Escape");
   await dialog.waitFor({ state: "hidden" });
+  // Radix restores focus on the next task after the dialog unmounts.
+  await walk.and(page.locator(":focus")).waitFor({ timeout: 2500 });
   assert.ok(await canvas.evaluate(el => el.closest("#workspace") !== null));
-  assert.ok(await walk.evaluate(el => el === document.activeElement));
 });
 
 test("without WebGL visitors can still open the desktop and retry a failed mail draft", async t => {
