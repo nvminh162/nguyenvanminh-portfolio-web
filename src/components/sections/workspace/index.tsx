@@ -8,6 +8,8 @@ import {
   BookOpen,
   CalendarDays,
   Coffee,
+  Clapperboard,
+  Square,
   Heart,
   PawPrint,
   LampDesk,
@@ -81,6 +83,7 @@ export default function Workspace() {
     <Heart key={pets} className={styles.heart} aria-hidden onAnimationEnd={() => setPets(0)} />
   );
   const [explore, setExplore] = useState(false);
+  const [touring, setTouring] = useState(false);
   const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
 
   useEffect(() => {
@@ -195,7 +198,10 @@ export default function Workspace() {
         data-explore={explore}
         data-approaching={approaching}
         onKeyDown={(event) => {
-          if (event.key === "Escape") reset();
+          if (event.key === "Escape") {
+            if (touring) room?.stopTour();
+            else reset();
+          }
           if (event.target !== viewport.current || !room) return;
           const x = Number(event.key === "ArrowRight") - Number(event.key === "ArrowLeft");
           const y = Number(event.key === "ArrowUp") - Number(event.key === "ArrowDown");
@@ -296,6 +302,16 @@ export default function Workspace() {
             );
             return id === "calendar" ? <SeasonalSelector key={id}>{button}</SeasonalSelector> : button;
           })}
+          {room && (
+            <Button variant="ghost" aria-pressed={touring} onClick={() => {
+              if (touring) return room.stopTour();
+              setTouring(true);
+              room.startTour(() => setTouring(false));
+            }}>
+              {touring ? <Square size={18} aria-hidden /> : <Clapperboard size={18} aria-hidden />}
+              {touring ? "Stop tour" : "Room tour"}
+            </Button>
+          )}
           <Focus />
           <a href="#projects"><ArrowUpRight size={18} /> Projects</a>
           <a href="#contact"><ArrowUpRight size={18} /> Contact</a>

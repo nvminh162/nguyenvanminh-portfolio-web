@@ -14,6 +14,13 @@ const devices = {
 };
 export type Device = keyof typeof devices;
 
+// Frame the window, the main display and the Mac Studio without crossing the device clipping plane.
+const shots = [
+  { yaw: .81, pitch: .33, zoom: 1.65, x: -1.38, y: 2.85, z: .05 },
+  { yaw: .1, pitch: .25, zoom: 1.78, x: .25, y: 3.2, z: -1.65 },
+  { yaw: .35, pitch: .58, zoom: 1.7, x: 1.55, y: 2.9, z: .1 },
+];
+
 export function orbitView(canvas: HTMLCanvasElement) {
   const height = 9.96,
     width = height * 1.26;
@@ -21,26 +28,62 @@ export function orbitView(canvas: HTMLCanvasElement) {
   const home = { yaw: 0.51, pitch: 0.46, zoom: 1, x: 0, y: 2.6, z: 0 };
   const goal = { ...home },
     pose = { ...home };
+  const route = [goal, ...shots, goal];
+  const shot = { ...home };
+  let tour: { seconds: number; onEnd: () => void } | undefined;
   let tick = () => {};
   let tilt = 0,
     lift = 0,
     chair = 0,
     swivel = 0;
+  function startTour(onEnd: () => void) {
+    if (tour) return;
+    tilt = lift = swivel = 0;
+    tour = { seconds: 0, onEnd };
+    tick();
+  }
+  function stopTour() {
+    if (!tour) return;
+    const { onEnd } = tour;
+    tour = undefined;
+    onEnd();
+    tick();
+  }
+  function target(dt: number, reduced: boolean) {
+    if (!tour) return goal;
+    if (reduced) return shots[1];
+    tour.seconds += dt;
+    const progress = tour.seconds / 4.5;
+    const index = Math.floor(progress);
+    if (index >= route.length - 1) {
+      stopTour();
+      return goal;
+    }
+    const amount = MathUtils.smoothstep(progress - index, 0, 1);
+    for (const prop of ["yaw", "pitch", "zoom", "x", "y", "z"] as const) {
+      shot[prop] = MathUtils.lerp(route[index][prop], route[index + 1][prop], amount);
+    }
+    return shot;
+  }
   function reset() {
+    stopTour();
     Object.assign(goal, home);
     tilt = lift = swivel = 0;
     tick();
   }
   function zoom(step: number) {
+    stopTour();
     goal.zoom = MathUtils.clamp(goal.zoom + step, 0.84, 1.55);
     tick();
   }
   function approachDevice(device: Device) {
+    stopTour();
     tilt = lift = 0;
     Object.assign(goal, devices[device]);
     tick();
   }
   function rotate(horizontal: number, vertical: number) {
+    stopTour();
     goal.yaw = MathUtils.clamp(goal.yaw + horizontal, 0.08, 0.82);
     goal.pitch = MathUtils.clamp(goal.pitch + vertical, 0.24, 0.72);
     tick();
@@ -67,15 +110,16 @@ export function orbitView(canvas: HTMLCanvasElement) {
       camera.updateMatrixWorld();
       for (const { el, target } of buttons) {
         point.set(...target.center).project(camera);
+        const hitWidth = Math.max(24, (target.width / width) * w * pose.zoom);
         // Off-screen targets must not widen the mobile viewport during a close-up.
-        if (pose.zoom > 2 || Math.abs(point.x) > 1 || Math.abs(point.y) > 1) {
+        if (pose.zoom > 2 || Math.abs(point.x) + hitWidth / w > 1 || Math.abs(point.y) > 1) {
           el.style.display = "none";
           continue;
         }
         el.style.display = "";
         el.style.left = left + ((point.x + 1) * w) / 2 + "px";
         el.style.top = top + ((1 - point.y) * h) / 2 + "px";
-        el.style.width = Math.max(24, (target.width / width) * w * pose.zoom) + "px";
+        el.style.width = hitWidth + "px";
         el.style.height = Math.max(24, (target.height / height) * h * pose.zoom) + "px";
       }
     }
@@ -94,19 +138,20 @@ export function orbitView(canvas: HTMLCanvasElement) {
       }
       const dt = Math.min(80, elapsed) / 1000;
       last = now;
-      const ease = reduced ? 1 : 1 - Math.exp(-dt * (goal.zoom > 2 ? 5 : 12));
+      const destination = target(dt, reduced);
+      const ease = reduced ? 1 : 1 - Math.exp(-dt * (destination.zoom > 2 ? 5 : 12));
       const approach = (a: number, b: number) => (Math.abs(a - b) < 0.0005 ? b : a + (b - a) * ease);
-      const yaw = approach(pose.yaw, goal.yaw + tilt),
-        pitch = approach(pose.pitch, goal.pitch + lift);
-      const scale = approach(pose.zoom, goal.zoom);
+      const yaw = approach(pose.yaw, destination.yaw + tilt),
+        pitch = approach(pose.pitch, destination.pitch + lift);
+      const scale = approach(pose.zoom, destination.zoom);
       if (!reduced) time += dt;
       chair = approach(chair, swivel);
       const catMoved = model.animate(time, chair);
       if (dirty || catMoved || yaw !== pose.yaw || pitch !== pose.pitch || scale !== pose.zoom ||
-          pose.x !== goal.x || pose.y !== goal.y || pose.z !== goal.z) {
-        pose.x = approach(pose.x, goal.x);
-        pose.y = approach(pose.y, goal.y);
-        pose.z = approach(pose.z, goal.z);
+          pose.x !== destination.x || pose.y !== destination.y || pose.z !== destination.z) {
+        pose.x = approach(pose.x, destination.x);
+        pose.y = approach(pose.y, destination.y);
+        pose.z = approach(pose.z, destination.z);
         pose.yaw = yaw;
         pose.pitch = pitch;
         pose.zoom = scale;
@@ -155,7 +200,7 @@ export function orbitView(canvas: HTMLCanvasElement) {
         drag.x = e.clientX;
         drag.y = e.clientY;
         rotate((-dx / w) * 1.9, (dy / h) * 0.94);
-      } else if (!reduced && e.pointerType === "mouse") {
+      } else if (!tour && !reduced && e.pointerType === "mouse") {
         if (!onDesk(e)) {
           leave();
           return;
@@ -216,9 +261,10 @@ export function orbitView(canvas: HTMLCanvasElement) {
       cancelAnimationFrame(frame);
       clearTimeout(clock);
       tick = () => {};
+      stopTour();
       up();
       leave();
     };
   }
-  return { controls: { zoom, rotate, reset, approachDevice }, start };
+  return { controls: { zoom, rotate, reset, approachDevice, startTour, stopTour }, start };
 }

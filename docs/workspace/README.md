@@ -10,6 +10,10 @@ Drag to turn the room or focus the canvas and use the arrow keys. Use the magnif
 
 The camera follows the mouse slightly. Hover near the chair to turn it. The monitor and MacBook display animated code, the desk keyboard cycles through colours, steam rises from the coffee and plants sway. A ginger kitten naps on the Mac Studio on the low oak stand and hops onto the desk. Select **Pet kitten** or tap the kitten in either spot to see it lift its head and lean into your hand. A heart and a short reply also work in Walk. Reduced motion keeps the reply and a still heart. The wall clock and iPhone display Vietnam time. Reduced motion keeps manual controls available and skips the camera approach, boot delay and ambient animation.
 
+## Room tour
+
+Select **Room tour** to glide past the window and MacBook, the monitor and portrait, then the Mac Studio and iPhone. The [camera](../../src/components/sections/workspace/orbit-view.ts) returns to your previous angle and zoom after about 18 seconds. Select **Stop tour** or press Escape to return early. Dragging, rotating, zooming or opening a device interrupts the tour. Reduced motion holds a still view of the desk until you stop. The tour requires WebGL.
+
 ## Weather
 
 The window shows current conditions in Ho Chi Minh City in both the desk view and Walk. The [weather label](../../src/components/sections/workspace/weather.tsx) shows the temperature rounded to the nearest degree Celsius and groups conditions into clear, partly cloudy, cloudy, fog, rain and thunderstorms. Storms use a fixed lightning bolt to avoid flashes. Narrow Walk headers keep the source links and leave the full reading in the main section.

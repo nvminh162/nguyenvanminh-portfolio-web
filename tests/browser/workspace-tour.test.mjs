@@ -1,0 +1,42 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { chromium } from "playwright";
+
+test("the room tour restores the camera and uses a still view with reduced motion", async t => {
+  const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 1280, height: 840 }, reducedMotion: "no-preference" });
+  await page.route("https://api.github.com/**", route => route.fulfill({ json: { followers: 10 } }));
+  await page.route("**/api/weather", route => route.fulfill({ status: 204 }));
+  await page.goto(`http://127.0.0.1:${process.env.PORT || 3000}/?season=default#workspace`, { waitUntil: "domcontentloaded" });
+  const desk = page.locator("#workspace");
+  const button = name => desk.getByRole("button", { name, exact: true });
+  const monitor = desk.locator('[data-object="monitor"]');
+  await monitor.waitFor();
+  const initial = await monitor.boundingBox();
+  await button("Room tour").click();
+  assert.equal(await button("Stop tour").getAttribute("aria-pressed"), "true");
+  await page.waitForFunction(w => document.querySelector("[data-object=monitor]").offsetWidth > w * 1.1, initial.width);
+  await button("Stop tour").click();
+  await page.waitForFunction(w => Math.abs(document.querySelector("[data-object=monitor]").getBoundingClientRect().width - w) < 1, initial.width);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.waitForFunction(() => document.querySelector("[data-object=monitor]").offsetWidth < 80);
+  const mobile = await monitor.evaluate(el => el.offsetWidth);
+  await button("Zoom in on workspace").click();
+  await page.waitForFunction(w => document.querySelector("[data-object=monitor]").offsetWidth > w * 1.1, mobile);
+  const zoomed = await monitor.evaluate(el => el.offsetWidth);
+  await button("Room tour").click();
+  await page.waitForFunction(w => document.querySelector("[data-object=monitor]").offsetWidth > w * 1.4, zoomed);
+  const still = await monitor.evaluate(el => el.style.cssText);
+  await page.waitForTimeout(250);
+  assert.equal(await monitor.evaluate(el => el.style.cssText), still);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+  await page.keyboard.press("Escape");
+  await button("Room tour").waitFor();
+  await page.waitForFunction(w => document.querySelector("[data-object=monitor]").offsetWidth === w, zoomed);
+  await button("Room tour").click();
+  await button("Zoom out of workspace").click();
+  await button("Room tour").waitFor();
+});
