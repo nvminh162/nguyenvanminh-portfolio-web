@@ -1,15 +1,18 @@
 "use client";
 
 import Image from "next/image";
+import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowUpRight, AudioLines, BatteryFull, ChevronLeft, ContactRound, Disc3, Globe2,
-  Images, Lock, Music, Pause, Phone as Handset, Play, Signal, Volume2, Wifi,
+  ArrowUpRight, AudioLines, BatteryFull, Bell, ChevronLeft, ContactRound, Disc3, Globe2,
+  Images, Lock, Moon, Music, Pause, Phone as Handset, Play, ScanFace, Settings,
+  Signal, Sun, Volume2, Wifi, X,
 } from "lucide-react";
 import { toggleMusicEvent, trackTitle } from "@/components/header/background-music";
 import { availableSeasons } from "@/components/seasonal/config";
-import { useSeasonalTheme } from "@/components/seasonal/use-seasonal-theme";
+import { selectSeason, useSeasonalTheme, useSeasonChoice } from "@/components/seasonal/use-seasonal-theme";
 import { Button } from "@/components/ui/button";
+import { useMediaQuery } from "@/hooks/use-media-query";
 import { portraitPath } from "@/data/assets";
 import { config } from "@/data/config";
 import { PRIMARY_CONTACTS, SOCIAL_ROW1, SOCIAL_ROW2 } from "@/data/contact";
@@ -25,7 +28,7 @@ const dock = [
   { name: "Photos", icon: Images, color: "#ffffff" },
   { name: "Lock", icon: Lock, color: "#393b48" },
 ] as const;
-type Screen = "Home" | (typeof dock)[number]["name"];
+type Screen = "Home" | "Face ID" | "Settings" | (typeof dock)[number]["name"];
 
 function Portrait({ id, size }: { id: PortraitId; size: number }) {
   return (
@@ -83,16 +86,57 @@ function Player() {
   );
 }
 
+function Appearance() {
+  const { resolvedTheme, setTheme } = useTheme();
+  return (
+    <div className={styles.appearance} role="group" aria-label="Site appearance">
+      <button aria-pressed={resolvedTheme === "light"} onClick={() => setTheme("light")}><Sun size={17} />Light</button>
+      <button aria-pressed={resolvedTheme === "dark"} onClick={() => setTheme("dark")}><Moon size={17} />Dark</button>
+    </div>
+  );
+}
+
+function Notification({ active, playing, onOpen }: { active: PortraitId; playing: boolean; onOpen: () => void }) {
+  const [dismissed, setDismissed] = useState(false);
+  if (dismissed) return null;
+  return (
+    <div className={styles.notification}>
+      <button onClick={onOpen}>
+        {playing ? <Music size={32} /> : <Portrait id={active} size={40} />}
+        <span>
+          <b>{playing ? "Now playing" : "Photos"}</b>
+          {playing ? trackTitle : album.find(item => item.id === active)?.name + " portrait"}
+        </span>
+      </button>
+      <Button size="icon" variant="ghost" aria-label="Dismiss notification" onClick={() => setDismissed(true)}>
+        <X size={17} />
+      </Button>
+    </div>
+  );
+}
+
 export default function Phone({ onExit, playing }: { onExit: () => void; playing: boolean }) {
   const [screen, setScreen] = useState<Screen>("Lock");
+  const [controls, setControls] = useState(false);
+  const [notifications, setNotifications] = useState(true);
+  const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
   const now = useMinute();
   const { active } = useSeasonalTheme();
+  const choice = useSeasonChoice();
   const swipeStart = useRef(0);
   const panel = useRef<HTMLDivElement>(null);
 
+  function unlock() {
+    setScreen(reduced ? "Home" : "Face ID");
+  }
+
   useEffect(() => {
-    panel.current?.querySelector("button")?.focus({ preventScroll: true });
-  }, [screen]);
+    if (screen === "Face ID") {
+      const timer = window.setTimeout(() => setScreen("Home"), 550);
+      return () => clearTimeout(timer);
+    }
+    if (!controls) panel.current?.querySelector("button")?.focus({ preventScroll: true });
+  }, [screen, controls]);
 
   const profile = (
     <div className={styles.profile}>
@@ -101,6 +145,11 @@ export default function Phone({ onExit, playing }: { onExit: () => void; playing
         <strong>{config.fullName}</strong>
         <span>{config.role}</span>
       </div>
+      {screen === "Home" && (
+        <Button variant="ghost" size="icon" aria-label="Settings" onClick={() => setScreen("Settings")}>
+          <Settings size={22} />
+        </Button>
+      )}
     </div>
   );
   return (
@@ -113,21 +162,53 @@ export default function Phone({ onExit, playing }: { onExit: () => void; playing
             <Music size={16} /><AudioLines size={18} />
           </button>
         ) : <div className={styles.island} />}
-        <span aria-hidden><Signal size={15} /><Wifi size={15} /><BatteryFull size={20} /></span>
+        <button className={styles.signals} aria-label="Control Center" aria-expanded={controls}
+          onPointerDown={event => {
+            swipeStart.current = event.clientY;
+            event.currentTarget.setPointerCapture(event.pointerId);
+          }}
+          onPointerUp={event => {
+            if (event.clientY - swipeStart.current > 30) setControls(true);
+          }}
+          onClick={event => {
+            if (!event.detail || event.clientY - swipeStart.current <= 30) setControls(!controls);
+          }}>
+          <Signal size={15} /><Wifi size={15} /><BatteryFull size={20} />
+        </button>
       </div>
-      <div key={screen} className={styles.panel} ref={panel}>
-        {screen === "Lock" ? (
+      {controls && (
+        <div className={styles.controls}>
+          <div className={styles.controlBar}>
+            <h3>Control Center</h3>
+            <Button variant="ghost" size="sm" onClick={() => setControls(false)}>Done</Button>
+          </div>
+          <Player />
+          <Appearance />
+          <div className={styles.actions}>
+            <button onClick={() => { setControls(false); setScreen("Settings"); }}><Settings />Settings</button>
+            <button onClick={() => { setControls(false); setScreen("Lock"); }}><Lock />Lock</button>
+          </div>
+        </div>
+      )}
+      <div key={screen} className={styles.panel} ref={panel} hidden={controls}>
+        {screen === "Face ID" ? (
+          <div role="status" className={styles.scan}>
+            <ScanFace size={58} />
+            <strong>Face ID</strong>
+            <span>Simulation only · No camera</span>
+          </div>
+        ) : screen === "Lock" ? (
           <>
             <button
               className={styles.lock}
               aria-label="Unlock iPhone"
-              onClick={() => setScreen("Home")}
+              onClick={unlock}
               onPointerDown={event => {
                 swipeStart.current = event.clientY;
                 event.currentTarget.setPointerCapture(event.pointerId);
               }}
               onPointerUp={event => {
-                if (swipeStart.current - event.clientY > 36) setScreen("Home");
+                if (swipeStart.current - event.clientY > 36) unlock();
               }}
             >
               <Lock size={20} fill="currentColor" aria-hidden />
@@ -135,6 +216,10 @@ export default function Phone({ onExit, playing }: { onExit: () => void; playing
               <time>{clock.format(now)}</time>
               <small>Swipe up or tap to open</small>
             </button>
+            {notifications && (
+              <Notification key={playing ? "music" : active} active={active} playing={playing}
+                onOpen={() => playing ? setControls(true) : setScreen("Photos")} />
+            )}
             <div className={styles.shortcuts}>
               <button aria-label="Open Contacts" onClick={() => setScreen("Contacts")}><ContactRound /></button>
               <button aria-label="Open Photos" onClick={() => setScreen("Photos")}><Images /></button>
@@ -168,7 +253,22 @@ export default function Phone({ onExit, playing }: { onExit: () => void; playing
               </Button>
               <h3>{screen}</h3>
             </div>
-            {screen === "Photos" ? <Photos active={active} /> : (
+            {screen === "Photos" ? <Photos active={active} /> : screen === "Settings" ? (
+              <div className={styles.settings}>
+                <h4>Site appearance</h4>
+                <Appearance />
+                <label>
+                  Seasonal theme
+                  <select value={choice} onChange={event => selectSeason(event.target.value)}>
+                    <option value="auto">Auto</option>
+                    {album.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
+                  </select>
+                </label>
+                <button role="switch" aria-checked={notifications} onClick={() => setNotifications(!notifications)}>
+                  <Bell size={18} /> Lock screen notifications
+                </button>
+              </div>
+            ) : (
               <div className={styles.links}>
                 {profile}
                 {(screen === "Social" ? [...SOCIAL_ROW1, ...SOCIAL_ROW2] : PRIMARY_CONTACTS).map(link => (
@@ -185,7 +285,7 @@ export default function Phone({ onExit, playing }: { onExit: () => void; playing
           </div>
         )}
       </div>
-      {screen === "Home" || screen === "Lock" ? <div className={styles.indicator} /> : (
+      {controls || screen === "Home" || screen === "Lock" || screen === "Face ID" ? <div className={styles.indicator} /> : (
         <button className={styles.indicator} aria-label="Home" onClick={() => setScreen("Home")} />
       )}
     </div>

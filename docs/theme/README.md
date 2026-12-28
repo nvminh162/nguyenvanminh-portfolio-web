@@ -16,7 +16,9 @@ The [portfolio](https://nvminh162.id.vn/) supports light and dark mode. The head
 
 ## Choosing a season
 
-Open [MinhOS Settings](../workspace/README.md#minhos) from the Apple menu or Dock to change the site colour mode and seasonal selection. Each desktop session starts with Wave. Choosing Dusk, Ocean or Forest changes only the desktop wallpaper for that session. The [MacBook](../workspace/README.md#macbook) keeps its Wave background and dark editor in both colour modes. The [iPhone](../workspace/README.md#phone) uses the active portrait on its home screen, in Contacts and in Social. Photos starts with the same portrait and browsing the album leaves the site selection unchanged.
+Open [MinhOS Settings](../workspace/README.md#minhos) from the Apple menu or Dock to change the site colour mode and seasonal selection. Each desktop session starts with Wave. Choosing Dusk, Ocean or Forest changes only the desktop wallpaper for that session. The [MacBook](../workspace/README.md#macbook) keeps its Wave background and dark editor in both colour modes.
+
+The [iPhone](../workspace/README.md#phone) uses the active portrait on its home screen, in Contacts and in Social. Photos starts with the same portrait and browsing the album leaves the site selection unchanged. Use Settings to change the site colour mode and season. Control Center also switches the site between light and dark mode.
 
 The framed photograph between the NVM logo and the calendar in [My Workspace](../workspace/README.md) matches the hero portrait in both colour modes. It follows the active season in the desk view and in Walk.
 

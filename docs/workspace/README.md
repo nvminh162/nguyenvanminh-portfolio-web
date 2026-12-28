@@ -49,7 +49,11 @@ Type a command or use a shortcut in the simulated terminal. Try editing the name
 
 ## Phone
 
-Select **Open iPhone**. Swipe up or activate **Unlock iPhone**. The lock screen also has shortcuts to Contacts and Photos. Tap the bottom bar or **Back to home** to leave an app. Choose **Lock** to see the clock.
+Select **Open iPhone**. Swipe up or activate **Unlock iPhone** to see the simulated Face ID animation. It uses no camera or biometric data. Reduced motion skips the animation. The lock screen also has shortcuts to Contacts and Photos. Tap the bottom bar or **Back to home** to leave an app. Choose **Lock** to see the clock.
+
+Tap the signal icons in the upper right or swipe down from them to open **Control Center**. Adjust music, switch colour mode or lock the phone. Open **Settings** from Control Center or the profile card to change the season and manage notifications for this phone session.
+
+The lock screen notification opens Photos for the current season or Control Center while music plays. Dismiss it with **×** or turn off **Lock screen notifications** in Settings. These notifications appear only inside the simulated phone and require no browser permissions.
 
 The simulated iPhone uses the site's [profile](../../src/data/config.ts) and [contact links](../../src/data/contact.tsx). Contacts offers email, telephone and a shortcut to Contact. Social lists the same public links as Contact. Photos starts with the active portrait and lets you browse all twelve outfits independently of the site theme. The music widget shares playback, position and volume with MinhOS and the header. Tap the Dynamic Island during playback to pause music from any screen.
 

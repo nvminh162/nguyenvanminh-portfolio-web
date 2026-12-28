@@ -26,6 +26,8 @@ test("the iPhone mirrors the portfolio profile, links, seasonal portrait and mus
   const time = await phone.locator("time").innerText();
   const format = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Ho_Chi_Minh" });
   assert.ok(time === format.format() || time === format.format(Date.now() - 60000));
+  await button("Dismiss notification").tap();
+  await button("Dismiss notification").waitFor({ state: "hidden" });
   await button("Unlock iPhone").tap();
   assert.equal(await phone.locator("img").getAttribute("src"), await avatar.getAttribute("src"));
   assert.equal((await phone.locator("strong").first().innerText()) + " portrait", await avatar.getAttribute("alt"));
@@ -33,7 +35,11 @@ test("the iPhone mirrors the portfolio profile, links, seasonal portrait and mus
   await phone.getByText(title, { exact: true }).waitFor();
   await button("Play music").tap();
   await button("Pause music").waitFor();
+  await button("Lock").tap();
+  await phone.getByRole("button", { name: /Now playing/ }).tap();
   await phone.getByRole("slider", { name: "Music volume" }).press("ArrowRight");
+  await button("Done").tap();
+  await button("Unlock iPhone").tap();
   await button("Photos").tap();
   await button("Pause " + title).waitFor();
   assert.equal(await button("Birthday").getAttribute("aria-pressed"), "true");
@@ -58,4 +64,35 @@ test("the iPhone mirrors the portfolio profile, links, seasonal portrait and mus
   await page.locator("header").getByRole("button", { name: "Play Hello Vietnam" }).tap();
   assert.equal(await page.getByRole("slider", { name: "Music volume" }).inputValue(), "51");
   assert.deepEqual(errors, []);
+});
+
+test("the iPhone lock screen, Control Center and Settings share portfolio preferences", async t => {
+  const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 320, height: 720 }, hasTouch: true, isMobile: true });
+  await page.route("https://api.github.com/**", route => route.fulfill({ json: { followers: 10 } }));
+  await page.goto(`http://127.0.0.1:${process.env.PORT || 3000}/?season=birthday#workspace`, { waitUntil: "domcontentloaded" });
+  await page.locator("#workspace").getByRole("button", { name: "Open iPhone" }).tap();
+  const phone = page.getByRole("dialog", { name: /iPhone/i });
+  const button = name => phone.getByRole("button", { name, exact: true });
+  await phone.getByRole("button", { name: /Birthday portrait/ }).tap();
+  assert.equal(await button("Birthday").getAttribute("aria-pressed"), "true");
+  await button("Control Center").tap();
+  await button("Light").tap();
+  await page.locator("html.light").waitFor({ state: "attached" });
+  await button("Lock").tap();
+  await button("Unlock iPhone").tap();
+  await phone.getByText("Face ID", { exact: true }).waitFor();
+  await button("Settings").tap();
+  await button("Dark").tap();
+  await page.locator("html.dark").waitFor({ state: "attached" });
+  await phone.getByLabel("Seasonal theme").selectOption("christmas");
+  await phone.getByRole("switch", { name: "Lock screen notifications" }).tap();
+  await button("Home").tap();
+  await phone.locator('img[src$="christmas.webp"]').waitFor();
+  await button("Lock").tap();
+  await button("Unlock iPhone").waitFor();
+  assert.equal(await button("Dismiss notification").count(), 0);
+  await button("Close").tap();
+  await page.getByRole("button", { name: "Seasonal theme: Christmas" }).waitFor();
 });

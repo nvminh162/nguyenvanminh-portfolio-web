@@ -15,7 +15,8 @@
 }
 .phone :is(button, a, input) { cursor: pointer; }
 .phone :is(button, a, input):focus-visible { outline: 2px solid #9beaff; outline-offset: 1px; }
-.status, .status span, .profile, .player label, .links a {
+.status, .signals, .profile, .player label, .links a, .notification, .notification > button:first-child,
+.controlBar, .appearance button, .actions button, .settings > button {
   display: flex;
   align-items: center;
 }
@@ -45,7 +46,20 @@ button.island {
   color: #ff6488;
   width: 37%;
 }
-.status span { gap: 4px; }
+.signals {
+  position: relative;
+  height: 44px;
+  gap: 4px;
+  touch-action: none;
+}
+.signals::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 6px;
+  height: 2px;
+  border-radius: 4px;
+  background: #ffffff80;
+}
 .indicator { display: grid; place-items: center; }
 .indicator::before {
   content: "";
@@ -55,11 +69,22 @@ button.island {
   border-radius: 5px;
 }
 button.indicator { background: hsl(var(--background)); color: hsl(var(--foreground)); }
-.panel, .links, .photos {
+.panel, .links, .photos, .settings, .controls {
   overflow: auto;
   scrollbar-width: none;
   overscroll-behavior: contain;
 }
+.scan {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 9px;
+  background: #04172b88;
+  backdrop-filter: blur(22px);
+}
+.scan svg { color: #9bffcd; }
+.scan span { font-size: 12px; }
 .lock, .home {
   min-height: 100%;
   width: 100%;
@@ -82,7 +107,7 @@ button.indicator { background: hsl(var(--background)); color: hsl(var(--foregrou
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
-.lock small { margin-top: auto; font-size: 13px; }
+.lock small { margin-top: auto; font-size: 12px; }
 .shortcuts {
   position: absolute;
   bottom: 9%;
@@ -103,14 +128,26 @@ button.indicator { background: hsl(var(--background)); color: hsl(var(--foregrou
   backdrop-filter: blur(16px);
 }
 .home { padding: 2cqh 4cqw 0; gap: 12px; }
-.home > * {
+.home > *, .notification, .controls .player, .controls .appearance, .actions button {
   background: linear-gradient(135deg, #ffffff25, #ffffff08), #09152ea6;
   backdrop-filter: blur(20px);
   border: 1px solid #ffffff35;
   border-radius: 23px;
   box-shadow: inset 0 1px #ffffff15, 0 9px 20px #11163522;
 }
-.profile { padding: 14px; gap: 12px; }
+.notification {
+  position: absolute;
+  inset-inline: 4%;
+  bottom: max(20%, 100px);
+  padding-right: 6px;
+}
+.notification > button:first-child { flex: 1; padding: 12px; gap: 12px; text-align: left; }
+.notification b { display: block; }
+.notification img { border-radius: 10px; }
+.notification svg { flex-shrink: 0; }
+.profile { padding: 14px; gap: 10px; }
+.home .profile { padding-right: 7px; }
+.profile button { margin-left: auto; flex-shrink: 0; }
 .profile img { width: 17cqw; border-radius: 50%; border: 2px solid #fff9; }
 .phone strong { display: block; font-weight: 650; font-size: clamp(14px, 4.6cqw, 19px); }
 .profile span, .player span { font-size: 12px; opacity: .84; }
@@ -153,6 +190,55 @@ button.indicator { background: hsl(var(--background)); color: hsl(var(--foregrou
 .dock span { background-image: linear-gradient(#ffffff48, transparent); border-radius: 24%; }
 .dock svg { width: 61%; height: 61%; }
 .dock button:nth-child(3) svg { width: 85%; height: 85%; }
+.controls {
+  padding: 0 5cqw 18px;
+  background: #06112752;
+  backdrop-filter: blur(26px);
+}
+.controlBar { justify-content: space-between; padding-block: 4px; }
+.controlBar h3 { font-size: 18px; font-weight: 650; }
+.controls .player { margin: 10px 0 14px; }
+.appearance, .actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.actions { margin-top: 14px; gap: 12px; }
+.appearance { border-radius: 18px; padding: 5px; background: hsl(var(--muted)); }
+.appearance button, .actions button { justify-content: center; border-radius: 15px; gap: 7px; min-height: 42px; }
+.actions button { flex-direction: column; padding-block: 16px; border-radius: 22px; }
+.appearance button[aria-pressed=true] { background: hsl(var(--background)); box-shadow: 0 2px 6px #0002; }
+.controls .appearance button[aria-pressed=true] { background: white; color: #101729; }
+.settings { padding: 12px 5cqw; }
+.settings h4 { font-size: 13px; margin-bottom: 8px; }
+.settings label { display: grid; gap: 8px; margin-block: 22px; }
+.settings select {
+  width: 100%;
+  border-radius: 13px;
+  padding: 12px;
+  color: inherit;
+  background: hsl(var(--muted));
+}
+.settings > button {
+  gap: 7px;
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: 14px;
+  text-align: left;
+  font-size: 13px;
+}
+.settings > button::after {
+  content: "";
+  margin-left: auto;
+  width: 44px;
+  height: 26px;
+  border-radius: 14px;
+  flex-shrink: 0;
+  background: radial-gradient(circle at 13px, white 10px, transparent 11px) #81818e;
+}
+.settings > button[aria-checked=true]::after {
+  background: radial-gradient(circle at 31px, white 10px, transparent 11px) #23ad56;
+}
 .app {
   display: grid;
   grid-template-rows: 54px minmax(0, 1fr);
@@ -189,13 +275,17 @@ button.indicator { background: hsl(var(--background)); color: hsl(var(--foregrou
 .phone :is(button, a):active { opacity: .75; }
 @media (prefers-reduced-motion: no-preference) {
   .panel { animation: rise .22s ease-out; }
+  .scan svg { animation: scan .5s ease-out; }
+  .controls { animation: rise .2s ease-out; }
   .player > svg[data-playing=true] { animation: turn 5s linear infinite; }
 }
 @keyframes rise { from { opacity: .4; transform: translateY(9px); } }
 @keyframes turn { to { transform: rotate(360deg); } }
+@keyframes scan { from { opacity: .4; transform: scale(.8); } 60% { transform: scale(1.1); } }
 @container (max-height: 440px) {
   .home { padding-block: 8px; gap: 7px; }
-  .home .profile { display: none; }
+  .home .profile { padding: 0 8px; }
+  .home .profile img, .home .profile span { display: none; }
   .player { padding-block: 5px; }
   .player input { height: 24px; }
   .dock span { width: 37px; }
@@ -203,4 +293,8 @@ button.indicator { background: hsl(var(--background)); color: hsl(var(--foregrou
   .lock { padding: 0 0 6px; background: linear-gradient(#111d4600, #111d4680 30%, transparent 57%); }
   .lock svg:first-child { display: none; }
   .lock span { margin-top: 0; font-size: 15px; }
+}
+@container (max-height: 350px) {
+  .notification { bottom: 76px; }
+  .notification > button:first-child { padding-block: 5px; }
 }
