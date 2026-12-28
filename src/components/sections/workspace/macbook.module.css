@@ -1,0 +1,70 @@
+.mac {
+  display: grid;
+  grid-template-rows: 36px minmax(0, 1fr);
+  height: 100%;
+  background: #33206b url("/assets/workspace/wave.svg") center / cover;
+  font: 500 13px/1.4 -apple-system, var(--font-inter), sans-serif;
+}
+.bar, .toolbar, .toolbar > div, .toolbar button, .toolbar a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bar {
+  padding: 0 46px 0 15px;
+  background: #100a2b75;
+  backdrop-filter: blur(20px);
+}
+.bar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(17%, 138px);
+  height: 28px;
+  border-radius: 0 0 10px 10px;
+  background: radial-gradient(circle, #303553 1px, #111325 3px, #08080b 5px);
+}
+.bar time, .toolbar a { margin-left: auto; }
+.workbench {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  margin: clamp(12px, 2.4vw, 32px);
+  border-radius: 14px;
+  border: 1px solid #ffffff38;
+  overflow: hidden;
+  box-shadow: 0 15px 48px #05061b77;
+}
+.toolbar {
+  padding: 8px 14px;
+  background: #101728ed;
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid #ffffff1c;
+}
+.toolbar > div { gap: 2px; }
+.toolbar button, .toolbar a {
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 7px;
+  color: #c8cfe0;
+}
+.toolbar button:hover, .toolbar a:hover { background: #ffffff16; color: white; }
+.toolbar button[aria-pressed="true"] { background: #ffffff20; color: white; }
+.panels {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 1px;
+  background: #2f3b51;
+}
+.panels > div { overflow: auto; }
+.panels form { background: #080e19; }
+@media (max-width: 819px), (max-height: 480px) {
+  .workbench { margin: 0; border: none; border-radius: 0; }
+  .toolbar { padding: 5px; gap: 2px; font-size: 12px; }
+  .toolbar button, .toolbar a { padding: 9px 7px; gap: 4px; }
+  .panels :is(input, textarea) { font-size: 16px; }
+  .panels pre { font-size: 16px; }
+}

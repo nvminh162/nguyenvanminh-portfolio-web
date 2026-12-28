@@ -30,30 +30,6 @@
   .file img { width: 36px; height: 28px; }
 }
 
-.terminal, .editor {
-  min-height: 100%;
-  background: #0b1322;
-  color: #dbeafe;
-  font: 14px/1.65 ui-monospace, "Cascadia Code", monospace;
-  user-select: text;
-}
-.terminal { height: 100%; overflow: auto; padding: 16px; overflow-wrap: anywhere; }
-.terminal strong, .terminal b { color: #71e4fc; }
-.terminal span { color: #7bf0b7; }
-.terminal input { caret-color: #7bf0b7; }
-.terminal label:focus-within { background: #9aadc70d; }
-.editor { display: flex; flex-direction: column; height: 100%; min-height: 150px; }
-.editor pre, .editor textarea { padding: 10px; font: inherit; }
-.editor pre { color: #8499b7; overflow: hidden; text-align: right; background: #ffffff06; }
-.editor textarea {
-  resize: none;
-  flex: 1;
-  min-width: 0;
-  color: #9de3ff;
-  outline-offset: -2px;
-  caret-color: white;
-}
-
 .player {
   display: flex;
   align-items: center;

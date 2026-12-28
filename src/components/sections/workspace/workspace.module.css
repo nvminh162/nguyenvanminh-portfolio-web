@@ -191,8 +191,23 @@
 .console > button { top: min(8px, calc(7dvh - 18px)); right: 8px; border-radius: 50%; padding: 10px; background: #ffffff1f; }
 .screen { position: relative; overflow: hidden; height: var(--view-height); border-radius: 0 0 19px 19px; }
 .console:not([data-mode="walk"]) > header { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; }
-.console[data-mode="monitor"] .screen { border-radius: 16px; box-shadow: 0 0 0 7px #08080b, 0 0 0 8px #9fa2af; }
-.console[data-mode="monitor"] > button { top: 2px; right: 4px; padding: 8px; background: transparent; }
+.console:is([data-mode="monitor"], [data-mode="laptop"]) .screen { border-radius: 16px; box-shadow: 0 0 0 7px #08080b, 0 0 0 8px #9fa2af; }
+.console:is([data-mode="monitor"], [data-mode="laptop"]) > button { top: 2px; right: 4px; padding: 8px; background: transparent; }
+.console[data-mode="laptop"] {
+  width: min(92vw, 1152px);
+  --view-height: min(82dvh, 730px);
+}
+.console[data-mode="laptop"]::after {
+  content: "";
+  position: absolute;
+  left: -3%;
+  width: 106%;
+  top: calc(100% + 5px);
+  height: min(17px, 4dvh);
+  background: linear-gradient(#d5dae3, #a1a6af 56%, #5d606a);
+  border-radius: 2px 2px 25px 25px / 2px 2px 14px 14px;
+  pointer-events: none;
+}
 .console[data-mode="phone"] .screen { border-radius: inherit; }
 .console[data-mode="phone"] > button { right: -62px; top: 0; background: #12131bdb; opacity: 1; }
 @media (max-width: 520px) {

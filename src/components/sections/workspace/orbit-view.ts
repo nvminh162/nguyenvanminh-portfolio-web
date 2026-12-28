@@ -7,6 +7,13 @@ export type Model = {
   animate: (time: number, chair: number, key?: string) => void;
 };
 
+const devices = {
+  monitor: { yaw: .02, pitch: .14, zoom: 3.35, x: .06, y: 3.25, z: -1.9 },
+  laptop: { yaw: .02, pitch: .21, zoom: 5.5, x: -2.12, y: 2.48, z: -1.55 },
+  phone: { yaw: .08, pitch: .29, zoom: 5, x: 3.32, y: 2.52, z: -.63 },
+};
+export type Device = keyof typeof devices;
+
 export function orbitView(canvas: HTMLCanvasElement) {
   const height = 9.96,
     width = height * 1.26;
@@ -28,11 +35,9 @@ export function orbitView(canvas: HTMLCanvasElement) {
     goal.zoom = MathUtils.clamp(goal.zoom + step, 0.84, 1.55);
     tick();
   }
-  function approachDevice(device: "monitor" | "phone") {
+  function approachDevice(device: Device) {
     tilt = lift = 0;
-    Object.assign(goal, device === "monitor"
-      ? { yaw: .02, pitch: .14, zoom: 3.35, x: .06, y: 3.25, z: -1.9 }
-      : { yaw: .08, pitch: .29, zoom: 5, x: 3.32, y: 2.52, z: -.63 });
+    Object.assign(goal, devices[device]);
     tick();
   }
   function rotate(horizontal: number, vertical: number) {
@@ -62,7 +67,12 @@ export function orbitView(canvas: HTMLCanvasElement) {
       camera.updateMatrixWorld();
       for (const { el, target } of buttons) {
         point.set(...target.center).project(camera);
-        el.style.visibility = Math.abs(point.x) > 1 || Math.abs(point.y) > 1 ? "hidden" : "";
+        // Off-screen targets must not widen the mobile viewport during a close-up.
+        if (pose.zoom > 2 || Math.abs(point.x) > 1 || Math.abs(point.y) > 1) {
+          el.style.display = "none";
+          continue;
+        }
+        el.style.display = "";
         el.style.left = left + ((point.x + 1) * w) / 2 + "px";
         el.style.top = top + ((1 - point.y) * h) / 2 + "px";
         el.style.width = Math.max(24, (target.width / width) * w * pose.zoom) + "px";

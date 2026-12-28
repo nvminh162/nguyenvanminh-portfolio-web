@@ -66,6 +66,33 @@ test("the 3D monitor boots MinhOS and keeps minimized apps and portfolio setting
   await desk.locator("canvas").waitFor();
 });
 
+test("MacBook reads the local draft, preserves both panes across layouts and resets on exit", async t => {
+  const { page, desk, dialog, button } = await workspace(t);
+  await desk.locator('[data-object="laptop"]').click();
+  const editor = dialog.getByLabel("Edit profile.ts");
+  const command = dialog.getByLabel("Terminal command");
+  const original = await editor.inputValue();
+  await command.waitFor();
+  await editor.fill("const draft = '<b>local</b>'");
+  await button("cat profile.ts").click();
+  const log = dialog.getByRole("log");
+  await log.getByText(await editor.inputValue(), { exact: true }).waitFor();
+  await page.setViewportSize({ width: 360, height: 740 });
+  await command.waitFor({ state: "hidden" });
+  await button("Terminal").click();
+  await log.getByText(/local/).waitFor();
+  await command.fill("code");
+  await command.press("Enter");
+  await editor.and(page.locator(":focus")).waitFor();
+  assert.match(await editor.inputValue(), /local/);
+  await page.keyboard.press("Escape");
+  await dialog.waitFor({ state: "hidden" });
+  await desk.getByRole("button", { name: "Open MacBook" }).click();
+  assert.equal(await editor.inputValue(), original);
+  await button("Terminal").click();
+  assert.equal(await log.innerText(), "");
+});
+
 test("Walk reuses the desk, allows movement, sitting and keyboard interaction", async t => {
   const { page, desk, dialog, button } = await workspace(t);
   const canvas = await desk.locator("canvas").elementHandle();

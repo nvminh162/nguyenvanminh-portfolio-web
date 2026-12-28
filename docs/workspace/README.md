@@ -31,6 +31,22 @@ The red button closes the app and clears its local state. Yellow minimizes it. O
 | Mail | Send a real message through the [portfolio contact form](../contact/README.md). |
 | Settings | Choose a desktop wallpaper or change the site’s colour mode and [season](../theme/README.md). |
 
+## MacBook
+
+Select the laptop or **Open MacBook** to edit a local copy of `profile.ts`. Its initial contents come from the portfolio profile and project list. The GitHub link in the toolbar opens Minh’s profile in a new tab.
+
+On wide screens, **Split** shows Code and Terminal together. Choose either pane to give it the full screen. Below 820 px, switch between **Code** and **Terminal**. The draft and command history survive layout changes. **Reset** restores the original profile. Closing the MacBook clears the draft and history.
+
+Type a command or use a shortcut in the simulated terminal. Try editing the name in Code, then enter `cat profile.ts` to print the draft. The editor never runs code, writes files or changes the live portfolio.
+
+| Command | Result |
+| --- | --- |
+| `help` | List the available commands. |
+| `whoami`, `skills`, `projects` | Read the published portfolio data. |
+| `cat profile.ts` | Print the current draft as plain text. |
+| `code` | Focus the editor. |
+| `clear` | Clear the terminal history. |
+
 ## Phone
 
 Select **Open iPhone**. Swipe up or activate **Unlock iPhone**. The lock screen also has shortcuts to Contacts and Photos. Tap the bottom bar or **Back to home** to leave an app. Choose **Lock** to see the clock.
@@ -42,7 +58,7 @@ The simulated iPhone uses the site's [profile](../../src/data/config.ts) and [co
 | Object | Action |
 | --- | --- |
 | Monitor | Start MinhOS |
-| MacBook | Open Minh’s GitHub profile in a new tab |
+| MacBook | Open the code editor and terminal |
 | Book | View the Resume section |
 | iPhone | Open the lock screen |
 | Speaker | Play or pause the [header player](../music/README.md) |
@@ -54,6 +70,6 @@ The simulated iPhone uses the site's [profile](../../src/data/config.ts) and [co
 
 The [workspace component](../../src/components/sections/workspace/index.tsx) loads the [Three.js room](../../src/components/sections/workspace/room.ts) within 300 px of the section. The [camera controller](../../src/components/sections/workspace/orbit-view.ts) projects the eight targets onto the scene as the camera moves. The [artwork](../../src/components/sections/workspace/art.ts) uses canvas textures for screens, wood grain, the calendar, skyline and wall art. The renderer groups solid parts by assembly and reuses the shadow map. It stops animation when the section or tab is hidden.
 
-The [walk controller](../../src/components/sections/workspace/walk-view.ts) reuses the scene, canvas and WebGL context with a perspective camera. The room stops rendering while a device is open. The [desktop](../../src/components/sections/workspace/minhos/index.tsx), [apps](../../src/components/sections/workspace/minhos/apps.tsx) and [phone](../../src/components/sections/workspace/phone/index.tsx) load on demand.
+The [walk controller](../../src/components/sections/workspace/walk-view.ts) reuses the scene, canvas and WebGL context with a perspective camera. The room stops rendering while a device is open. The [desktop](../../src/components/sections/workspace/minhos/index.tsx), [apps](../../src/components/sections/workspace/minhos/apps.tsx), [MacBook](../../src/components/sections/workspace/macbook.tsx) and [phone](../../src/components/sections/workspace/phone/index.tsx) load on demand. MinhOS and the MacBook share the [editor and terminal components](../../src/components/sections/workspace/developer-tools.tsx) with separate session state.
 
-Without WebGL 2 the room uses the [static menu preview](../../public/assets/nav-link-previews/workspace.webp). Both devices and all labelled shortcuts remain usable. Without JavaScript the four navigation links remain available.
+Without WebGL 2 the room uses the [static menu preview](../../public/assets/nav-link-previews/workspace.webp). All three devices and the labelled shortcuts remain usable. Without JavaScript the four navigation links remain available.

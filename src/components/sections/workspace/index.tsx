@@ -35,12 +35,14 @@ import { useSeasonalTheme } from "@/components/seasonal/use-seasonal-theme";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import type { createRoom } from "./room";
+import type { Device } from "./orbit-view";
 import styles from "./workspace.module.css";
 
 const loading = () => <p className="m-auto" role="status">Starting…</p>;
 const Desktop = dynamic(() => import("./minhos"), { ssr: false, loading });
+const MacBook = dynamic(() => import("./macbook"), { ssr: false, loading });
 const Phone = dynamic(() => import("./phone"), { ssr: false, loading });
-type Device = "monitor" | "phone";
+const deviceNames = { monitor: "MinhOS", laptop: "MacBook", phone: "Minh’s iPhone" };
 
 const breaks = [
   "418 · I'm a teapot. Coffee is a stretch.",
@@ -140,7 +142,7 @@ export default function Workspace() {
 
   const actions = [
     { id: "monitor", icon: Monitor, label: "Open MinhOS", run: () => openDevice("monitor") },
-    { id: "laptop", icon: Laptop, label: "GitHub", href: contact.social.github },
+    { id: "laptop", icon: Laptop, label: "Open MacBook", run: () => openDevice("laptop") },
     { id: "book", icon: BookOpen, label: "Resume", href: "#resume" },
     { id: "phone", icon: Smartphone, label: "Open iPhone", run: () => openDevice("phone") },
     {
@@ -179,7 +181,7 @@ export default function Workspace() {
       >
         <div className={styles.heading}>
           <h2 id="workspace-title">My Workspace</h2>
-          <p>Open the monitor to try MinhOS or pick up my iPhone.</p>
+          <p>Try MinhOS, edit code on my MacBook or pick up my iPhone.</p>
         </div>
         <div className={styles.stage}>
           <div
@@ -254,13 +256,7 @@ export default function Workspace() {
             );
             if (href)
               return (
-                <a
-                  key={id}
-                  href={href}
-                  className="cursor-can-hover"
-                  target={id === "laptop" ? "_blank" : undefined}
-                  rel={id === "laptop" ? "noreferrer" : undefined}
-                >
+                <a key={id} href={href} className="cursor-can-hover">
                   {content}
                 </a>
               );
@@ -273,6 +269,7 @@ export default function Workspace() {
           })}
           <a href="#projects"><ArrowUpRight size={18} /> Projects</a>
           <a href="#contact"><ArrowUpRight size={18} /> Contact</a>
+          <noscript><a href={contact.social.github} target="_blank" rel="noreferrer">GitHub</a></noscript>
           <p role="status" className={styles.status}>
             {breaks[coffee]}
           </p>
@@ -291,21 +288,22 @@ export default function Workspace() {
             }}
           >
             <header>
-              <DialogTitle>{device === "phone" ? "Minh’s iPhone" : device ? "MinhOS" : "Inside my workspace"}</DialogTitle>
+              <DialogTitle>{device ? deviceNames[device] : "Inside my workspace"}</DialogTitle>
               <DialogDescription>
                 {device ? "Esc to leave" : "Drag to look · WASD to move · E to interact"}
               </DialogDescription>
             </header>
             <div className={styles.screen}>
-              {device === "monitor" ? <Desktop onExit={exit} /> : device === "phone" ? <Phone onExit={exit} playing={playing} /> : (
+              {device === "monitor" && <Desktop onExit={exit} />}
+              {device === "laptop" && <MacBook />}
+              {device === "phone" && <Phone onExit={exit} playing={playing} />}
+              {!device && (
                 <div ref={setWalkHost} className={styles.walk} data-sitting={sitting}>
                   <div data-scene="" />
                   {actions.map(({ id, label, icon: Icon, run, href }) => {
                     const content = <><Icon size={17} /><span>{label}</span></>;
                     if (href) return (
-                      <a key={id} href={href} data-marker={id} title={label} aria-label={label}
-                        target={id === "laptop" ? "_blank" : undefined} rel="noreferrer"
-                        onClick={id === "book" ? exit : undefined}>
+                      <a key={id} href={href} data-marker={id} title={label} aria-label={label} onClick={exit}>
                         {content}
                       </a>
                     );

@@ -201,11 +201,14 @@ test("workspace objects share navigation, music, colour mode and season with the
   const desk = page.locator("#workspace");
   const object = id => desk.locator(`[data-object="${id}"]`);
   await desk.locator("[data-ready]").waitFor();
-  for (const [id, href] of Object.entries({
-    laptop: "https://github.com/nvminh162", book: "#resume",
-  })) {
-    assert.equal(await object(id).locator("..").getAttribute("href"), href);
-  }
+  assert.equal(await object("book").locator("..").getAttribute("href"), "#resume");
+  await object("laptop").tap();
+  const mac = page.getByRole("dialog", { name: "MacBook" });
+  assert.equal(await mac.getByRole("link", { name: "GitHub" }).getAttribute("href"),
+    await page.locator('#contact a[href^="https://github.com/"]').getAttribute("href"));
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+  await mac.getByRole("button", { name: "Close", exact: true }).tap();
+  await mac.waitFor({ state: "hidden" });
   for (const id of ["projects", "contact"]) await desk.locator(`a[href="#${id}"]`).waitFor();
   await object("cup").tap();
   await desk.getByText(/418/).waitFor();

@@ -1,0 +1,35 @@
+.terminal, .editor {
+  min-height: 100%;
+  background: #0b1322;
+  color: #dbeafe;
+  font: 14px/1.65 ui-monospace, "Cascadia Code", monospace;
+  user-select: text;
+}
+.terminal { overscroll-behavior: contain; height: 100%; overflow: auto; padding: 16px; overflow-wrap: anywhere; }
+.terminal strong, .terminal b { color: #71e4fc; }
+.terminal span { color: #7bf0b7; }
+.terminal input { caret-color: #7bf0b7; }
+.terminal label:focus-within { background: #9aadc70d; }
+.editor { display: flex; flex-direction: column; height: 100%; min-height: 150px; }
+.editor pre, .editor textarea { padding: 10px; font: inherit; }
+.editor pre { color: #8499b7; overflow: hidden; text-align: right; background: #ffffff06; }
+.editor textarea {
+  resize: none;
+  flex: 1;
+  min-width: 0;
+  color: #9de3ff;
+  outline-offset: -2px;
+  caret-color: white;
+}
+
+.shortcuts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+.shortcuts button {
+  border: 1px solid #83e8df40;
+  background: #71e4fc0c;
+  color: #9eedfa;
+  border-radius: 7px;
+  padding: 5px 10px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.shortcuts button:is(:hover, :focus-visible) { background: #71e4fc24; }
