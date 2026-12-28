@@ -39,6 +39,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import type { createRoom } from "./room";
 import type { Device } from "./orbit-view";
 import type { Wallpaper } from "./wallpaper";
+import Focus from "./focus";
 import { useWeather, WeatherLabel } from "./weather";
 import styles from "./workspace.module.css";
 
@@ -295,6 +296,7 @@ export default function Workspace() {
             );
             return id === "calendar" ? <SeasonalSelector key={id}>{button}</SeasonalSelector> : button;
           })}
+          <Focus />
           <a href="#projects"><ArrowUpRight size={18} /> Projects</a>
           <a href="#contact"><ArrowUpRight size={18} /> Contact</a>
           <noscript><a href={contact.social.github} target="_blank" rel="noreferrer">GitHub</a></noscript>

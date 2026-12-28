@@ -1,0 +1,57 @@
+.panel[role] {
+  --tone: #455adc;
+  width: min(92vw, 26rem);
+  max-height: 94dvh;
+  overflow-y: auto;
+  border-radius: 1.65rem;
+  padding: clamp(1rem, 5vw, 1.65rem);
+  font-family: var(--font-inter), sans-serif;
+  background: radial-gradient(circle at 50% 48%, color-mix(in srgb, var(--tone) 15%, transparent), transparent 61%), hsl(var(--background));
+  box-shadow: 0 24px 100px #02081952;
+}
+.panel[data-session="Break"] { --tone: #087c70; }
+:global(.dark) .panel[role] { --tone: #98b1ff; }
+:global(.dark) .panel[data-session="Break"] { --tone: #5ce4c5; }
+.dial {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 18rem, max(40dvh, 12rem));
+  aspect-ratio: 1;
+  justify-self: center;
+  container-type: inline-size;
+  color: var(--tone);
+}
+.dial > svg:first-child {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--tone) 35%, transparent));
+}
+.dial::before {
+  content: "";
+  position: absolute;
+  inset: 7%;
+  background: repeating-conic-gradient(currentColor 0deg 1deg, transparent 1deg 6deg);
+  mask-image: radial-gradient(closest-side, transparent 91%, #000 92%);
+  border-radius: 50%;
+  opacity: .55;
+}
+.dial strong {
+  color: hsl(var(--foreground));
+  font-size: 22cqi;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.055em;
+}
+.symbol { position: absolute; top: 22%; width: 10%; height: 10%; }
+.dial span {
+  position: absolute;
+  bottom: 23%;
+  font-size: .68rem;
+  font-weight: 650;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel[role] { animation: none; }
+}

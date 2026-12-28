@@ -24,6 +24,8 @@ The framed photograph between the NVM logo and the calendar in [My Workspace](..
 
 The wall calendar and **Season** button in [My Workspace](../workspace/README.md) open the same selector as the header. The lamp switches between daylight and a neon-lit city night. The window reflects [Ho Chi Minh City weather](../workspace/README.md#weather) in either colour mode. Both modes support [seasonal decorations](seasonal-themes.md#workspace-decorations). The elastic cursor ring disappears over the scene. Interactive objects glow and reveal a label on hover or keyboard focus. Reduced motion disables automatic camera movement and ambient animation. Petting the workspace kitten still shows a heart and a text reply in both colour modes.
 
+The [Focus timer](../workspace/README.md#focus) follows the site colour mode. Its dial is blue during focus and teal during breaks.
+
 Open the calendar between the speaker and the light/dark button in the header. All three controls have equal touch targets. Choose **Default** to turn off seasonal effects from any section. **Auto** follows the date in Vietnam. Choose an event by name to preview it. The [selector](../../src/components/seasonal/seasonal-selector.tsx) lists each event enabled in the [catalogue](../../src/components/seasonal/config.ts).
 
 [Default](https://nvminh162.id.vn/?season=default) shows a `#OpenToWork` speech bubble with a small green dot beside the portrait. Auto shows the same bubble outside event dates. Selecting an event hides the availability message.

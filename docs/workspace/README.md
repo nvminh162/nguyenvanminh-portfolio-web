@@ -22,6 +22,10 @@ Weather data from Open-Meteo is licensed under [CC BY 4.0](https://creativecommo
 
 Choose **Walk** for a first-person view. Drag to look around or use the arrow keys. Move with WASD or hold the directional buttons. The desk, chair, Mac Studio stand and sideboard bound the walking area. Choose **Sit down** to face the monitor or **Stand up** to return to the aisle. Select a marker or press E to activate the highlighted object. Escape or Close returns to the main page.
 
+## Focus
+
+Choose **Focus** for a 25-minute session or **Break** for a five-minute rest. Start, pause, resume or reset the [timer](../../src/components/sections/workspace/focus.tsx). Closing the panel leaves the countdown on the shortcut, so you can use a device while it runs. A session ends silently and waits for you to choose what comes next. Reloading clears the timer.
+
 ## Shared controls
 
 Use **Settings** in MinhOS or on the iPhone, or the sliders icon in the MacBook menu bar, to change all three devices. Choose Wave, Dusk, Ocean, Forest or Bay. The [wallpaper](../../src/components/sections/workspace/wallpaper.tsx) stays selected when switching devices. The light and dark controls and [seasonal selector](../theme/README.md) also update the rest of the site.
