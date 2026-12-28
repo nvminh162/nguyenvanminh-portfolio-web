@@ -16,7 +16,7 @@ The [portfolio](https://nvminh162.id.vn/) supports light and dark mode. The head
 
 ## Choosing a season
 
-Open [MinhOS Settings](../workspace/README.md#minhos) from the Apple menu or Dock to change the site colour mode and seasonal selection. Each desktop session starts with Wave. Choosing Dusk, Ocean or Forest changes only the desktop wallpaper for that session. The [MacBook](../workspace/README.md#macbook) keeps its Wave background and dark editor in both colour modes.
+Use the [shared controls](../workspace/README.md#shared-controls) in MinhOS Settings, iPhone Settings or MacBook Control Center to change colour mode, season and wallpaper. The three simulated devices share one wallpaper until the page reloads. Wave is the default. Dusk, Ocean, Forest and Bay leave the rest of the page unchanged. The MacBook editor stays dark in both colour modes.
 
 The [iPhone](../workspace/README.md#phone) uses the active portrait on its home screen, in Contacts and in Social. Photos starts with the same portrait and browsing the album leaves the site selection unchanged. Use Settings to change the site colour mode and season. Control Center also switches the site between light and dark mode.
 

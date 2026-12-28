@@ -6,7 +6,9 @@
   height: 100%;
   border-radius: inherit;
   overflow: hidden;
-  background: #101d3c url("./bay.svg") center/100% 100% no-repeat;
+  position: relative;
+  isolation: isolate;
+  background: #101d3c;
   color: white;
   font: 500 14px/1.4 -apple-system, BlinkMacSystemFont, var(--font-inter), system-ui, sans-serif;
   text-align: left;
@@ -210,16 +212,8 @@ button.indicator { background: hsl(var(--background)); color: hsl(var(--foregrou
 .appearance button[aria-pressed=true] { background: hsl(var(--background)); box-shadow: 0 2px 6px #0002; }
 .controls .appearance button[aria-pressed=true] { background: white; color: #101729; }
 .settings { padding: 12px 5cqw; }
-.settings h4 { font-size: 13px; margin-bottom: 8px; }
-.settings label { display: grid; gap: 8px; margin-block: 22px; }
-.settings select {
-  width: 100%;
-  border-radius: 13px;
-  padding: 12px;
-  color: inherit;
-  background: hsl(var(--muted));
-}
 .settings > button {
+  margin-top: 18px;
   gap: 7px;
   width: 100%;
   min-height: 44px;

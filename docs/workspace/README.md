@@ -14,11 +14,17 @@ The camera follows the mouse slightly. Hover near the chair to turn it. The moni
 
 Choose **Walk** for a first-person view. Drag to look around or use the arrow keys. Move with WASD or hold the directional buttons. The desk, chair, Mac Studio stand and sideboard bound the walking area. Choose **Sit down** to face the monitor or **Stand up** to return to the aisle. Select a marker or press E to activate the highlighted object. Escape or Close returns to the main page.
 
+## Shared controls
+
+Use **Settings** in MinhOS or on the iPhone, or the sliders icon in the MacBook menu bar, to change all three devices. Choose Wave, Dusk, Ocean, Forest or Bay. The [wallpaper](../../src/components/sections/workspace/wallpaper.tsx) stays selected when switching devices. The light and dark controls and [seasonal selector](../theme/README.md) also update the rest of the site.
+
+All three devices share the header’s [music player](../music/README.md), including playback position and volume. Closing a device leaves the music playing. Reloading restores Wave and Auto and leaves the player paused at 50% volume. Drafts, terminal history and app windows belong to the device that opened them.
+
 ## MinhOS
 
-Select the monitor or **Open MinhOS**, then **Power on MinhOS**. The macOS-inspired desktop opens with the Wave wallpaper. Use the Apple menu for **System Settings…** or **Shut down MinhOS**. Choose an app from **Go** or the Dock. A dot under a Dock icon marks an open app. Select it again to minimize or restore the window.
+Select the monitor or **Open MinhOS**, then **Power on MinhOS**. Use the Apple menu for **System Settings…** or **Shut down MinhOS**. Choose an app from **Go** or the Dock. A dot under a Dock icon marks an open app. Select it again to minimize or restore the window.
 
-The red button closes the app and clears its local state. Yellow minimizes it. On wider screens, green or a double-click on the title bar toggles maximization. Drag the title bar to move a window. Small screens show one app at a time. Use **Window** to switch between open apps or **Show desktop** to minimize them all. Shutting down, pressing Escape on the desktop or leaving the desktop clears open windows, unsent drafts, editor changes and wallpaper choices.
+The red button closes the app and clears its local state. Yellow minimizes it. On wider screens, green or a double-click on the title bar toggles maximization. Drag the title bar to move a window. Small screens show one app at a time. Use **Window** to switch between open apps or **Show desktop** to minimize them all. Shutting down, pressing Escape on the desktop or leaving the desktop clears open windows, unsent drafts and editor changes.
 
 | App | Interaction |
 | --- | --- |

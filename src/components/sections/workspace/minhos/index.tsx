@@ -6,8 +6,8 @@ import { Button } from "@/components/ui/button";
 import { appleLogoPath } from "@/data/assets";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { useMediaQuery } from "@/hooks/use-media-query";
-import { apps, type AppId, AppContent, type Wallpaper as WallpaperName } from "./apps";
-import Wallpaper from "./wallpaper";
+import { apps, type AppId, AppContent } from "./apps";
+import { Wallpaper, type WallpaperProps } from "../wallpaper";
 import styles from "./shell.module.css";
 import { clock, date, useMinute } from "../use-minute";
 
@@ -46,11 +46,10 @@ function DockCat() {
 }
 
 type Panel = { id: AppId; offset: number; minimized?: boolean; maximized?: boolean };
-type Props = { onExit: () => void };
+type Props = WallpaperProps & { onExit: () => void };
 
-function Desktop({ onExit }: Props) {
+function Desktop({ onExit, wallpaper, setWallpaper }: Props) {
   const now = useMinute();
-  const [wallpaper, setWallpaper] = useState<WallpaperName>("wave");
   const [windows, setWindows] = useState<Panel[]>([]);
   const active = windows.findLast(panel => !panel.minimized)?.id;
   const drag = useRef<{ x: number; y: number } | null>(null);
@@ -91,8 +90,8 @@ function Desktop({ onExit }: Props) {
   }
 
   return (
-    <div className={styles.desktop} data-wallpaper={wallpaper} data-active={!!active}>
-      {wallpaper !== "wave" && <Wallpaper />}
+    <div className={styles.desktop} data-active={!!active}>
+      <Wallpaper wallpaper={wallpaper} />
       <div className={styles.bar}>
         <DropdownMenu>
           <DropdownMenuTrigger aria-label="Apple menu"><AppleLogo /></DropdownMenuTrigger>
@@ -195,7 +194,7 @@ function Desktop({ onExit }: Props) {
   );
 }
 
-export default function MinhOS({ onExit }: Props) {
+export default function MinhOS(props: Props) {
   const [power, setPower] = useState<"off" | "boot" | "on">("off");
   const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
 
@@ -205,7 +204,7 @@ export default function MinhOS({ onExit }: Props) {
     return () => clearTimeout(timer);
   }, [power]);
 
-  if (power === "on") return <Desktop onExit={onExit} />;
+  if (power === "on") return <Desktop {...props} />;
   return (
     <div className={styles.boot}>
       <AppleLogo />

@@ -2,7 +2,10 @@
   display: grid;
   grid-template-rows: 36px minmax(0, 1fr);
   height: 100%;
-  background: #33206b url("/assets/workspace/wave.svg") center / cover;
+  position: relative;
+  isolation: isolate;
+  container-type: size;
+  background: #33206b;
   font: 500 13px/1.4 -apple-system, var(--font-inter), sans-serif;
 }
 .bar, .toolbar, .toolbar > div, .toolbar button, .toolbar a {
@@ -11,6 +14,7 @@
   gap: 8px;
 }
 .bar {
+  position: relative;
   padding: 0 46px 0 15px;
   background: #100a2b75;
   backdrop-filter: blur(20px);
@@ -26,7 +30,20 @@
   border-radius: 0 0 10px 10px;
   background: radial-gradient(circle, #303553 1px, #111325 3px, #08080b 5px);
 }
-.bar time, .toolbar a { margin-left: auto; }
+.trigger, .toolbar a { margin-left: auto; }
+.trigger {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  border-radius: 7px;
+}
+.trigger:hover, .trigger[data-state="open"] { background: #ffffff35; }
+.bar time { font-variant-numeric: tabular-nums; }
+@container (max-width: 320px) {
+  .bar { padding-inline: 11px 39px; gap: 4px; }
+}
 .workbench {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);

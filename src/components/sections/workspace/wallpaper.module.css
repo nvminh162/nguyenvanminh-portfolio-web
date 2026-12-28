@@ -1,0 +1,107 @@
+.appearance {
+  display: grid;
+  gap: 14px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.picker {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  min-width: 0;
+}
+.picker legend { margin-bottom: 10px; }
+.picker button { font-size: 12px; font-weight: 500; cursor: pointer; }
+.picker [data-swatch] {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 32px;
+  aspect-ratio: 1.55;
+  border-radius: 8px;
+  color: white;
+  margin-bottom: 6px;
+}
+.picker button[aria-pressed="true"] [data-swatch] { outline: 2px solid #4690f1; outline-offset: 2px; }
+.picker [data-swatch="wave"], .image[data-wallpaper="wave"] { background: #5422b8 url("/assets/workspace/wave.svg") center / cover; }
+.picker [data-swatch="bay"], .image[data-wallpaper="bay"] { background: #101d3c url("./phone/bay.svg") center / cover; }
+.picker [data-swatch="dusk"] { background: linear-gradient(155deg, #584bb4, #fa9186 60%, #383169 61%); }
+.picker [data-swatch="ocean"] { background: linear-gradient(155deg, #206eb8, #65dad9 60%, #19578d 61%); }
+.picker [data-swatch="forest"] { background: linear-gradient(155deg, #1d8e8f, #aed49f 60%, #115053 61%); }
+.picker svg { filter: drop-shadow(0 1px 3px #000); }
+.mode, .season {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mode span { margin-right: auto; }
+.season { justify-content: space-between; }
+.season select {
+  padding: 7px 8px;
+  font-weight: 400;
+  background: hsl(var(--background));
+  border: 1px solid hsl(var(--border));
+  border-radius: 8px;
+}
+
+.image, .wallpaper {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.wallpaper {
+  --sky: #211e52;
+  --cloud: #945aa9;
+  --sunset: #ff9277;
+  --light: #ffefd2;
+  --far: #cb6685;
+  --ridge: #894b87;
+  --near: #503469;
+  --bank: #2e2154;
+  --front: #101432;
+  --shore: #ffad97;
+  background: radial-gradient(ellipse at 50% 55%, var(--light), transparent 32%),
+              linear-gradient(var(--sky), var(--cloud) 30%, var(--sunset) 52%, var(--light) 65%);
+  overflow: hidden;
+}
+.wallpaper[data-wallpaper="ocean"] {
+  --sky: #0a1c45; --cloud: #225f98; --sunset: #5eb6de; --light: #fff8df;
+  --far: #6f99ce; --ridge: #346cb7; --near: #1b437e; --bank: #132960; --front: #0b163e; --shore: #a3e6ff;
+}
+.wallpaper[data-wallpaper="forest"] {
+  --sky: #03243c; --cloud: #1f666d; --sunset: #8bceab; --light: #fff3a9;
+  --far: #71ad85; --ridge: #4d9384; --near: #156764; --bank: #0d4248; --front: #042135; --shore: #d0efae;
+}
+.wallpaper::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 53%;
+  background: radial-gradient(1px 1px at 25px 37px, #ffffffaa, transparent) 0 0 / 93px 83px,
+              radial-gradient(1.5px 1.5px at 75px 28px, #ffffffcc, transparent) 0 0 / 161px 135px;
+  mask-image: linear-gradient(black, transparent);
+}
+.sun {
+  position: absolute;
+  top: var(--sun-height, 48%);
+  left: 50%;
+  width: 15cqh;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: var(--sun-transform, translate(-50%, -50%));
+  background: var(--light);
+  box-shadow: 0 0 6cqh 1cqh color-mix(in srgb, var(--light) 50%, transparent);
+}
+.wallpaper svg {
+  width: max(100%, 104cqh);
+  max-width: none;
+  height: 72%;
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sun { transition: transform .25s; }
+}

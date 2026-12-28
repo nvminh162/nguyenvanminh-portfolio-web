@@ -1,6 +1,6 @@
 # Background music
 
-The speaker in [My Workspace](../workspace/README.md) toggles the same player without opening the volume panel. MinhOS and the iPhone use the header’s track title and [shared playback controls](../../src/components/sections/workspace/minhos/use-track.ts) for volume, playback and seeking. Tap the Dynamic Island on the iPhone to pause playback, including on the lock screen. Closing a device leaves the player running. All volume controls share the header’s level, including when the browser needs Web Audio for volume adjustment.
+The speaker in [My Workspace](../workspace/README.md) toggles the same player without opening the volume panel. MinhOS Music, MacBook Control Center and the iPhone use the header’s track title and [shared playback controls](../../src/components/sections/workspace/minhos/use-track.ts) for volume, playback and seeking. Tap the Dynamic Island on the iPhone to pause playback, including on the lock screen. Closing a device leaves the player running. All volume controls share the header’s level, including when the browser needs Web Audio for volume adjustment.
 
 Select the header speaker to open the volume panel and start **Hello Vietnam**. Opening the panel during playback keeps the song playing. Use **Pause** and **Play** inside the panel to pause and resume from the same position. The song loops at the end.
 

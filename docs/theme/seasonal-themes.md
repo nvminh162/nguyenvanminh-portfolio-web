@@ -103,7 +103,7 @@ The [virtual pet](../virtual-pet/README.md) follows the same season as the portr
 
 The wooden frame beside the calendar uses the same [local portrait](../../src/data/assets.ts) as the hero for all eleven events and Default. The [room](../../src/components/sections/workspace/room.ts) shows the event symbol while the image loads and retries with the default portrait if an event image fails. The separate print on the side wall keeps its event symbol.
 
-The [desktop Settings app](../workspace/README.md#minhos), [iPhone Settings](../workspace/README.md#phone) and first-person calendar share the header selector’s Auto, Default and enabled events. Opening Photos from the iPhone lock screen or Dock starts with the current portrait, then lets visitors view the default and event images without selecting a new season. The iPhone on the desk shows the event symbol and the local time in Vietnam.
+The [shared device controls](../workspace/README.md#shared-controls) in MinhOS Settings, MacBook Control Center and iPhone Settings use the same Auto, Default and enabled events as the header and first-person calendar. The wallpaper is independent of the season. Opening Photos from the iPhone lock screen or Dock starts with the current portrait, then lets visitors view the default and event images without selecting a new season. The iPhone on the desk shows the event symbol and the local time in Vietnam.
 
 Rotating or zooming the room preserves the selected season. Changing seasons keeps the camera angle. The clock shows Vietnam time during previews. Rain and stars follow dark mode independently of event selection.
 

@@ -36,6 +36,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import type { createRoom } from "./room";
 import type { Device } from "./orbit-view";
+import type { Wallpaper } from "./wallpaper";
 import styles from "./workspace.module.css";
 
 const loading = () => <p className="m-auto" role="status">Starting…</p>;
@@ -55,6 +56,8 @@ export default function Workspace() {
   const viewport = useRef<HTMLDivElement>(null);
   const [walkHost, setWalkHost] = useState<HTMLDivElement | null>(null);
   const [device, setDevice] = useState<Device>();
+  const [wallpaper, setWallpaper] = useState<Wallpaper>("wave");
+  const appearance = { wallpaper, setWallpaper };
   const [approaching, setApproaching] = useState<Device>();
   const [walking, setWalking] = useState(false);
   const [sitting, setSitting] = useState(false);
@@ -294,9 +297,9 @@ export default function Workspace() {
               </DialogDescription>
             </header>
             <div className={styles.screen}>
-              {device === "monitor" && <Desktop onExit={exit} />}
-              {device === "laptop" && <MacBook />}
-              {device === "phone" && <Phone onExit={exit} playing={playing} />}
+              {device === "monitor" && <Desktop {...appearance} onExit={exit} />}
+              {device === "laptop" && <MacBook {...appearance} />}
+              {device === "phone" && <Phone {...appearance} onExit={exit} playing={playing} />}
               {!device && (
                 <div ref={setWalkHost} className={styles.walk} data-sitting={sitting}>
                   <div data-scene="" />

@@ -10,13 +10,14 @@ import {
 } from "lucide-react";
 import { toggleMusicEvent, trackTitle } from "@/components/header/background-music";
 import { availableSeasons } from "@/components/seasonal/config";
-import { selectSeason, useSeasonalTheme, useSeasonChoice } from "@/components/seasonal/use-seasonal-theme";
+import { useSeasonalTheme } from "@/components/seasonal/use-seasonal-theme";
 import { Button } from "@/components/ui/button";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { portraitPath } from "@/data/assets";
 import { config } from "@/data/config";
 import { PRIMARY_CONTACTS, SOCIAL_ROW1, SOCIAL_ROW2 } from "@/data/contact";
 import { useTrack } from "../minhos/use-track";
+import { DeviceAppearance, Wallpaper, type WallpaperProps } from "../wallpaper";
 import styles from "./phone.module.css";
 import { clock, date, useMinute } from "../use-minute";
 const album = [{ id: "default", name: "Default" } as const, ...availableSeasons];
@@ -115,14 +116,15 @@ function Notification({ active, playing, onOpen }: { active: PortraitId; playing
   );
 }
 
-export default function Phone({ onExit, playing }: { onExit: () => void; playing: boolean }) {
+type PhoneProps = WallpaperProps & { onExit: () => void; playing: boolean };
+
+export default function Phone({ onExit, playing, wallpaper, setWallpaper }: PhoneProps) {
   const [screen, setScreen] = useState<Screen>("Lock");
   const [controls, setControls] = useState(false);
   const [notifications, setNotifications] = useState(true);
   const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
   const now = useMinute();
   const { active } = useSeasonalTheme();
-  const choice = useSeasonChoice();
   const swipeStart = useRef(0);
   const panel = useRef<HTMLDivElement>(null);
 
@@ -154,6 +156,7 @@ export default function Phone({ onExit, playing }: { onExit: () => void; playing
   );
   return (
     <div className={styles.phone} data-lenis-prevent>
+      <Wallpaper wallpaper={wallpaper} />
       <div className={styles.status}>
         {screen === "Lock" ? "iPhone" : clock.format(now)}
         {playing ? (
@@ -255,15 +258,7 @@ export default function Phone({ onExit, playing }: { onExit: () => void; playing
             </div>
             {screen === "Photos" ? <Photos active={active} /> : screen === "Settings" ? (
               <div className={styles.settings}>
-                <h4>Site appearance</h4>
-                <Appearance />
-                <label>
-                  Seasonal theme
-                  <select value={choice} onChange={event => selectSeason(event.target.value)}>
-                    <option value="auto">Auto</option>
-                    {album.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
-                  </select>
-                </label>
+                <DeviceAppearance wallpaper={wallpaper} setWallpaper={setWallpaper} />
                 <button role="switch" aria-checked={notifications} onClick={() => setNotifications(!notifications)}>
                   <Bell size={18} /> Lock screen notifications
                 </button>

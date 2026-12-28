@@ -3,16 +3,14 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useState } from "react";
-import { useTheme } from "next-themes";
 import {
-  ArrowUpRight, Check, ChevronLeft, ChevronRight, CodeXml, FileText, Folder,
-  FolderOpen, Globe, Mail, Moon, Music, Pause, Play, Settings,
-  SquareTerminal, Sun, Volume2, VolumeX, type LucideIcon,
+  ArrowUpRight, ChevronLeft, ChevronRight, CodeXml, FileText, Folder,
+  FolderOpen, Globe, Mail, Music, Pause, Play, Settings,
+  SquareTerminal, Volume2, VolumeX, type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { trackTitle } from "@/components/header/background-music";
-import { availableSeasons } from "@/components/seasonal/config";
-import { selectSeason, useSeasonChoice } from "@/components/seasonal/use-seasonal-theme";
+import { DeviceAppearance, type WallpaperProps } from "../wallpaper";
 import { cvAssets } from "@/data/assets";
 import { contact } from "@/data/contact";
 import { PROJECTS } from "@/data/projects";
@@ -36,14 +34,10 @@ export const apps = [
 ] as const satisfies readonly { id: string; name: string; icon: LucideIcon; color: string }[];
 
 export type AppId = (typeof apps)[number]["id"];
-const wallpapers = ["wave", "dusk", "ocean", "forest"] as const;
-export type Wallpaper = (typeof wallpapers)[number];
-type Props = {
+type Props = WallpaperProps & {
   id: AppId;
   onExit: () => void;
   openApp: (id: AppId) => void;
-  wallpaper: Wallpaper;
-  setWallpaper: (value: Wallpaper) => void;
 };
 
 function Files({ openApp, onExit }: Pick<Props, "openApp" | "onExit">) {
@@ -166,44 +160,6 @@ function Reader() {
   );
 }
 
-function Preferences({ wallpaper, setWallpaper }: Pick<Props, "wallpaper" | "setWallpaper">) {
-  const { resolvedTheme, setTheme } = useTheme();
-  const season = useSeasonChoice();
-  return (
-    <div className={styles.settings}>
-      <strong>Desktop wallpaper</strong>
-        <div className="mt-3 grid grid-cols-4 gap-2">
-          {wallpapers.map(name =>
-          <button key={name} aria-pressed={name === wallpaper} onClick={() => setWallpaper(name)}>
-            <span data-swatch={name}>{name === wallpaper && <Check size={22} />}</span>
-            {name[0].toUpperCase() + name.slice(1)}
-          </button>
-        )}
-      </div>
-      <div className="my-5 flex flex-wrap items-center justify-between gap-2 border-y py-4">
-        <strong>Site appearance</strong>
-        <div className="flex gap-1">
-          {(["light", "dark"] as const).map(mode => (
-            <Button key={mode} variant={resolvedTheme === mode ? "default" : "outline"}
-              size="sm" className="gap-2" onClick={() => setTheme(mode)} aria-pressed={resolvedTheme === mode}>
-              {mode === "light" ? <><Sun size={16} /> Light</> : <><Moon size={16} /> Dark</>}
-            </Button>
-          ))}
-        </div>
-      </div>
-      <label className="flex flex-wrap items-center justify-between gap-3 font-semibold">
-        Seasonal theme
-        <select value={season} onChange={e => selectSeason(e.target.value)} className="rounded-lg border bg-background p-2 font-normal">
-          <option value="auto">Auto</option>
-          <option value="default">Default</option>
-          {availableSeasons.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
-        </select>
-      </label>
-      <p className="mt-2 text-xs text-muted-foreground">Reloading the page restores Auto.</p>
-    </div>
-  );
-}
-
 export function AppContent(props: Props) {
   switch (props.id) {
     case "files": return <Files openApp={props.openApp} onExit={props.onExit} />;
@@ -227,6 +183,11 @@ export function AppContent(props: Props) {
         <ContactForm idPrefix="minhos-" />
       </div>
     );
-    case "settings": return <Preferences wallpaper={props.wallpaper} setWallpaper={props.setWallpaper} />;
+    case "settings": return (
+      <div className={styles.settings}>
+        <DeviceAppearance wallpaper={props.wallpaper} setWallpaper={props.setWallpaper} />
+        <p className="mt-3 text-xs text-muted-foreground">Reloading restores Wave and Auto.</p>
+      </div>
+    );
   }
 }
