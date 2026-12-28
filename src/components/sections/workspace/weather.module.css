@@ -1,0 +1,39 @@
+.label {
+  margin-top: .875rem;
+  min-height: 2.4rem;
+  font-size: .84rem;
+}
+@media (scripting: none) {
+  .label { display: none; }
+}
+.compact {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  font-size: .78rem;
+}
+:is(.label, .compact) :is(span, small) {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  white-space: nowrap;
+}
+:is(.label, .compact) small {
+  font-size: .72rem;
+  opacity: .76;
+}
+:is(.label, .compact) a {
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+@media (max-width: 960px) {
+  .label :is(span, small) { justify-content: center; }
+  .compact { flex-direction: column; gap: 0; }
+}
+@media (max-width: 780px) {
+  .compact span { display: none; }
+  .compact small { flex-direction: column; gap: 0; font-size: .68rem; }
+}
+@media (max-width: 360px) {
+  .label { font-size: .75rem; }
+}

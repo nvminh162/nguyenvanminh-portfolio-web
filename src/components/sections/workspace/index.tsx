@@ -37,6 +37,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import type { createRoom } from "./room";
 import type { Device } from "./orbit-view";
 import type { Wallpaper } from "./wallpaper";
+import { useWeather, WeatherLabel } from "./weather";
 import styles from "./workspace.module.css";
 
 const loading = () => <p className="m-auto" role="status">Starting…</p>;
@@ -68,10 +69,15 @@ export default function Workspace() {
   const dark = resolvedTheme === "dark";
   const { active, midnight } = useSeasonalTheme();
   const [room, setRoom] = useState<ReturnType<typeof createRoom> | null>();
+  const weather = useWeather(!!room && (visible || walking));
   const [playing, setPlaying] = useState(false);
   const [coffee, setCoffee] = useState(-1);
   const [explore, setExplore] = useState(false);
   const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
+
+  useEffect(() => {
+    room?.setWeather(weather?.condition);
+  }, [room, weather?.condition]);
 
   useEffect(() => {
     const audio = document.getElementById("background-music") as HTMLAudioElement;
@@ -185,6 +191,7 @@ export default function Workspace() {
         <div className={styles.heading}>
           <h2 id="workspace-title">My Workspace</h2>
           <p>Try MinhOS, edit code on my MacBook or pick up my iPhone.</p>
+          <WeatherLabel weather={weather} />
         </div>
         <div className={styles.stage}>
           <div
@@ -292,6 +299,7 @@ export default function Workspace() {
           >
             <header>
               <DialogTitle>{device ? deviceNames[device] : "Inside my workspace"}</DialogTitle>
+              {!device && <WeatherLabel weather={weather} compact />}
               <DialogDescription>
                 {device ? "Esc to leave" : "Drag to look · WASD to move · E to interact"}
               </DialogDescription>

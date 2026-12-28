@@ -8,7 +8,15 @@ The framed photo between the NVM logo and calendar matches the [active seasonal 
 
 Drag to turn the room or focus the canvas and use the arrow keys. Use the magnifiers to zoom. **Explore** brings the desk closer and enables wheel zoom over the scene. Vertical swipes normally scroll the page. In Explore, dragging vertically changes the viewing angle. Use **Done**, **Reset view**, Escape or a double-click on the background to restore the starting view and normal scrolling.
 
-The camera follows the mouse slightly. Hover near the chair to turn it. The monitor and MacBook display animated code, the desk keyboard cycles through colours, steam rises from the coffee and plants sway. A ginger kitten naps on the Mac Studio on the low oak stand and hops onto the desk. The wall clock and iPhone display Vietnam time. Clouds move across the window, with stars and rain in dark mode. Reduced motion keeps manual controls available and skips the camera approach, boot delay and ambient animation.
+The camera follows the mouse slightly. Hover near the chair to turn it. The monitor and MacBook display animated code, the desk keyboard cycles through colours, steam rises from the coffee and plants sway. A ginger kitten naps on the Mac Studio on the low oak stand and hops onto the desk. The wall clock and iPhone display Vietnam time. Reduced motion keeps manual controls available and skips the camera approach, boot delay and ambient animation.
+
+## Weather
+
+The window shows current conditions in Ho Chi Minh City in both the desk view and Walk. The [weather label](../../src/components/sections/workspace/weather.tsx) shows the temperature rounded to the nearest degree Celsius and groups conditions into clear, partly cloudy, cloudy, fog, rain and thunderstorms. Storms use a fixed lightning bolt to avoid flashes. Narrow Walk headers keep the source links and leave the full reading in the main section.
+
+The [weather route](../../src/app/api/weather/route.ts) requests a fixed location from [Open-Meteo](https://open-meteo.com/) without asking for the visitor's location. The room checks when visible, when the tab returns and every 15 minutes while visible. Successful responses can be cached for 15 minutes. If the service is unavailable or returns an unsupported condition, the reading disappears and the original sky returns with clouds by day and stars and rain at night. Weather updates preserve the camera position and refresh the window even with reduced motion.
+
+Weather data from Open-Meteo is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The free endpoint is for [non-commercial use](https://open-meteo.com/en/terms).
 
 ## Walk
 

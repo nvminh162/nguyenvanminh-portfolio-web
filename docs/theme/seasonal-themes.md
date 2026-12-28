@@ -105,7 +105,7 @@ The wooden frame beside the calendar uses the same [local portrait](../../src/da
 
 The [shared device controls](../workspace/README.md#shared-controls) in MinhOS Settings, MacBook Control Center and iPhone Settings use the same Auto, Default and enabled events as the header and first-person calendar. The wallpaper is independent of the season. Opening Photos from the iPhone lock screen or Dock starts with the current portrait, then lets visitors view the default and event images without selecting a new season. The iPhone on the desk shows the event symbol and the local time in Vietnam.
 
-Rotating or zooming the room preserves the selected season. Changing seasons keeps the camera angle. The clock shows Vietnam time during previews. Rain and stars follow dark mode independently of event selection.
+Rotating or zooming the room preserves the selected season. Changing seasons keeps the camera angle. The clock shows Vietnam time during previews. The skyline follows [Ho Chi Minh City weather](../workspace/README.md#weather) independently of the selected event. Dark mode shows stars when the sky permits and falls back to stars and rain when weather data is unavailable.
 
 The [workspace](../workspace/README.md) follows the same resolved season as the portrait. The wall print and calendar accent change for every event. The printed date stays on the current day in Vietnam, including during previews. The sideboard holds a Christmas tree, a birthday cake, yellow blossoms for Lunar New Year or pink flowers for Valentine’s Day and Women’s Day. Other events keep the potted plant. Preview the room with [Christmas](https://nvminh162.id.vn/?season=christmas#workspace) or [Lunar New Year](https://nvminh162.id.vn/?season=lunar-new-year#workspace).
 

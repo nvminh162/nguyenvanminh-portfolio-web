@@ -1,6 +1,7 @@
 import { appleLogoPath, logoPath } from "@/data/assets";
 import type { Season } from "@/components/seasonal/config";
 import { clock } from "./use-minute";
+import type { Condition } from "./weather";
 
 export type Decoration = Season["id"] | "default";
 
@@ -42,6 +43,7 @@ export function artwork(
   seconds = 0,
   canvas = document.createElement("canvas"),
   key?: string,
+  weather?: Condition,
 ) {
   if (canvas.width !== 384) {
     canvas.width = 384;
@@ -80,23 +82,36 @@ export function artwork(
     if (day === dark) {
       rect(0, 0, 768, 512, day ? "#ffb47035" : "#161f5977");
     }
-    c.fillStyle = "#fff7cf";
-    c.beginPath();
-    c.arc(100 + phase * 560, 176 - 96 * Math.sin(phase * Math.PI), 49, 0, 2 * Math.PI);
-    c.fill();
-    if (dark)
+    const storm = weather === "Thunderstorm";
+    const wet = storm || weather === "Rain";
+    const overcast = wet || weather === "Cloudy" || weather === "Fog";
+    if (overcast) {
+      rect(0, 0, 768, 512, wet ? "#26375dbc" : "#778aa581");
+    } else {
+      c.fillStyle = "#fff7cf";
+      c.beginPath();
+      c.arc(100 + phase * 560, 176 - 96 * Math.sin(phase * Math.PI), 49, 0, 2 * Math.PI);
+      c.fill();
+    }
+    if (dark && !overcast)
       for (let i = 0; i < 55; i++) {
         const size = 4 + 2 * Math.sin(seconds * 2 + i);
         rect((i * 73) % 768, (i * i * 31) % 220, size, size, "#fff4d8");
       }
-    for (let i = 0; i < 4; i++) {
+    const clouds = weather === "Clear" ? 0 : overcast ? 10 : 4;
+    for (let i = 0; i < clouds; i++) {
       const x = ((i * 269 + 60 + seconds * (10 + 3 * i)) % 1060) - 140;
-      const y = 74 + i * 43;
-      c.fillStyle = dark ? "#ffd4ef2e" : "#ffffffa0";
+      const y = overcast ? 42 + (i * 43) % 136 : 74 + i * 43;
+      c.fillStyle = wet ? "#91a4c374" : dark ? "#ffd4ef2e" : "#ffffffa0";
       c.beginPath();
-      c.ellipse(x, y, 116, 9, 0, 0, Math.PI * 2);
-      c.ellipse(x + 32, y - 7, 44, 18, 0, 0, Math.PI * 2);
+      c.ellipse(x, y, 116, overcast ? 24 : 9, 0, 0, Math.PI * 2);
+      c.ellipse(x + 32, y - 7, 44, overcast ? 42 : 18, 0, 0, Math.PI * 2);
       c.fill();
+    }
+    if (storm) {
+      // A steady bolt distinguishes thunderstorms without flashing the scene.
+      c.fillStyle = "#fff6cd";
+      c.fill(new Path2D("M566 54 L491 155 L538 144 L477 255 L585 116 L535 128 Z"));
     }
     for (let row = 0; row < 2; row++) {
       for (let i = 0; i < 16; i++) {
@@ -111,11 +126,12 @@ export function artwork(
         }
       }
     }
-    if (dark) {
-      c.strokeStyle = "#ccedff70";
-      c.lineWidth = 2;
+    if (weather === "Fog") rect(0, 0, 768, 512, "#daebf7a8");
+    if (wet || (!weather && dark)) {
+      c.strokeStyle = wet ? "#d8f4ffae" : "#ccedff70";
+      c.lineWidth = wet ? 4 : 2;
       c.beginPath();
-      for (let i = 0; i < 62; i++) {
+      for (let i = 0; i < (storm ? 106 : 62); i++) {
         const y = ((i * i * 197 + seconds * (420 + i * 4)) % 560) - 48;
         const x = ((i * 337 + 80) % 848) - y * 0.14;
         c.moveTo(x, y);

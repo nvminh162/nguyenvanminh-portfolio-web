@@ -198,6 +198,7 @@ export function orbitView(canvas: HTMLCanvasElement) {
     root.addEventListener("wheel", wheel, { ...options, passive: false });
     document.addEventListener("visibilitychange", tick, options);
     model.portrait.addEventListener("load", tick, options);
+    canvas.addEventListener("weatherchange", tick, options);
     let clock: number;
     function nextMinute() {
       clock = window.setTimeout(

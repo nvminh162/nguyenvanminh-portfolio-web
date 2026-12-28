@@ -5,6 +5,7 @@ import { portraitPath } from "@/data/assets";
 import { artwork, type Artwork, type Decoration } from "./art";
 import { orbitView } from "./orbit-view";
 import { walkView } from "./walk-view";
+import type { Condition } from "./weather";
 
 type Point = [number, number, number];
 type Paint = string | THREE.MeshBasicMaterial | THREE.MeshLambertMaterial;
@@ -13,7 +14,7 @@ const ink = "#20253a",
   cream = "#fff1d7",
   oak = "#d58b54";
 
-function furnish(dark: boolean, season: Decoration, date: number) {
+function furnish(dark: boolean, season: Decoration, date: number, weather?: Condition) {
   const scene = new THREE.Scene();
   const targets = new Map<string, { center: Point; width: number; height: number }>();
   function action(id: string, center: Point, width: number, height: number) {
@@ -463,13 +464,17 @@ function furnish(dark: boolean, season: Decoration, date: number) {
     for (const kind of ["monitor", "window", "keyboard", "laptop", "clock", "phone"] as const) {
       if (kind === "clock" || kind === "phone" ? minute === now : frame === next && minute === now) continue;
       const map = screens.get(kind)!;
-      artwork(kind, dark, season, date, t, map.image, key);
+      artwork(kind, dark, season, date, t, map.image, key, weather);
       map.needsUpdate = true;
     }
     frame = next;
     minute = now;
   }
-  return { scene, targets, animate, interior, portrait };
+  function setWeather(condition?: Condition) {
+    weather = condition;
+    frame = -1;
+  }
+  return { scene, targets, animate, interior, portrait, setWeather };
 }
 
 function disposeScene(scene: THREE.Scene) {
@@ -494,14 +499,22 @@ export function createRoom(viewport: HTMLElement) {
   const view = orbitView(canvas);
   let model: ReturnType<typeof furnish> | undefined;
   let lastKey = "";
+  let weather: Condition | undefined;
   return {
     ...view.controls,
+    setWeather(condition?: Condition) {
+      if (weather === condition) return;
+      weather = condition;
+      model?.setWeather(weather);
+      // Wake the active camera even when reduced motion has stopped its render loop.
+      canvas.dispatchEvent(new Event("weatherchange"));
+    },
     show(root: HTMLElement, dark: boolean, season: Decoration, date: number, reduced: boolean,
          walk: HTMLElement | null, sitting: boolean) {
       const key = [dark, season, date].join();
       if (!model || key !== lastKey) {
         if (model) disposeScene(model.scene);
-        model = furnish(dark, season, date);
+        model = furnish(dark, season, date, weather);
         renderer.shadowMap.needsUpdate = true;
         lastKey = key;
       }

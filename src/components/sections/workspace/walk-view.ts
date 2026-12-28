@@ -104,6 +104,7 @@ export function walkView(root: HTMLElement, renderer: WebGLRenderer, model: Mode
   window.addEventListener("keyup", event => keys.delete(event.key.toLowerCase()), options);
   document.addEventListener("visibilitychange", () => { reset(); tick(); }, options);
   model.portrait.addEventListener("load", tick, options);
+  canvas.addEventListener("weatherchange", tick, options);
   canvas.addEventListener("pointerdown", event => {
     if (event.button !== 0) return;
     canvas.setPointerCapture(event.pointerId);
