@@ -35,7 +35,7 @@ export default function SeasonalSelector({ children }: { children?: React.ReactE
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="end"
-        className="z-[1001] max-h-[var(--radix-dropdown-menu-content-available-height)] min-w-44 overflow-y-auto font-sans"
+        className="z-[1004] max-h-[var(--radix-dropdown-menu-content-available-height)] min-w-44 overflow-y-auto font-sans"
         data-lenis-prevent
       >
         <DropdownMenuLabel>Seasonal theme</DropdownMenuLabel>

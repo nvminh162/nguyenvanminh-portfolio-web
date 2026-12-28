@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { useInView } from "motion/react";
 import { useTheme } from "next-themes";
 import {
@@ -18,6 +19,13 @@ import {
   ZoomOut,
   Scan,
   MoveHorizontal,
+  Footprints,
+  Armchair,
+  ArrowUp,
+  ArrowDown,
+  ArrowRight,
+  ArrowLeft,
+  ArrowUpRight,
 } from "lucide-react";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { contact } from "@/data/contact";
@@ -25,8 +33,14 @@ import { toggleMusicEvent } from "@/components/header/background-music";
 import SeasonalSelector from "@/components/seasonal/seasonal-selector";
 import { useSeasonalTheme } from "@/components/seasonal/use-seasonal-theme";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import type { createRoom } from "./room";
 import styles from "./workspace.module.css";
+
+const loading = () => <p className="m-auto" role="status">Starting…</p>;
+const Desktop = dynamic(() => import("./minhos"), { ssr: false, loading });
+const Phone = dynamic(() => import("./phone"), { ssr: false, loading });
+type Device = "monitor" | "phone";
 
 const breaks = [
   "418 · I'm a teapot. Coffee is a stretch.",
@@ -36,7 +50,13 @@ const breaks = [
 
 export default function Workspace() {
   const layout = useRef<HTMLDivElement>(null);
-  const canvas = useRef<HTMLCanvasElement>(null);
+  const viewport = useRef<HTMLDivElement>(null);
+  const [walkHost, setWalkHost] = useState<HTMLDivElement | null>(null);
+  const [device, setDevice] = useState<Device>();
+  const [approaching, setApproaching] = useState<Device>();
+  const [walking, setWalking] = useState(false);
+  const [sitting, setSitting] = useState(false);
+  const [opener, setOpener] = useState<HTMLElement | null>(null);
   const near = useInView(layout, { once: true, margin: "300px" });
   const visible = useInView(layout);
   const { resolvedTheme, setTheme } = useTheme();
@@ -70,7 +90,7 @@ export default function Workspace() {
     import("./room")
       .then(({ createRoom }) => {
         if (disposed) return;
-        view = createRoom(canvas.current!);
+        view = createRoom(viewport.current!);
         setRoom(view ?? null);
       })
       .catch(() => {
@@ -83,20 +103,46 @@ export default function Workspace() {
   }, [near]);
 
   useEffect(() => {
-    if (!room || !visible || !midnight) return;
-    return room.show(layout.current!, dark, active, midnight - 1, reduced);
-  }, [room, visible, active, dark, midnight, reduced]);
+    if (!room || !midnight || device || (walking ? !walkHost : !visible)) return;
+    return room.show(layout.current!, dark, active, midnight - 1, reduced, walking ? walkHost : null, sitting);
+  }, [room, visible, active, dark, midnight, reduced, device, walking, walkHost, sitting]);
+
+  useEffect(() => {
+    if (!approaching) return;
+    const timer = window.setTimeout(() => {
+      setDevice(approaching);
+      setApproaching(undefined);
+    }, 540);
+    return () => clearTimeout(timer);
+  }, [approaching]);
+
+  function openDevice(id: Device) {
+    if (!walking && document.activeElement instanceof HTMLElement) setOpener(document.activeElement);
+    if (!room || reduced || walking) setDevice(id);
+    else {
+      room.approachDevice(id);
+      setApproaching(id);
+    }
+  }
 
   function reset() {
+    setApproaching(undefined);
     setExplore(false);
     room?.reset();
   }
 
+  function exit() {
+    setDevice(undefined);
+    setWalking(false);
+    setSitting(false);
+    reset();
+  }
+
   const actions = [
-    { id: "monitor", icon: Monitor, label: "Projects", href: "#projects" },
+    { id: "monitor", icon: Monitor, label: "Open MinhOS", run: () => openDevice("monitor") },
     { id: "laptop", icon: Laptop, label: "GitHub", href: contact.social.github },
     { id: "book", icon: BookOpen, label: "Resume", href: "#resume" },
-    { id: "phone", icon: Smartphone, label: "Contact", href: "#contact" },
+    { id: "phone", icon: Smartphone, label: "Open phone", run: () => openDevice("phone") },
     {
       id: "speaker",
       icon: playing ? Volume2 : VolumeX,
@@ -119,9 +165,10 @@ export default function Workspace() {
         ref={layout}
         className={styles.layout}
         data-explore={explore}
+        data-approaching={approaching}
         onKeyDown={(event) => {
           if (event.key === "Escape") reset();
-          if (event.target !== canvas.current || !room) return;
+          if (event.target !== viewport.current || !room) return;
           const x = Number(event.key === "ArrowRight") - Number(event.key === "ArrowLeft");
           const y = Number(event.key === "ArrowUp") - Number(event.key === "ArrowDown");
           if (x || y) {
@@ -132,11 +179,13 @@ export default function Workspace() {
       >
         <div className={styles.heading}>
           <h2 id="workspace-title">My Workspace</h2>
-          <p>{room === null ? "Explore my portfolio with these shortcuts." : "Choose an object to explore my desk."}</p>
+          <p>Open the monitor to try MinhOS or pick up my phone.</p>
         </div>
         <div className={styles.stage}>
-          <canvas
-            ref={canvas}
+          <div
+            className={styles.viewport}
+            ref={viewport}
+            role="group"
             data-fallback={room === null}
             tabIndex={room ? 0 : -1}
             aria-label="3D workspace. Drag or use the arrow keys to rotate. Double-click to reset."
@@ -184,6 +233,12 @@ export default function Workspace() {
                 >
                   <Scan size={16} aria-hidden /> {explore ? "Done" : "Explore"}
                 </Button>
+                <Button variant="ghost" size="sm" onClick={event => {
+                  setOpener(event.currentTarget);
+                  setWalking(true);
+                }}>
+                  <Footprints size={16} aria-hidden /> Walk
+                </Button>
               </>
             )}
           </div>
@@ -216,11 +271,66 @@ export default function Workspace() {
             );
             return id === "calendar" ? <SeasonalSelector key={id}>{button}</SeasonalSelector> : button;
           })}
+          <a href="#projects"><ArrowUpRight size={18} /> Projects</a>
+          <a href="#contact"><ArrowUpRight size={18} /> Contact</a>
           <p role="status" className={styles.status}>
             {breaks[coffee]}
           </p>
         </div>
       </div>
+      {(walking || device) && (
+        <Dialog open onOpenChange={exit}>
+          <DialogContent
+            className={styles.console}
+            data-mode={device ?? "walk"}
+            data-lenis-prevent
+            onMouseDown={event => event.stopPropagation()}
+            onCloseAutoFocus={event => {
+              event.preventDefault();
+              opener?.focus({ preventScroll: true });
+            }}
+          >
+            <header>
+              <DialogTitle>{device === "phone" ? "Minh’s phone" : device ? "MinhOS" : "Inside my workspace"}</DialogTitle>
+              <DialogDescription>
+                {device ? "Esc to leave" : "Drag to look · WASD to move · E to interact"}
+              </DialogDescription>
+            </header>
+            <div className={styles.screen}>
+              {device === "monitor" ? <Desktop onExit={exit} /> : device === "phone" ? <Phone onExit={exit} /> : (
+                <div ref={setWalkHost} className={styles.walk} data-sitting={sitting}>
+                  <div data-scene="" />
+                  {actions.map(({ id, label, icon: Icon, run, href }) => {
+                    const content = <><Icon size={17} /><span>{label}</span></>;
+                    if (href) return (
+                      <a key={id} href={href} data-marker={id} title={label} aria-label={label}
+                        target={id === "laptop" ? "_blank" : undefined} rel="noreferrer"
+                        onClick={id === "book" ? exit : undefined}>
+                        {content}
+                      </a>
+                    );
+                    const marker = (
+                      <Button key={id} data-marker={id} aria-label={label} title={label} onClick={run}>
+                        {content}
+                      </Button>
+                    );
+                    return id === "calendar" ? <SeasonalSelector key={id}>{marker}</SeasonalSelector> : marker;
+                  })}
+                  <div className={styles.pad} hidden={sitting}>
+                    {([["w", "Forward", ArrowUp], ["a", "Left", ArrowLeft], ["s", "Back", ArrowDown], ["d", "Right", ArrowRight]] as const).map(([key, label, Icon]) => (
+                      <button key={key} type="button" aria-label={label} data-step={key}><Icon size={19} /></button>
+                    ))}
+                  </div>
+                  <Button className={styles.sit} onClick={() => setSitting(!sitting)}>
+                    <Armchair size={17}/>{sitting ? "Stand up" : "Sit down"}
+                  </Button>
+                  <p role="status" className={styles.message}>{breaks[coffee]}</p>
+                </div>
+              )}
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
     </section>
   );
 }

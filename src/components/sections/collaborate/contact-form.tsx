@@ -7,9 +7,10 @@ import { cn } from "@/lib/utils";
 import { useToast } from "@/components/ui/use-toast";
 import { Button } from "@/components/ui/button";
 
-const ContactForm = () => {
+const ContactForm = ({ idPrefix = "" }: { idPrefix?: string }) => {
   const [loading, setLoading] = React.useState(false);
   const [sent, setSent] = React.useState(false);
+  const [error, setError] = React.useState("");
 
   const { toast } = useToast();
 
@@ -18,6 +19,7 @@ const ContactForm = () => {
     if (loading || sent) return;
     const form = e.currentTarget;
     const fields = Object.fromEntries(new FormData(form));
+    setError("");
     setLoading(true);
 
     try {
@@ -41,9 +43,12 @@ const ContactForm = () => {
         className: "top-0 mx-auto fixed",
       });
     } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : "Something went wrong. Please try again.";
+      // The page toaster is behind the desktop modal.
+      if (idPrefix) return setError(message);
       toast({
         title: "Error",
-        description: err instanceof Error ? err.message : "Something went wrong. Please try again.",
+        description: message,
         className: "top-0 w-full mx-auto",
         variant: "destructive",
       });
@@ -73,9 +78,9 @@ const ContactForm = () => {
 
       <div className="flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-2 mb-4">
         <LabelInputContainer>
-          <Label htmlFor="fullname">Full name</Label>
+          <Label htmlFor={idPrefix + "fullname"}>Full name</Label>
           <Input
-            id="fullname"
+            id={idPrefix + "fullname"}
             name="fullName"
             autoComplete="name"
             placeholder="Your Name"
@@ -85,9 +90,9 @@ const ContactForm = () => {
           />
         </LabelInputContainer>
         <LabelInputContainer className="mb-4">
-          <Label htmlFor="email">Email Address</Label>
+          <Label htmlFor={idPrefix + "email"}>Email Address</Label>
           <Input
-            id="email"
+            id={idPrefix + "email"}
             name="email"
             autoComplete="email"
             placeholder="you@example.com"
@@ -99,10 +104,10 @@ const ContactForm = () => {
       </div>
 
       <div className="grid w-full gap-1.5 mb-4">
-        <Label htmlFor="content">Your Message</Label>
+        <Label htmlFor={idPrefix + "content"}>Your Message</Label>
         <Textarea
           placeholder="Tell me about your project or idea…"
-          id="content"
+          id={idPrefix + "content"}
           name="message"
           required
           minLength={10}
@@ -114,6 +119,7 @@ const ContactForm = () => {
         </p>
       </div>
 
+      {error && <p role="alert" className="mb-2 text-sm text-red-600 dark:text-red-400">{error}</p>}
       <Button
         disabled={loading || sent}
         className="bg-gradient-to-br relative group/btn from-black dark:from-zinc-900 dark:to-zinc-900 to-neutral-600 block dark:bg-zinc-800 w-full text-white rounded-md h-10 font-medium shadow-[0px_1px_0px_0px_#ffffff40_inset,0px_-1px_0px_0px_#ffffff40_inset] dark:shadow-[0px_1px_0px_0px_var(--zinc-800)_inset,0px_-1px_0px_0px_var(--zinc-800)_inset]"

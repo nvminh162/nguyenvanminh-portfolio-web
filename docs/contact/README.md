@@ -1,5 +1,7 @@
 # Contact form
 
+[MinhOS Mail](../workspace/README.md#minhos) embeds the same form with separate field IDs and inline delivery errors. Sending from either form uses the same delivery endpoint and limits. Minimize Mail to keep a draft while switching desktop apps.
+
 The [form](../../src/components/sections/collaborate/contact-form.tsx) sends JSON to [POST /api/contact](../../src/app/api/contact/route.ts). Inputs are disabled while the request is pending. The form retains the draft on failure and clears it on success. Editing a new message enables submission again.
 
 The [request policy](../../src/app/api/contact/request-policy.ts) trims the name, email and message, requires a valid email and accepts messages of 10 to 3,000 characters. It filters links and common spam terms. A filled honeypot returns success without sending an email.

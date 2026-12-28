@@ -39,6 +39,7 @@ export function artwork(
   date: number,
   seconds = 0,
   canvas = document.createElement("canvas"),
+  key?: string,
 ) {
   if (canvas.width !== 384) {
     canvas.width = 384;
@@ -64,10 +65,22 @@ export function artwork(
   c.fillStyle = gradient;
   c.fillRect(0, 0, 768, 512);
 
-  if (kind === "window") {
+  if (kind === "phone") {
+    rect(0, 0, 768, 512, "#120d392e");
+    c.scale(2.3, 1);
+    text(clock.format(new Date()), 167, 149, 78, "#f8f8ff");
+    text(symbol, 167, 313, 94, "#fff2c6");
+    rect(113, 477, 108, 6, "#ffffffce");
+  } else if (kind === "window") {
+    const hour = (new Date().getUTCHours() + 7) % 24;
+    const day = hour >= 6 && hour < 18;
+    const phase = ((hour + 6) % 12) / 12;
+    if (day === dark) {
+      rect(0, 0, 768, 512, day ? "#ffb47035" : "#161f5977");
+    }
     c.fillStyle = "#fff7cf";
     c.beginPath();
-    c.arc(465, 116, 54, 0, 2 * Math.PI);
+    c.arc(100 + phase * 560, 176 - 96 * Math.sin(phase * Math.PI), 49, 0, 2 * Math.PI);
     c.fill();
     if (dark)
       for (let i = 0; i < 55; i++) {
@@ -107,6 +120,14 @@ export function artwork(
         c.lineTo(x - 5, y + 34);
       }
       c.stroke();
+      for (let i = 0; i < 29; i++) {
+        const x = i * 263 % 768, y = (i * 113 + seconds * (6 + i % 5)) % 520;
+        c.fillStyle = "#b7dfff55";
+        c.beginPath();
+        c.ellipse(x, y, 3.2, 5.6, .1, 0, Math.PI * 2);
+        c.fill();
+        rect(x - 1, y - 3, 2, 2, "#fff9");
+      }
     }
   } else if (kind === "wood") {
     rect(0, 0, 768, 512, dark ? "#a45c43" : "#d8975f");
@@ -165,7 +186,8 @@ export function artwork(
           row * 128 + 8,
           row === 3 && k === 3 ? 312 : 56,
           112,
-          "hsl(" + ((192 + k * 10 + row * 8 + seconds * 52) % 360) + " 96% " + (dark ? "71%" : "79%") + ")",
+          key && ["qwertyuiop", "asdfghjkl", "zxcvbnm", ""][row][k] === key ? "#fff" :
+            "hsl(" + ((192 + k * 10 + row * 8 + seconds * 52) % 360) + " 96% " + (dark ? "71%" : "79%") + ")",
         );
       }
     }

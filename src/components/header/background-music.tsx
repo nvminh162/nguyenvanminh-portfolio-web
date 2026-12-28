@@ -1,7 +1,7 @@
 "use client";
 
 import { Volume2, VolumeX } from "lucide-react";
-import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from "react";
 import { Button } from "../ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { toast } from "../ui/use-toast";
@@ -10,12 +10,29 @@ const track = "/assets/sounds/hello-vietnam.mp3";
 const defaultVolume = 50;
 export const toggleMusicEvent = "portfolio:toggle-music";
 
+// The phone and desktop share the header's level even when iOS uses a GainNode.
+let level = defaultVolume;
+const listeners = new Set<() => void>();
+function subscribe(notify: () => void) {
+  listeners.add(notify);
+  return () => listeners.delete(notify);
+}
+
+export function useMusicVolume() {
+  const volume = useSyncExternalStore(subscribe, () => level, () => defaultVolume);
+  function setVolume(percent: number) {
+    level = percent;
+    listeners.forEach(notify => notify());
+  }
+  return { volume, setVolume };
+}
+
 export default function BackgroundMusic() {
   const audio = useRef<HTMLAudioElement>(null);
   const mixer = useRef<{ context: AudioContext; level: AudioParam } | null>(null);
   const [open, setOpen] = useState(false);
   const [playing, setPlaying] = useState(false);
-  const [volume, setVolume] = useState(defaultVolume);
+  const { volume, setVolume } = useMusicVolume();
   const action = playing ? "Music volume" : "Play Hello Vietnam";
   const Speaker = playing && volume > 0 ? Volume2 : VolumeX;
   const onToggle = useEffectEvent(() => { void togglePlayback(); });
@@ -36,6 +53,8 @@ export default function BackgroundMusic() {
     if (mixer.current) mixer.current.level.value = percent / 100;
     else if (audio.current?.src) audio.current.volume = percent / 100;
   }
+
+  useEffect(() => applyVolume(volume), [volume]);
 
   async function togglePlayback() {
     const player = audio.current!;
@@ -111,10 +130,7 @@ export default function BackgroundMusic() {
             min="0"
             max="100"
             value={volume}
-            onChange={event => {
-              setVolume(event.target.valueAsNumber);
-              applyVolume(event.target.valueAsNumber);
-            }}
+            onChange={event => setVolume(event.target.valueAsNumber)}
             className="h-10 min-w-0 flex-1 cursor-pointer accent-foreground"
           />
           <span className="w-10 text-right tabular-nums">{volume}%</span>

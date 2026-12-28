@@ -3,6 +3,7 @@ import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.j
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { artwork, type Artwork, type Decoration } from "./art";
 import { orbitView } from "./orbit-view";
+import { walkView } from "./walk-view";
 
 type Point = [number, number, number];
 type Paint = string | THREE.MeshBasicMaterial | THREE.MeshLambertMaterial;
@@ -120,6 +121,24 @@ function furnish(dark: boolean, season: Decoration, date: number) {
     box([0, 0, -2.86 + i * 0.52], [8.51, 0.1, 0.514], [wood, "#bf7950", "#c88458"][i % 3], 0.025);
   box([0, 2.68, -3.04], [8.6, 5.52, 0.25], wall, 0.07);
   box([-4.17, 2.68, 0], [0.25, 5.52, 6.29], dark ? "#424c76" : "#94becb", 0.07);
+  // The cutaway becomes a complete room only behind the first-person camera.
+  const interior = new THREE.Group();
+  parent = interior;
+  box([0, 5.61, 0], [8.8, .2, 6.6], dark ? "#282454" : "#f2f1eb");
+  box([0, 2.72, 3.28], [8.8, 5.6, .24], wall);
+  box([4.35, 2.72, 0], [.24, 5.6, 6.6], wall);
+  box([0, 5.36, -2.88], [8.5, .035, .07], neon);
+  box([0, 5.49, .55], [3.6, .08, .45], gold);
+  for (let i = 0; i < 19; i++) {
+    box([4.19, 2.72, -2.78 + i * .32], [.09, 5.5, .12], dark ? "#524570" : oak);
+  }
+  for (let i = 0; i < 3; i++) {
+    const z = -1.4 + i * 1.65;
+    box([4.08, 3.66, z], [.16, 1.6, 1.31], ink, .035);
+    picture((["logo", "art", "window"] as const)[i], [3.99, 3.66, z], 1.22, i ? 1.5 : .57, -Math.PI / 2);
+  }
+  scene.add(interior);
+  parent = scene;
   box([0, 0.19, -2.88], [8.4, 0.3, 0.12], charcoal);
   box([-4, 0.19, 0], [0.12, 0.3, 6.05], charcoal);
   box([0, 5.45, -3.04], [8.58, 0.09, 0.27], cream, 0.03);
@@ -373,9 +392,35 @@ function furnish(dark: boolean, season: Decoration, date: number) {
     return rotor;
   });
   if (dark) glow("#6356ff", [3.28, 0.4, 2.72], 1.22, 1.94);
+  // A sleeping ginger kitten shuttles between the warm PC and the desk.
+  const kitten = new THREE.Group();
+  parent = kitten;
+  const fur = "#ff9d42";
+  oval([.09, .18, -.02], [.41, .21, .265], fur);
+  oval([-.2, .21, .08], [.254, .207, .223], fur);
+  for (const side of [-1, 1]) {
+    const x = -.2 + side * .139;
+    cylinder([x, .397, .073], .014, .212, fur, .103).rotation.z = -.24 * side;
+    oval([x, .078, .237], [.098, .064, .112], cream);
+    oval([-.2 + side * .087, .211, .284], [.043, .014, .014], ink);
+    oval([-.2 + side * .038, .159, .291], [.058, .043, .024], cream);
+  }
+  oval([-.2, .177, .32], [.023, .014, .013], "#853d34");
+  for (let i = 0; i < 3; i++) {
+    oval([.11 + .09 * i, .35 - .022 * i, -.008], [.028, .041, .125], "#bc5628");
+  }
+  const tail = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(.38, .18, 0), new THREE.Vector3(.46, .12, .17),
+    new THREE.Vector3(.32, .081, .27), new THREE.Vector3(.084, .082, .281),
+  ]);
+  place(new THREE.TubeGeometry(tail, 12, .057, 8, false), [0, 0, 0], fur);
+  oval([.064, .08, .28], [.075, .057, .057], cream);
+  kitten.rotation.y = .32;
+  scene.add(kitten);
+  parent = scene;
   // Bake stationary parts into one draw call per rigid assembly.
   const solid = new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 14, specular: "#15161d" });
-  for (const group of [scene, seat, ...fans]) {
+  for (const group of [scene, seat, kitten, interior, ...fans]) {
     const pieces: THREE.BufferGeometry[] = [];
     for (const mesh of [...group.children]) {
       if (!(mesh instanceof THREE.Mesh) || !mesh.material.isMeshPhongMaterial || leaves.includes(mesh)) continue;
@@ -389,12 +434,16 @@ function furnish(dark: boolean, season: Decoration, date: number) {
       group.remove(mesh);
     }
     const assembly = new THREE.Mesh(mergeGeometries(pieces), solid);
-    assembly.castShadow = assembly.receiveShadow = true;
+    assembly.castShadow = group !== interior && group !== kitten;
+    assembly.receiveShadow = true;
     group.add(assembly);
   }
   let frame = -1,
     minute = -1;
-  function animate(t: number, chair: number) {
+  function animate(t: number, chair: number, key?: string) {
+    const jump = THREE.MathUtils.smoothstep(Math.abs(t % 26 - 13), 6, 6.85);
+    kitten.position.set(2.43 + .85 * jump, 1.93 + .22 * jump + 3 * jump * (1 - jump), -.52 + 2.05 * jump);
+    kitten.scale.y = 1 + .044 * Math.sin(t * 3) + .4 * jump * (1 - jump);
     pivot.rotation.y = chair;
     leaves.forEach((leaf, i) => (leaf.rotation.x = 0.19 + (i % 9) * 0.106 + 0.055 * Math.sin(t * 1.5 + i * 0.78)));
     fans.forEach((fan) => (fan.rotation.z = -t * 3.2));
@@ -412,16 +461,16 @@ function furnish(dark: boolean, season: Decoration, date: number) {
     const next = Math.floor(t * 8),
       now = Math.floor(Date.now() / 60000);
     if (frame === next && minute === now) return;
-    for (const kind of ["monitor", "window", "keyboard", "laptop", "clock"] as const) {
-      if (kind === "clock" ? minute === now : frame === next) continue;
+    for (const kind of ["monitor", "window", "keyboard", "laptop", "clock", "phone"] as const) {
+      if (kind === "clock" || kind === "phone" ? minute === now : frame === next && minute === now) continue;
       const map = screens.get(kind)!;
-      artwork(kind, dark, season, date, t, map.image);
+      artwork(kind, dark, season, date, t, map.image, key);
       map.needsUpdate = true;
     }
     frame = next;
     minute = now;
   }
-  return { scene, targets, animate };
+  return { scene, targets, animate, interior };
 }
 
 function disposeScene(scene: THREE.Scene) {
@@ -435,7 +484,8 @@ function disposeScene(scene: THREE.Scene) {
   });
 }
 
-export function createRoom(canvas: HTMLCanvasElement) {
+export function createRoom(viewport: HTMLElement) {
+  const canvas = document.createElement("canvas");
   const context = canvas.getContext("webgl2", { alpha: true, antialias: true });
   if (!context) return;
   const renderer = new THREE.WebGLRenderer({ canvas, context, alpha: true, antialias: true });
@@ -447,7 +497,8 @@ export function createRoom(canvas: HTMLCanvasElement) {
   let lastKey = "";
   return {
     ...view.controls,
-    show(root: HTMLElement, dark: boolean, season: Decoration, date: number, reduced: boolean) {
+    show(root: HTMLElement, dark: boolean, season: Decoration, date: number, reduced: boolean,
+         walk: HTMLElement | null, sitting: boolean) {
       const key = [dark, season, date].join();
       if (!model || key !== lastKey) {
         if (model) disposeScene(model.scene);
@@ -455,11 +506,16 @@ export function createRoom(canvas: HTMLCanvasElement) {
         renderer.shadowMap.needsUpdate = true;
         lastKey = key;
       }
+      // Both cameras use the same canvas, scene and WebGL context.
+      model.interior.visible = Boolean(walk);
+      if (walk) return walkView(walk, renderer, model, reduced, sitting);
+      viewport.append(canvas);
       return view.start(root, renderer, model, reduced);
     },
     dispose() {
       if (model) disposeScene(model.scene);
       renderer.dispose();
+      canvas.remove();
     },
   };
 }

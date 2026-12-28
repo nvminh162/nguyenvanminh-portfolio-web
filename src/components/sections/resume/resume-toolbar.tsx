@@ -24,7 +24,7 @@ export default function ResumeToolbar({ numPages, scale, onZoom }: ToolbarProps)
     >
       <div className="flex items-center gap-2">
         <span role="status" className="text-sm text-muted-foreground tabular-nums min-w-[80px]">
-          {numPages === null ? "Preview unavailable" : numPages === 0 ? "Loading..." : `${numPages} pages`}
+          {numPages === null ? "Preview unavailable" : numPages === 0 ? "Loading..." : numPages === 1 ? "1 page" : `${numPages} pages`}
         </span>
       </div>
 

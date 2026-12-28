@@ -6,16 +6,39 @@ Open [Workspace](http://127.0.0.1:3000/#workspace) from the menu or scroll past 
 
 Drag to turn the room or focus the canvas and use the arrow keys. Use the magnifiers to zoom. **Explore** brings the desk closer and enables wheel zoom over the scene. Vertical swipes normally scroll the page. In Explore, dragging vertically changes the viewing angle. Use **Done**, **Reset view**, Escape or a double-click on the background to restore the starting view and normal scrolling.
 
-The camera follows the mouse slightly. Hover near the chair to turn it. The screens type, keyboard colours cycle, steam rises from the coffee, plants sway and the PC fans spin. The wall clock shows Vietnam time. Clouds move across the window, with stars and rain in dark mode. Reduced motion keeps manual controls available and stops ambient animation and camera easing.
+The camera follows the mouse slightly. Hover near the chair to turn it. The screens type, keyboard colours cycle, steam rises from the coffee, plants sway and the PC fans spin. A ginger kitten naps on the tower and hops onto the desk. The wall clock and phone display Vietnam time. Clouds move across the window, with stars and rain in dark mode. Reduced motion keeps manual controls available and skips the camera approach, boot delay and ambient animation.
+
+## Walk
+
+Choose **Walk** for a first-person view. Drag to look around or use the arrow keys. Move with WASD or hold the directional buttons. The desk, chair, tower and sideboard bound the walking area. Choose **Sit down** to face the monitor or **Stand up** to return to the aisle. Select a marker or press E to activate the highlighted object. Escape or Close returns to the main page.
+
+## MinhOS
+
+Select the monitor or **Open MinhOS**, then **Power on MinhOS**. Use the dock to launch an app, minimize the active app or restore a window. On wider screens, drag a title bar to move a window or double-click to maximize and restore. Small screens show one app at a time. **Desktop** minimizes all windows. Closing an app clears its local state. Shutting down, pressing Escape or leaving the desktop clears open windows, unsent drafts, editor changes and wallpaper choices.
+
+| App | Interaction |
+| --- | --- |
+| Files | Browse projects and skills, open the resume or follow a section link. |
+| Terminal | Type `help`, `whoami`, `skills`, `projects`, `clear` or an app ID. This simulated terminal handles only built-in commands. |
+| Code | Edit the local `profile.ts` example and reset it. The editor never runs or saves code. |
+| Browser | Step through project previews and open their external repositories. |
+| Music | Play, pause, seek or adjust the shared [music player](../music/README.md). |
+| Resume | Read, zoom or download the same PDF as the Resume section. |
+| Mail | Send a real message through the [portfolio contact form](../contact/README.md). |
+| Settings | Choose a desktop wallpaper or change the site’s colour mode and [season](../theme/README.md). |
+
+## Phone
+
+Select **Open phone**. Swipe up or activate **Unlock phone**. Contacts offers email, telephone and a shortcut to Contact. Social lists public profile links. Photos opens the active portrait and lets you browse all twelve outfits independently of the site theme. The music widget shares the desktop and header player. Use **Back to home** to return to the apps or **Lock** to see the clock.
 
 ## Shortcuts
 
 | Object | Action |
 | --- | --- |
-| Monitor | Go to Projects |
+| Monitor | Start MinhOS |
 | Laptop | Open Minh’s GitHub profile in a new tab |
 | Book | View the Resume section |
-| Phone | Go to Contact |
+| Phone | Open the lock screen |
 | Speaker | Play or pause the [header player](../music/README.md) |
 | Lamp | Switch between day and night across the site |
 | Calendar | Choose a [season](../theme/seasonal-themes.md#workspace-decorations) |
@@ -25,4 +48,6 @@ The camera follows the mouse slightly. Hover near the chair to turn it. The scre
 
 The [workspace component](../../src/components/sections/workspace/index.tsx) loads the [Three.js room](../../src/components/sections/workspace/room.ts) within 300 px of the section. The [camera controller](../../src/components/sections/workspace/orbit-view.ts) projects the eight targets onto the scene as the camera moves. The [artwork](../../src/components/sections/workspace/art.ts) uses canvas textures for screens, wood grain, the calendar, skyline and wall art. The renderer groups solid parts by assembly and reuses the shadow map. It stops animation when the section or tab is hidden.
 
-Without WebGL 2 the room uses the [static menu preview](../../public/assets/nav-link-previews/workspace.webp) and the labelled shortcuts remain usable. Without JavaScript the four navigation links remain available.
+The [walk controller](../../src/components/sections/workspace/walk-view.ts) reuses the scene, canvas and WebGL context with a perspective camera. The room stops rendering while a device is open. The [desktop](../../src/components/sections/workspace/minhos/index.tsx), [apps](../../src/components/sections/workspace/minhos/apps.tsx) and [phone](../../src/components/sections/workspace/phone/index.tsx) load on demand.
+
+Without WebGL 2 the room uses the [static menu preview](../../public/assets/nav-link-previews/workspace.webp). Both devices and all labelled shortcuts remain usable. Without JavaScript the four navigation links remain available.

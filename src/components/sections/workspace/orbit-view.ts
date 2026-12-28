@@ -1,16 +1,16 @@
 import { MathUtils, OrthographicCamera, Vector3, type Scene, type WebGLRenderer } from "three";
 
-type Model = {
+export type Model = {
   scene: Scene;
   targets: Map<string, { center: [number, number, number]; width: number; height: number }>;
-  animate: (time: number, chair: number) => void;
+  animate: (time: number, chair: number, key?: string) => void;
 };
 
 export function orbitView(canvas: HTMLCanvasElement) {
   const height = 9.96,
     width = height * 1.26;
   const camera = new OrthographicCamera(-width / 2, width / 2, height / 2, -height / 2, 0.1, 80);
-  const home = { yaw: 0.51, pitch: 0.46, zoom: 1 };
+  const home = { yaw: 0.51, pitch: 0.46, zoom: 1, x: 0, y: 2.6, z: 0 };
   const goal = { ...home },
     pose = { ...home };
   let tick = () => {};
@@ -25,6 +25,13 @@ export function orbitView(canvas: HTMLCanvasElement) {
   }
   function zoom(step: number) {
     goal.zoom = MathUtils.clamp(goal.zoom + step, 0.84, 1.55);
+    tick();
+  }
+  function approachDevice(device: "monitor" | "phone") {
+    tilt = lift = 0;
+    Object.assign(goal, device === "monitor"
+      ? { yaw: .02, pitch: .14, zoom: 3.35, x: .06, y: 3.25, z: -1.9 }
+      : { yaw: .08, pitch: .29, zoom: 5, x: 3.32, y: 2.52, z: -.63 });
     tick();
   }
   function rotate(horizontal: number, vertical: number) {
@@ -45,8 +52,10 @@ export function orbitView(canvas: HTMLCanvasElement) {
       top = 0;
     function project() {
       const distance = 18 * Math.cos(pose.pitch);
-      camera.position.set(distance * Math.sin(pose.yaw), 2.6 + 18 * Math.sin(pose.pitch), distance * Math.cos(pose.yaw));
-      camera.lookAt(0, 2.6, 0);
+      camera.position.set(pose.x + distance * Math.sin(pose.yaw), pose.y + 18 * Math.sin(pose.pitch), pose.z + distance * Math.cos(pose.yaw));
+      camera.lookAt(pose.x, pose.y, pose.z);
+      // Clip the chair when moving through it towards the display.
+      camera.near = pose.zoom > 2 ? 15 : .1;
       camera.zoom = pose.zoom;
       camera.updateProjectionMatrix();
       camera.updateMatrixWorld();
@@ -74,12 +83,16 @@ export function orbitView(canvas: HTMLCanvasElement) {
       }
       const dt = Math.min(80, elapsed) / 1000;
       last = now;
-      const ease = reduced ? 1 : 1 - Math.exp(-dt * 12);
+      const ease = reduced ? 1 : 1 - Math.exp(-dt * (goal.zoom > 2 ? 5 : 12));
       const approach = (a: number, b: number) => (Math.abs(a - b) < 0.0005 ? b : a + (b - a) * ease);
       const yaw = approach(pose.yaw, goal.yaw + tilt),
         pitch = approach(pose.pitch, goal.pitch + lift);
       const scale = approach(pose.zoom, goal.zoom);
-      if (dirty || yaw !== pose.yaw || pitch !== pose.pitch || scale !== pose.zoom) {
+      if (dirty || yaw !== pose.yaw || pitch !== pose.pitch || scale !== pose.zoom ||
+          pose.x !== goal.x || pose.y !== goal.y || pose.z !== goal.z) {
+        pose.x = approach(pose.x, goal.x);
+        pose.y = approach(pose.y, goal.y);
+        pose.z = approach(pose.z, goal.z);
         pose.yaw = yaw;
         pose.pitch = pitch;
         pose.zoom = scale;
@@ -194,5 +207,5 @@ export function orbitView(canvas: HTMLCanvasElement) {
       leave();
     };
   }
-  return { controls: { zoom, rotate, reset }, start };
+  return { controls: { zoom, rotate, reset, approachDevice }, start };
 }
