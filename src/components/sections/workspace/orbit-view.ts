@@ -4,7 +4,7 @@ export type Model = {
   scene: Scene;
   portrait: HTMLImageElement;
   targets: Map<string, { center: [number, number, number]; width: number; height: number }>;
-  animate: (time: number, chair: number, key?: string) => void;
+  animate: (time: number, chair: number, key?: string) => boolean;
 };
 
 const devices = {
@@ -99,7 +99,10 @@ export function orbitView(canvas: HTMLCanvasElement) {
       const yaw = approach(pose.yaw, goal.yaw + tilt),
         pitch = approach(pose.pitch, goal.pitch + lift);
       const scale = approach(pose.zoom, goal.zoom);
-      if (dirty || yaw !== pose.yaw || pitch !== pose.pitch || scale !== pose.zoom ||
+      if (!reduced) time += dt;
+      chair = approach(chair, swivel);
+      const catMoved = model.animate(time, chair);
+      if (dirty || catMoved || yaw !== pose.yaw || pitch !== pose.pitch || scale !== pose.zoom ||
           pose.x !== goal.x || pose.y !== goal.y || pose.z !== goal.z) {
         pose.x = approach(pose.x, goal.x);
         pose.y = approach(pose.y, goal.y);
@@ -111,9 +114,6 @@ export function orbitView(canvas: HTMLCanvasElement) {
         root.dataset.ready = "true";
         dirty = false;
       }
-      if (!reduced) time += dt;
-      chair = approach(chair, swivel);
-      model.animate(time, chair);
       renderer.render(model.scene, camera);
       if (!reduced) tick();
     }

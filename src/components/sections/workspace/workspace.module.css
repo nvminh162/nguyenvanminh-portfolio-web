@@ -231,6 +231,33 @@
   height: 39px;
 }
 .walk [data-marker] { position: absolute; transform: translate(-50%, -50%); }
+.walk [data-marker="cat"] { transform: translate(-50%, -145%); }
+.actions [data-object="cat"]:has(.heart)::after, .walk [data-marker="cat"]:has(.heart) span {
+  display: none;
+}
+.actions svg.heart, .walk svg.heart {
+  position: absolute;
+  bottom: 105%;
+  left: calc(50% - 13px);
+  width: 26px;
+  height: 26px;
+  color: white;
+  fill: #f43f68;
+  filter: drop-shadow(0 3px 6px #87243855);
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  animation: purr 1.8s ease-out;
+}
+@keyframes purr {
+  0% { opacity: 1; transform: scale(.5); }
+  30%, 62% { opacity: 1; transform: translateY(-20px) scale(1.1); }
+  100% { opacity: 0; transform: translateY(-40px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .actions svg.heart, .walk svg.heart { animation: affection 1.8s step-end; }
+  @keyframes affection { from { opacity: 1; } to { opacity: 0; } }
+}
 .walk [data-marker][hidden] { display: none; }
 .walk [data-marker] span {
   display: none;

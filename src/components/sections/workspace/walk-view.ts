@@ -10,7 +10,7 @@ export function walkView(root: HTMLElement, renderer: WebGLRenderer, model: Mode
   camera.rotation.order = "YXZ";
   camera.rotation.set(seated ? -.18 : -.25, seated ? 0 : -.12, 0);
   const markers = Array.from(root.querySelectorAll<HTMLElement>("[data-marker]"), el => ({
-    el, point: new Vector3(...model.targets.get(el.dataset.marker!)!.center),
+    el, center: model.targets.get(el.dataset.marker!)!.center,
   }));
   const keys = new Set<string>();
   const point = new Vector3();
@@ -42,10 +42,12 @@ export function walkView(root: HTMLElement, renderer: WebGLRenderer, model: Mode
       if (Math.abs(position.x - .61) > 1 || Math.abs(z - 1.42) > 1) position.z = z;
     }
     camera.updateMatrixWorld();
+    if (!reduced) time += dt;
+    model.animate(time, 0, reduced ? undefined : keys.values().next().value);
     let best = .36;
     let next: HTMLElement | undefined;
-    for (const { el, point: center } of markers) {
-      point.copy(center).project(camera);
+    for (const { el, center } of markers) {
+      point.set(...center).project(camera);
       const x = (1 + point.x) * w / 2, y = (1 - point.y) * h / 2;
       el.hidden = point.z > 1 || point.z < -1 || x < 22 || x > w - 22 || y < 22 || y > h - 22;
       if (el.hidden) continue;
@@ -62,8 +64,6 @@ export function walkView(root: HTMLElement, renderer: WebGLRenderer, model: Mode
       nearest = next;
       nearest?.setAttribute("data-nearest", "");
     }
-    if (!reduced) time += dt;
-    model.animate(time, 0, reduced ? undefined : keys.values().next().value);
     renderer.render(model.scene, camera);
     if (!reduced || keys.size) tick();
   }

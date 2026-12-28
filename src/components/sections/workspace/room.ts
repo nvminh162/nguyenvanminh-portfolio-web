@@ -395,18 +395,28 @@ function furnish(dark: boolean, season: Decoration, date: number, weather?: Cond
 
   // The kitten jumps between the Mac Studio and the desk.
   const kitten = new THREE.Group();
+  const catCenter: Point = [0, 0, 0];
+  action("cat", catCenter, 1.04, .68);
+  let pettedAt = -Infinity;
+  function pet() {
+    pettedAt = performance.now();
+  }
   parent = kitten;
   const fur = "#ff9d42";
   oval([.09, .18, -.02], [.41, .21, .265], fur);
+  const head = new THREE.Group();
+  kitten.add(head);
+  parent = head;
   oval([-.2, .21, .08], [.254, .207, .223], fur);
   for (const side of [-1, 1]) {
     const x = -.2 + side * .139;
     cylinder([x, .397, .073], .014, .212, fur, .103).rotation.z = -.24 * side;
-    oval([x, .078, .237], [.098, .064, .112], cream);
     oval([-.2 + side * .087, .211, .284], [.043, .014, .014], ink);
     oval([-.2 + side * .038, .159, .291], [.058, .043, .024], cream);
   }
   oval([-.2, .177, .32], [.023, .014, .013], "#853d34");
+  parent = kitten;
+  for (const x of [-.339, -.061]) oval([x, .078, .237], [.098, .064, .112], cream);
   for (let i = 0; i < 3; i++) {
     oval([.11 + .09 * i, .35 - .022 * i, -.008], [.028, .041, .125], "#bc5628");
   }
@@ -421,7 +431,7 @@ function furnish(dark: boolean, season: Decoration, date: number, weather?: Cond
   parent = scene;
   // Bake stationary parts into one draw call per rigid assembly.
   const solid = new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 14, specular: "#15161d" });
-  for (const group of [scene, seat, kitten, interior]) {
+  for (const group of [scene, seat, kitten, head, interior]) {
     const pieces: THREE.BufferGeometry[] = [];
     for (const mesh of [...group.children]) {
       if (!(mesh instanceof THREE.Mesh) || !mesh.material.isMeshPhongMaterial || leaves.includes(mesh)) continue;
@@ -435,15 +445,22 @@ function furnish(dark: boolean, season: Decoration, date: number, weather?: Cond
       group.remove(mesh);
     }
     const assembly = new THREE.Mesh(mergeGeometries(pieces), solid);
-    assembly.castShadow = group !== interior && group !== kitten;
+    assembly.castShadow = group === scene || group === seat;
     assembly.receiveShadow = true;
     group.add(assembly);
   }
   let frame = -1,
     minute = -1;
   function animate(t: number, chair: number, key?: string) {
+    const age = Math.min(1, (performance.now() - pettedAt) / 1800);
+    const purr = t === 0 || age === 1 ? 0 : Math.sin(Math.PI * age);
+    head.position.y = .15 * purr;
+    head.rotation.z = .23 * purr * Math.sin(4 * Math.PI * age);
     const jump = THREE.MathUtils.smoothstep(Math.abs(t % 26 - 13), 6, 6.85);
     kitten.position.set(2.43 + .76 * jump, 1.93 + .22 * jump + 3 * jump * (1 - jump), -.52 + 1.72 * jump);
+    const moved = catCenter[0] !== kitten.position.x;
+    kitten.position.toArray(catCenter);
+    catCenter[1] += .26;
     kitten.scale.y = 1 + .044 * Math.sin(t * 3) + .4 * jump * (1 - jump);
     pivot.rotation.y = chair;
     leaves.forEach((leaf, i) => (leaf.rotation.x = 0.19 + (i % 9) * 0.106 + 0.055 * Math.sin(t * 1.5 + i * 0.78)));
@@ -460,7 +477,7 @@ function furnish(dark: boolean, season: Decoration, date: number, weather?: Cond
     });
     const next = Math.floor(t * 8),
       now = Math.floor(Date.now() / 60000);
-    if (frame === next && minute === now) return;
+    if (frame === next && minute === now) return moved;
     for (const kind of ["monitor", "window", "keyboard", "laptop", "clock", "phone"] as const) {
       if (kind === "clock" || kind === "phone" ? minute === now : frame === next && minute === now) continue;
       const map = screens.get(kind)!;
@@ -469,12 +486,13 @@ function furnish(dark: boolean, season: Decoration, date: number, weather?: Cond
     }
     frame = next;
     minute = now;
+    return moved;
   }
   function setWeather(condition?: Condition) {
     weather = condition;
     frame = -1;
   }
-  return { scene, targets, animate, interior, portrait, setWeather };
+  return { scene, targets, animate, interior, portrait, pet, setWeather };
 }
 
 function disposeScene(scene: THREE.Scene) {
@@ -502,6 +520,7 @@ export function createRoom(viewport: HTMLElement) {
   let weather: Condition | undefined;
   return {
     ...view.controls,
+    pet: () => model?.pet(),
     setWeather(condition?: Condition) {
       if (weather === condition) return;
       weather = condition;

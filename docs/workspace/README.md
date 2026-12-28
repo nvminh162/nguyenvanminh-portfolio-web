@@ -8,7 +8,7 @@ The framed photo between the NVM logo and calendar matches the [active seasonal 
 
 Drag to turn the room or focus the canvas and use the arrow keys. Use the magnifiers to zoom. **Explore** brings the desk closer and enables wheel zoom over the scene. Vertical swipes normally scroll the page. In Explore, dragging vertically changes the viewing angle. Use **Done**, **Reset view**, Escape or a double-click on the background to restore the starting view and normal scrolling.
 
-The camera follows the mouse slightly. Hover near the chair to turn it. The monitor and MacBook display animated code, the desk keyboard cycles through colours, steam rises from the coffee and plants sway. A ginger kitten naps on the Mac Studio on the low oak stand and hops onto the desk. The wall clock and iPhone display Vietnam time. Reduced motion keeps manual controls available and skips the camera approach, boot delay and ambient animation.
+The camera follows the mouse slightly. Hover near the chair to turn it. The monitor and MacBook display animated code, the desk keyboard cycles through colours, steam rises from the coffee and plants sway. A ginger kitten naps on the Mac Studio on the low oak stand and hops onto the desk. Select **Pet kitten** or tap the kitten in either spot to see it lift its head and lean into your hand. A heart and a short reply also work in Walk. Reduced motion keeps the reply and a still heart. The wall clock and iPhone display Vietnam time. Reduced motion keeps manual controls available and skips the camera approach, boot delay and ambient animation.
 
 ## Weather
 
@@ -83,10 +83,11 @@ The simulated iPhone uses the site's [profile](../../src/data/config.ts) and [co
 | Lamp | Switch between day and night across the site |
 | Calendar | Choose a [season](../theme/seasonal-themes.md#workspace-decorations) |
 | Cup | Reveal a coffee break message |
+| Kitten | Pet the ginger kitten |
 
 ## Rendering
 
-The [workspace component](../../src/components/sections/workspace/index.tsx) loads the [Three.js room](../../src/components/sections/workspace/room.ts) within 300 px of the section. The [camera controller](../../src/components/sections/workspace/orbit-view.ts) projects the eight targets onto the scene as the camera moves. The [artwork](../../src/components/sections/workspace/art.ts) uses canvas textures for screens, wood grain, the calendar, skyline and wall art. The renderer groups solid parts by assembly and reuses the shadow map. It stops animation when the section or tab is hidden.
+The [workspace component](../../src/components/sections/workspace/index.tsx) loads the [Three.js room](../../src/components/sections/workspace/room.ts) within 300 px of the section. The [camera controller](../../src/components/sections/workspace/orbit-view.ts) projects the nine targets onto the scene as the camera moves. The [artwork](../../src/components/sections/workspace/art.ts) uses canvas textures for screens, wood grain, the calendar, skyline and wall art. The renderer groups solid parts by assembly and reuses the shadow map. It stops animation when the section or tab is hidden.
 
 The [walk controller](../../src/components/sections/workspace/walk-view.ts) reuses the scene, canvas and WebGL context with a perspective camera. The room stops rendering while a device is open. The [desktop](../../src/components/sections/workspace/minhos/index.tsx), [apps](../../src/components/sections/workspace/minhos/apps.tsx), [MacBook](../../src/components/sections/workspace/macbook.tsx) and [phone](../../src/components/sections/workspace/phone/index.tsx) load on demand. MinhOS and the MacBook share the [editor and terminal components](../../src/components/sections/workspace/developer-tools.tsx) with separate session state.
 

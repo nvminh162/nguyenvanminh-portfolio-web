@@ -8,6 +8,8 @@ import {
   BookOpen,
   CalendarDays,
   Coffee,
+  Heart,
+  PawPrint,
   LampDesk,
   Laptop,
   Monitor,
@@ -72,6 +74,11 @@ export default function Workspace() {
   const weather = useWeather(!!room && (visible || walking));
   const [playing, setPlaying] = useState(false);
   const [coffee, setCoffee] = useState(-1);
+  const [pets, setPets] = useState(0);
+  const [message, setMessage] = useState("");
+  const heart = pets > 0 && (
+    <Heart key={pets} className={styles.heart} aria-hidden onAnimationEnd={() => setPets(0)} />
+  );
   const [explore, setExplore] = useState(false);
   const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
 
@@ -167,7 +174,16 @@ export default function Workspace() {
       run: () => setTheme(dark ? "light" : "dark"),
     },
     { id: "calendar", icon: CalendarDays, label: "Season" },
-    { id: "cup", icon: Coffee, label: "Coffee break", run: () => setCoffee((coffee + 1) % breaks.length) },
+    { id: "cup", icon: Coffee, label: "Coffee break", run: () => {
+      const next = (coffee + 1) % breaks.length;
+      setCoffee(next);
+      setMessage(breaks[next]);
+    } },
+    { id: "cat", icon: PawPrint, label: "Pet kitten", run: () => {
+      room?.pet();
+      setPets(pets + 1);
+      setMessage(message.startsWith("Mrrp") ? "Purr… one more, please." : "Mrrp! You found my favourite spot.");
+    } },
   ];
 
   return (
@@ -261,7 +277,9 @@ export default function Workspace() {
               <>
                 <Icon size={18} aria-hidden />
                 {label}
-                <span className="cursor-can-hover" data-object={id} data-label={label} aria-hidden />
+                <span className="cursor-can-hover" data-object={id} data-label={label} aria-hidden>
+                  {id === "cat" && !walking && heart}
+                </span>
               </>
             );
             if (href)
@@ -281,7 +299,7 @@ export default function Workspace() {
           <a href="#contact"><ArrowUpRight size={18} /> Contact</a>
           <noscript><a href={contact.social.github} target="_blank" rel="noreferrer">GitHub</a></noscript>
           <p role="status" className={styles.status}>
-            {breaks[coffee]}
+            {message}
           </p>
         </div>
       </div>
@@ -312,7 +330,7 @@ export default function Workspace() {
                 <div ref={setWalkHost} className={styles.walk} data-sitting={sitting}>
                   <div data-scene="" />
                   {actions.map(({ id, label, icon: Icon, run, href }) => {
-                    const content = <><Icon size={17} /><span>{label}</span></>;
+                    const content = <><Icon size={17} /><span>{label}</span>{id === "cat" && heart}</>;
                     if (href) return (
                       <a key={id} href={href} data-marker={id} title={label} aria-label={label} onClick={exit}>
                         {content}
@@ -333,7 +351,7 @@ export default function Workspace() {
                   <Button className={styles.sit} onClick={() => setSitting(!sitting)}>
                     <Armchair size={17}/>{sitting ? "Stand up" : "Sit down"}
                   </Button>
-                  <p role="status" className={styles.message}>{breaks[coffee]}</p>
+                  <p role="status" className={styles.message}>{message}</p>
                 </div>
               )}
             </div>
