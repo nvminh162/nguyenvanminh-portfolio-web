@@ -105,6 +105,10 @@ Rotating or zooming the room preserves the selected season. Changing seasons kee
 
 The [workspace](../workspace/README.md) follows the same resolved season as the portrait. The wall print and calendar accent change for every event. The printed date stays on the current day in Vietnam, including during previews. The sideboard holds a Christmas tree, a birthday cake, yellow blossoms for Lunar New Year or pink flowers for Valentine’s Day and Women’s Day. Other events keep the potted plant. Preview the room with [Christmas](https://nvminh162.id.vn/?season=christmas#workspace) or [Lunar New Year](https://nvminh162.id.vn/?season=lunar-new-year#workspace).
 
+### Island guide
+
+In [Developer mode](../developer-mode/README.md), Minh greets visitors in the same outfit as the hero portrait. The island reads the active season through `useSeasonalTheme` and resolves the local portrait through `portraitPath`, including the default portrait. Opening the island preserves the current selection.
+
 ### Logo finishes
 
 The [event registry](../../src/components/seasonal/seasonal-overlays.tsx) applies each event’s `logoTint` to the [NVM home link](../../src/components/header/home-logo.tsx) through `--logo-tint`. Auto and manual previews use the same colours. Returning to Default restores the steel finish. The [logo styles](../../src/components/header/home-logo.module.css) control the lighting and motion independently of the calendar.

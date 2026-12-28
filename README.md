@@ -56,6 +56,7 @@ The [feature guides](docs/README.md) describe how the site works and link to the
 - **[My Workspace](docs/workspace/README.md).** Rotate and zoom into an animated 3D desk. Select objects to open projects and profile links, switch themes or control the music.
 - **Skills.** Drag the [Skill Universe](docs/skills/README.md) to rotate ten planets around the NVM logo. Select a technology to see the projects that use it. The full skills list follows the map.
 - **Music.** Select the header speaker to play [Hello Vietnam](docs/music/README.md) and open the volume and playback controls. Music starts off with the volume set to 50%.
+- **Developer mode.** Type `minh` on the homepage or tap the NVM logo five times to explore [Minh’s Island](docs/developer-mode/README.md).
 - **Motion.** Lenis handles smooth scrolling and GSAP ScrollTrigger drives the horizontal project gallery. The experimental [Warp Speed Scroll](docs/theme/README.md#warp-speed-scroll) background stretches stars into trails as the page moves.
 - **Reactions.** Hold the right mouse button over an empty area, drag to an emoji and release for confetti, sound and a shockwave.
 - **Virtual pet.** [Pet the little ginger cat](docs/virtual-pet/README.md), try its seasonal charms or play Hello Vietnam to see it dance.
