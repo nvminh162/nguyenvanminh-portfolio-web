@@ -35,6 +35,8 @@ The choice lasts while you navigate between sections. Refreshing the page restor
 | Pointer | The elastic cursor follows a fine pointer above 768 px when motion is enabled. Valentine’s Day adds a trail of hearts and Halloween adds a warm glow. Both effects skip touch input and reduced motion. | [Cursor](../../src/components/effects/elastic-cursor.tsx) · [Heart trail](../../src/components/seasonal/valentine.tsx) · [Halloween](../../src/components/seasonal/halloween.tsx) |
 | Reactions | Hold the right mouse button over an empty homepage area, drag towards an emoji and release for confetti and a shockwave. The gesture selects the nearest emoji direction. With reduced motion the page does not shake. The six [reaction choices](seasonal-themes.md#event-designs) follow the active event. | [Radial menu](../../src/components/radial-menu/index.tsx) · [Gesture hint](../../src/components/radial-menu/right-click-hint.tsx) |
 
+[Minh’s Island](../developer-mode/README.md) opens after five quick logo taps or the keyboard sequence `minh`. The guide uses the active seasonal portrait. The island has its own twilight lighting and leaves the site colour mode unchanged.
+
 ## Interactive NVM logo
 
 Select the NVM mark to return to the hero section. Its metallic finish is darker on light backgrounds and brighter on dark backgrounds. The [seasonal palette](seasonal-themes.md#logo-finishes) tints the same SVG outline in both modes.

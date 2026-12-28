@@ -1,0 +1,98 @@
+.panel[role] {
+  width: min(96vw, 940px);
+  max-width: none;
+  max-height: 96dvh;
+  overflow: auto;
+  padding: 18px;
+  gap: 8px;
+  z-index: 10010;
+  color: #effaff;
+  border: 1px solid #526780;
+  border-radius: 24px;
+  font-family: system-ui, sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 60%, #236e86aa, transparent 66%),
+    radial-gradient(#91cceb66 1px, transparent 1.3px) 0 0 / 67px 79px,
+    radial-gradient(#c7cdff44 1px, transparent 1.3px) 24px 35px / 109px 89px,
+    linear-gradient(#171536,#0b2540 70%,#09172c);
+}
+.panel > button {
+  padding: 10px;
+  border-radius: 50%;
+  background: #ffffff18;
+  opacity: 1;
+}
+.panel header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.panel header svg { color: #74f8d3; width: 32px; height: 32px; }
+.panel header span {
+  color: #8bf6d4;
+  font-size: 10px;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: .2em;
+}
+.panel h2 { font-size: 21px; }
+.map {
+  position: relative;
+  container-type: inline-size;
+  width: min(100%, max(300px, (96dvh - 198px) * 4 / 3));
+  aspect-ratio: 4/3;
+  margin: auto;
+}
+.map canvas { width: 100%; height: 100%; cursor: crosshair; }
+.map button {
+  position: absolute;
+  transform: translate(-50%,-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  color: white;
+  background: #101c35;
+  box-shadow: 0 4px 12px #04102766;
+  font-size: clamp(11px, 1.7vw, 14px);
+  font-weight: 600;
+  border: 1px solid #86a9bf;
+  border-radius: 24px;
+  cursor: pointer;
+}
+.map button:hover, .map button[aria-pressed=true] {
+  color: #0c2235;
+  background: #92ffe0;
+}
+.map img { border-radius: 50%; width: 30px; }
+.map[data-fallback=false] img {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 8.4cqw);
+  transform: translate(-50%, -50%);
+  width: 10.8cqw;
+  max-width: none;
+  border: 3px solid #ffcf66;
+  box-shadow: 0 4px 14px #1e253766;
+}
+.map[data-fallback=true] { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 12px; }
+.map[data-fallback=true] button { position: static; transform: none; }
+.panel footer { text-align: center; font-size: 14px; }
+.panel footer p { color: #bbcde5; font-size: 13px; }
+.panel footer div { min-height: 48px; display: grid; place-items: center; margin-top: 4px; }
+.panel footer a {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 10px 16px;
+  background: #92ffe0;
+  border-radius: 22px;
+  color: #10233a;
+  font-weight: 650;
+}
+@media (max-width: 540px) {
+  .panel[role] { padding: 18px 6px; gap: 22px; }
+  .panel header, .panel footer { padding-inline: 10px; }
+  .map button { padding: 6px 9px; }
+  .map[data-fallback=false] img { border-width: 2px; }
+}

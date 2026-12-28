@@ -5,6 +5,7 @@ Each feature has its own directory. Start with its guide for visitor-facing beha
 | Feature | Guide | Design specification |
 | --- | --- | --- |
 | Architecture | [Page structure and navigation](architecture/README.md) | |
+| Developer mode | [Hidden island, movement and destinations](developer-mode/README.md) | |
 | Contact | [Form, validation and email delivery](contact/README.md) | |
 | Music | [Background music and volume controls](music/README.md) | |
 | Performance | [Loading behavior and browser tests](performance/README.md) | |
