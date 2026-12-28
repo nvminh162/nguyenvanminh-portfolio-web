@@ -52,6 +52,7 @@ const MacBook = dynamic(() => import("./macbook"), { ssr: false, loading });
 const Phone = dynamic(() => import("./phone"), { ssr: false, loading });
 const deviceNames = { monitor: "MinhOS", laptop: "MacBook", phone: "Minh’s iPhone" };
 
+const replies = ["Mrrp! You found my favourite spot.", "Purr… one more, please."];
 const breaks = [
   "418 · I'm a teapot. Coffee is a stretch.",
   "200 OK · Coffee brewed. Bugs still pending.",
@@ -190,10 +191,11 @@ export default function Workspace() {
       setMessage(breaks[next]);
     } },
     { id: "cat", icon: PawPrint, label: "Pet kitten", run: () => {
+      if (!walking) room?.reveal(reduced);
       room?.pet();
       unlock("cat");
       setPets(pets + 1);
-      setMessage(message.startsWith("Mrrp") ? "Purr… one more, please." : "Mrrp! You found my favourite spot.");
+      setMessage(message === replies[0] ? replies[1] : replies[0]);
     } },
   ];
 
@@ -309,9 +311,11 @@ export default function Workspace() {
             );
             return id === "calendar" ? <SeasonalSelector key={id}>{button}</SeasonalSelector> : button;
           })}
-          {room && (
-            <Button variant="ghost" aria-pressed={touring} onClick={() => {
+          {room !== null && (
+            <Button variant="ghost" disabled={!room} aria-pressed={touring} onClick={() => {
+              if (!room) return;
               if (touring) return room.stopTour();
+              room.reveal(reduced);
               setTouring(true);
               room.startTour(() => setTouring(false));
             }}>

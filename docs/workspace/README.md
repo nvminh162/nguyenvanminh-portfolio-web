@@ -12,7 +12,7 @@ The camera follows the mouse slightly. Hover near the chair to turn it. The moni
 
 ## Room tour
 
-Select **Room tour** to glide past the window and MacBook, the monitor and portrait, then the Mac Studio and iPhone. The [camera](../../src/components/sections/workspace/orbit-view.ts) returns to your previous angle and zoom after about 18 seconds. Select **Stop tour** or press Escape to return early. Dragging, rotating, zooming or opening a device interrupts the tour. Reduced motion holds a still view of the desk until you stop. The tour requires WebGL.
+If you scroll past the scene, **Pet kitten** and **Room tour** bring it back into view below the header. Select **Room tour** to glide past the window and MacBook, the monitor and portrait, then the Mac Studio and iPhone. The [camera](../../src/components/sections/workspace/orbit-view.ts) returns to your previous angle and zoom after about 18 seconds. Select **Stop tour** or press Escape to return early. Dragging, rotating, zooming or opening a device interrupts the tour. Reduced motion holds a still view of the desk until you stop. The tour requires WebGL.
 
 ## Weather
 

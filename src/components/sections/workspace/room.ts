@@ -521,6 +521,9 @@ export function createRoom(viewport: HTMLElement) {
   return {
     ...view.controls,
     pet: () => model?.pet(),
+    reveal(reduced: boolean) {
+      viewport.scrollIntoView({ block: "nearest", behavior: reduced ? "instant" : "smooth" });
+    },
     setWeather(condition?: Condition) {
       if (weather === condition) return;
       weather = condition;

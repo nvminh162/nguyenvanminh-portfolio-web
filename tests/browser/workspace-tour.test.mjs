@@ -27,7 +27,9 @@ test("the room tour restores the camera and uses a still view with reduced motio
   await button("Zoom in on workspace").click();
   await page.waitForFunction(w => document.querySelector("[data-object=monitor]").offsetWidth > w * 1.1, mobile);
   const zoomed = await monitor.evaluate(el => el.offsetWidth);
+  await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
   await button("Room tour").click();
+  await page.waitForFunction(() => document.querySelector("#workspace canvas").getBoundingClientRect().top >= 72);
   await page.waitForFunction(w => document.querySelector("[data-object=monitor]").offsetWidth > w * 1.4, zoomed);
   const still = await monitor.evaluate(el => el.style.cssText);
   await page.waitForTimeout(250);

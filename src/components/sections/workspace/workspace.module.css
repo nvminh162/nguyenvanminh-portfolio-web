@@ -21,7 +21,7 @@
   background: radial-gradient(ellipse at 50% 54%, #608afd21, transparent 70%);
   pointer-events: none;
 }
-.viewport { width: 100%; aspect-ratio: 1.26; }
+.viewport { width: 100%; aspect-ratio: 1.26; scroll-margin-top: 5rem; }
 .stage canvas { width: 100%; height: 100%; filter: drop-shadow(0 16px 17px #08062530); }
 .viewport[data-fallback="true"] { background: center / contain no-repeat url("/assets/nav-link-previews/workspace.webp"); }
 .actions {
@@ -126,6 +126,7 @@
   .heading h2 { max-width: none; font-size: clamp(1.95rem, 7vw, 3rem); }
   .heading p { margin-top: .5rem; font-size: .84rem; }
   .stage { width: min(100%, 40rem); }
+  .viewport { scroll-margin-top: 7rem; }
   .actions { align-self: center; width: 100%; max-width: 30rem; grid-template-columns: repeat(2, 1fr); margin-top: .75rem; }
   .actions > :is(button, a) { font-size: .8rem; padding: 0 .55rem; gap: .45rem; }
   .status { text-align: center; }
@@ -232,6 +233,7 @@
 }
 .walk [data-marker] { position: absolute; transform: translate(-50%, -50%); }
 .walk [data-marker="cat"] { transform: translate(-50%, -145%); }
+.actions [data-object="cat"]:has(.heart)::before,
 .actions [data-object="cat"]:has(.heart)::after, .walk [data-marker="cat"]:has(.heart) span {
   display: none;
 }
