@@ -3,6 +3,7 @@
 import Particles from "./effects/particles";
 import EasterEggs from "./effects/easter-eggs";
 import ElasticCursor from "./effects/elastic-cursor";
+import VirtualPet from "./effects/virtual-pet";
 import { usePathname } from "next/navigation";
 import SeasonalOverlays from "./seasonal/seasonal-overlays";
 import ScrollToTop from "@/components/scroll-to-top";
@@ -18,6 +19,7 @@ export default function AppOverlays() {
       <EasterEggs />
       <ElasticCursor />
       {isHome && <SeasonalOverlays />}
+      {isHome && <VirtualPet />}
       <ScrollToTop />
     </>
   );

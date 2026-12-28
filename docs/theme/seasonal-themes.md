@@ -86,6 +86,19 @@ Store square 1024 × 1024 WebP portraits in [public/assets/avatars](../../public
 
 Clothing and headwear are part of each photo. Frames, badges and speech bubbles sit around the portrait and leave the face visible. On small screens the fish and rabbit sit higher along the edge of the frame to clear the badge. Themes without a cursor effect keep the existing cursor.
 
+### Cat charms
+
+The [virtual pet](../virtual-pet/README.md) follows the same season as the portrait. Auto, the calendar and preview links all update its ear charm. Default leaves its ears bare. At Halloween and Christmas the cat looks for a spot above the pumpkins or gifts. The [charm catalogue](../../src/components/effects/virtual-pet.tsx) uses the seasonal IDs. To remove seasonal behaviour from the pet, use the regular section edges and remove its seasonal hook, type import, catalogue and charm.
+
+| Event | Charm | Event | Charm |
+| --- | --- | --- | --- |
+| New Year | Sparkler | Birthday | Party popper |
+| Lunar New Year | Lucky envelope | Valentine’s Day | Heart |
+| Women’s Day | Blossom | April Fools’ Day | Fish |
+| Hung Kings Festival | Drum | Vietnam | Gold star |
+| Mid-Autumn Festival | Lantern | Halloween | Pumpkin |
+| Christmas | Christmas tree | Default | None |
+
 ### Workspace decorations
 
 Rotating or zooming the room preserves the selected season. Changing seasons keeps the camera angle. The clock shows Vietnam time during previews. Rain and stars follow dark mode independently of event selection.

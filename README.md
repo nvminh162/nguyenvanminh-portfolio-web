@@ -57,6 +57,7 @@ The [feature guides](docs/README.md) describe how the site works and link to the
 - **Music.** Select the header speaker to play [Hello Vietnam](docs/music/README.md) and open the volume and playback controls. Music starts off with the volume set to 50%.
 - **Motion.** Lenis handles smooth scrolling and GSAP ScrollTrigger drives the horizontal project gallery. The experimental [Warp Speed Scroll](docs/theme/README.md#warp-speed-scroll) background stretches stars into trails as the page moves.
 - **Reactions.** Hold the right mouse button over an empty area, drag to an emoji and release for confetti, sound and a shockwave.
+- **Virtual pet.** [Pet the little ginger cat](docs/virtual-pet/README.md), try its seasonal charms or play Hello Vietnam to see it dance.
 - **Themes.** The [colour toggle](docs/theme/README.md) and [seasonal calendar](docs/theme/README.md#choosing-a-season) work independently. Auto follows Vietnam time and displays the matching [portrait](public/assets/avatars/). Visitors can [preview an event](docs/theme/seasonal-themes.md#preview-urls) or select Default to see the `#OpenToWork` speech bubble.
 - **CV.** React-PDF loads near the Resume section and displays the document with zoom controls. The download link uses the same PDF through a [Next.js rewrite](next.config.ts).
 - **Contact.** The [contact route](src/app/api/contact/route.ts) validates messages with Zod and sends email through Resend.
